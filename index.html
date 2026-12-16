@@ -68,6 +68,8 @@ header img{height:38px;width:auto}
 
 .views{position:absolute;left:12px;bottom:10px;z-index:3;display:flex;gap:4px;flex-wrap:wrap}.views button{min-height:32px;padding:4px 10px;font-size:12px;background:rgba(14,17,20,.85)}
 
+.goal{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:3;background:rgba(14,17,20,.9);border:1px solid #2c333a;border-radius:10px;padding:7px 12px 8px;min-width:280px;max-width:min(520px,70vw);font-size:13px;pointer-events:none}.goal b{color:#fff}.goal .gl{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.goal .gt{color:#9aa4ad;font-size:11px;text-transform:uppercase;letter-spacing:.08em}.goal .bar{height:5px;background:#2a3036;border-radius:3px;margin-top:5px;overflow:hidden}.goal .bar i{display:block;height:100%;background:#4fb26a}.goal.done{border-color:#4fb26a}.goal .bn{font-size:11.5px;color:#9aa4ad;margin-top:4px}.goal .bn.y{color:#ffd35a}.goal[hidden]{display:none}.rep{background:#161b20;border:1px solid #2c333a;border-radius:8px;padding:8px 10px;display:grid;gap:5px;font-size:13.5px}@media(max-width:900px){.goal{top:58px;min-width:0}}
+.lb .go{background:#ff6a13;color:#111;font-weight:700;font-size:11px;border-radius:6px;padding:1px 6px;margin-left:3px;white-space:nowrap}.lb .wt{background:#ffd35a;color:#111;font-weight:700;font-size:10.5px;border-radius:6px;padding:1px 6px;margin-left:3px;white-space:nowrap}.lb.popl{background:rgba(20,60,32,.92);border:1px solid #4fb26a;color:#d8ffe0;font-weight:700;font-size:13px;padding:4px 9px;border-radius:8px;white-space:nowrap;pointer-events:none}.obsbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;display:flex;gap:8px;align-items:center;background:rgba(14,17,20,.88);border:1px solid #2c333a;border-radius:10px;padding:6px 8px;font-size:13.5px;white-space:nowrap}.obsbar[hidden]{display:none}body.obs #dbar,body.obs .tut,body.obs .alerts,body.obs #pop,body.obs .views,body.obs #goal,body.obs #back,body.obs #labels .lb.st{display:none!important}
 .tut{position:absolute;left:12px;top:12px;z-index:3;display:flex;gap:6px;align-items:center}.tut[hidden]{display:none}.tut.low{top:62px}.tut #next{position:static}.tut .skip{background:rgba(14,17,20,.85)}
 .alerts{position:absolute;left:12px;top:12px;z-index:3;display:flex;flex-direction:column;gap:5px;max-width:min(440px,calc(100% - 24px))}.alerts[hidden]{display:none}.alerts.low{top:62px}
 .al{display:flex;align-items:center;gap:7px;text-align:left;background:rgba(14,17,20,.9);border:1px solid #3a444d;border-radius:10px;padding:6px 10px;min-height:34px;font-size:13px;font-weight:500}.al.w svg{color:var(--warn)}.al.i svg{color:var(--mut)}.al.more{color:var(--mut);font-size:12px;min-height:28px;align-self:flex-start}
@@ -95,8 +97,8 @@ header img{height:38px;width:auto}
 </style>
 <div id="game" hidden><header><img src="assets/logo.png" alt="Gordeyville Customs">
 <nav id="nav"><button data-page="shop" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M7 21v-7h10v7M7 17h10"/></svg><span class="t">Shop</span></button><button data-page="office"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8 11h8M8 15h6"/></svg><span class="t">Office</span><i hidden></i></button><button data-page="crew"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14.5c3 0 6 2 6 5.5"/></svg><span class="t">Crew</span></button><button data-page="money"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-7M22 20H2"/></svg><span class="t">Money</span></button><button data-page="log"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="t">Log</span></button></nav>
-<div id="hud"></div><div id="spd"><button data-s="0" title="Pause">❚❚</button><button data-s="1" title="Normal">▶</button><button data-s="2" title="Fast">▶▶</button><button data-s="3" title="Faster">▶▶▶</button><button data-act="menu" title="Menu">☰</button></div></header>
-<section id="shop"><div id="view"><div id="labels"></div><div class="tut" id="tut" hidden><button id="next" hidden></button><button class="sm skip" data-act="skiptut">Skip tutorial</button></div><div class="alerts" id="alerts" hidden></div><button id="back" data-act="unfocus" hidden>← Overview</button><div class="views"><button data-view="all">Whole shop</button><button data-view="bays">Bays</button><button data-view="back">Saw & brake</button><button data-view="yard">Yard & Viking</button></div><div id="pop" hidden></div></div>
+<div id="hud"></div><div id="spd"><button data-s="0" title="Pause">❚❚</button><button data-s="1" title="Normal">▶</button><button data-s="2" title="Fast">▶▶</button><button data-s="3" title="Faster">▶▶▶</button><button id="snd" data-act="snd" title="Sound">🔊</button><button data-act="menu" title="Menu">☰</button></div></header>
+<section id="shop"><div id="view"><div id="labels"></div><div class="goal" id="goal" hidden></div><div class="tut" id="tut" hidden><button id="next" hidden></button><button class="sm skip" data-act="skiptut">Skip tutorial</button></div><div class="alerts" id="alerts" hidden></div><button id="back" data-act="unfocus" hidden>← Overview</button><div class="views"><button data-view="all">Whole shop</button><button data-view="bays">Bays</button><button data-view="back">Saw & brake</button><button data-view="yard">Yard & Viking</button><button data-act="observe" class="watch">👁 Watch the floor</button></div><div class="obsbar" id="obsbar" hidden></div><div id="pop" hidden></div></div>
 <div id="drawer" hidden></div><div id="dbar"></div></section>
 <style>
 #page{overflow:auto;min-height:0}#page[hidden]{display:none}
@@ -185,7 +187,7 @@ function newGame(){G={day:1,t:0,cash:60000,rep:20,crew:[mkWorker(ROSTER[0])],job
  G.offers.push(offer('PT','Sundown'),offer('BQ','Big Smoke BBQ'));G.tut=true;
  const j=accept(offer('WT','Avalanche'));j.draw=0;G.cash-=j.dep;G.mo.rev-=j.dep;j.dep=0;for(const k in j.mat)j.mat[k]={st:'ok',v:'stock',left:0,cost:0};j.tig.left=0;
  [0,3,5,6].forEach(i=>{j.asm[i]=0;j.pa[i].c=j.pa[i].b=0});j.pa[1].c=j.pa[1].b=0;j.asm[1]=j.asm0[1]*.25;j.pa[2].b=0;j.pa[4].c=0;syncPrep(j);G.crew[0].at=null;j.focus=1;
- G.log=[];log('Day one. The Avalanche winch tractor is half built in Bay 1 and the headache rack is ready to weld. It\'s just you and Randy.')}
+ newShift();G.log=[];log('Day one. The Avalanche winch tractor is half built in Bay 1 and the headache rack is ready to weld. It\'s just you and Randy.')}
 function offer(p,cust,rush){const P=PROD[p];const v=.92+Math.random()*.18;
  return{id:'o'+(G.seq++),p,cust:cust||pick(P.cust),price:Math.round(P.price*v*G.bud.price*(rush?1.15:1)/100)*100,days:Math.round(P.due*(rush?.75:1)),exp:3,rush:!!rush}}
 const W=(h)=>({h:h*HF,left:h*HF});
@@ -270,14 +272,15 @@ function step(dt){G.t+=dt;const br=inBreak(G.t);
   if(x.kind==='drive'){x.trip.left-=dt/60;if(x.trip.left<=0)finishTrip(w,x.trip);continue}
   const r=dt/60*spd(w,x.kind);w.xp[x.kind]=(w.xp[x.kind]||0)+dt/60;
   if(w.app){const l=w.sk[x.kind]||0;if(l<3&&w.xp[x.kind]>=20*(l+1)){w.sk[x.kind]=l+1;log(`${w.n} got better at ${TN[x.kind]} (level ${l+1}).`,'ok');toast(`${w.n} levelled up: ${TN[x.kind]}`)}}
-  if(x.kind==='fab'){G.mo.cons+=dt/60*7;const j=job(x.jid);j.asm[x.ai]-=r;if(j.asm[x.ai]<=0){j.asm[x.ai]=0;if(j.focus===x.ai)j.focus=-1;log(`${j.no}: ${PROD[j.p].asm[x.ai][0]} welded up.`);UI.dirty=true;afterFab(j)}}
-  else if(x.f){const j=job(x.jid);const pa=j.pa[x.ai];pa[x.f]-=r;if(pa[x.f]<=0){pa[x.f]=0;UI.dirty=true;log(`${j.no}: ${PROD[j.p].asm[x.ai][0]} ${x.f==='c'?'cut and prepped':'parts bent'}.`)}syncPrep(j);
+  if(x.kind==='fab'){G.mo.cons+=dt/60*7;const j=job(x.jid);j.asm[x.ai]-=r;if(j.asm[x.ai]<=0){j.asm[x.ai]=0;if(j.focus===x.ai)j.focus=-1;log(`${j.no}: ${PROD[j.p].asm[x.ai][0]} welded up.`);G.sh&&G.sh.done.push(`${PROD[j.p].short} ${PROD[j.p].asm[x.ai][0].toLowerCase()} welded`);UI.pops=UI.pops||[];UI.pops.push({id:G.seq+'_'+x.ai+'_'+G.t,s:j.place,h:`✓ ${PROD[j.p].asm[x.ai][0]} welded`,until:performance.now()+4000});UI.dirty=true;afterFab(j)}}
+  else if(x.f){const j=job(x.jid);const pa=j.pa[x.ai];pa[x.f]-=r;if(pa[x.f]<=0){pa[x.f]=0;UI.dirty=true;log(`${j.no}: ${PROD[j.p].asm[x.ai][0]} ${x.f==='c'?'cut and prepped':'parts bent'}.`);G.sh&&G.sh.done.push(`${PROD[j.p].asm[x.ai][0].toLowerCase()} ${x.f==='c'?'cut':'bent'}`);if(typeof AU!=='undefined')AU.fx('clang')}syncPrep(j);
    if(x.f==='c'&&j.cut.left<=0){G.sq.saw=G.sq.saw.filter(i=>i!==j.id);log(`${j.no} all saw cutting done.`,'ok')}if(x.f==='b'&&j.bend.left<=0){G.sq.brake=G.sq.brake.filter(i=>i!==j.id);log(`${j.no} all bending done.`,'ok')}}
   else{x.b.left-=r;const j=job(x.jid);if(x.b.left<=0){x.b.left=0;UI.dirty=true;
    if(x.kind==='saw'){G.sq.saw=G.sq.saw.filter(i=>i!==j.id);log(`${j.no} cut and prepped. Kit is on the cart for fab.`,'ok')}
    if(x.kind==='bend'){G.sq.brake=G.sq.brake.filter(i=>i!==j.id);log(`${j.no} laser parts bent.`,'ok')}
    if(x.kind==='tig'){G.sq.tig=G.sq.tig.filter(i=>i!==j.id);log(`${j.no} aluminum work done.`,'ok');afterFab(j)}
    if(x.kind==='assy')deliver(j)}}}
+ shiftTrack(dt);
  if(UI.randy){UI.randy.t-=dt;if(UI.randy.t<=0)UI.randy=null}else if(Math.random()<dt/500)say(pick(RANDY))}
 const TN={saw:'saw cutting',bend:'bending',fab:'welding',tig:'aluminum',assy:'assembly',drive:'driving'};
 function afterFab(j){if(j.phase==='fab'&&fabLeft(j)<=0&&j.tig.left<=0){j.phase='ready';j.place=null;log(`${j.no} is welded up and parked for Viking.`,'ok');toast(`${j.no} ready for paint`)}}
@@ -293,7 +296,37 @@ function deliver(j){const late=Math.max(0,G.day-j.due),pen=Math.min(.4,.05*late)
  G.jobs=G.jobs.filter(x=>!x.done||x===j);}
 function offerChance(){return Math.max(.05,Math.min(.95,(.4+G.rep/200)*Math.pow(2-G.bud.price,2.2)*(.75+G.bud.ads/2000)))}
 function say(m){UI.randy={m,t:90}}
-function endDay(){G.morning=[];G.t=DAY;
+
+// ---------- shift goal + shift report ----------
+const hm=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?`${h}h${r?` ${r}m`:''}`:`${r}m`};
+function newShift(){G.sh={done:[],wait:{},idle:{},hit:false};G.goal=pickGoal()}
+function pickGoal(){const j=G.jobs.find(x=>!x.done&&x.place&&ST[x.place]&&ST[x.place].bay&&x.phase==='fab')||G.jobs.find(x=>!x.done&&x.phase==='fab');
+ if(G.day===1&&j&&j.p==='WT'&&j.asm[1]>0)return{jid:j.id,ai:1,bonus:2,t:`Finish the ${PROD[j.p].short} headache & winch rack`};
+ if(j){let i=j.focus>=0&&j.asm[j.focus]>0?j.focus:j.asm.findIndex((x,k)=>x>0&&asmReady(j,k));if(i<0)i=j.asm.findIndex(x=>x>0);if(i>=0)return{jid:j.id,ai:i,t:`Weld the ${PROD[j.p].short} ${PROD[j.p].asm[i][0].toLowerCase()}`}}
+ const r=G.jobs.find(x=>!x.done&&x.phase==='ready');if(r)return{jid:r.id,ph:'paintq',t:`Haul the ${PROD[r.p].short} to Viking`};
+ const f=G.jobs.find(x=>!x.done&&(x.phase==='final'||x.phase==='back'));if(f)return{jid:f.id,ph:'done',t:`Finish and deliver the ${PROD[f.p].short}`};
+ if(G.offers.length)return{ph:'take',n0:G.jobs.filter(x=>!x.done).length,t:'Take on a new order'};return null}
+function goalState(){const g=G.goal;if(!g)return null;const j=g.jid&&job(g.jid);
+ if(g.ph==='take')return{ok:G.jobs.filter(x=>!x.done).length>g.n0,p:0};
+ if(!j)return{ok:true,p:1};
+ if(g.ph){const order=['open','fab','ready','paintq','paint','vready','back','final','done'];return{ok:j.done||order.indexOf(j.phase)>=order.indexOf(g.ph),p:j.done?1:0}}
+ const a0=j.asm0[g.ai]||1,left=j.asm[g.ai];const st={ok:left<=0,p:1-left/a0,left};
+ if(g.bonus!=null){const b=g.bonus;st.bonus=j.pa[b].c<=0&&j.pa[b].b<=0?(j.asm[b]<j.asm0[b]?'Window cage cut and started':'Window cage cut, ready to weld'):null;st.bt='Bonus: get the window cage cut so it can be started today'}
+ return st}
+function shiftTrack(dt){if(!G.sh)newShift();const sh=G.sh,br=inBreak(G.t);if(br)return;
+ for(const w of G.crew){if(w.off||w.doing)continue;sh.idle[w.n]=(sh.idle[w.n]||0)+dt}
+ for(const st of ['saw','brake']){const mk=st==='saw'?'steel':'laser';if(G.down[ST[st].t]&&G.sq[st].length){const k=`${ST[st].n} broken down`;sh.wait[k]=(sh.wait[k]||0)+dt;continue}
+  if(G.sq[st].some(id=>{const j=job(id);return j&&ok(j,mk)})&&!G.crew.some(w=>w.at===st&&w.doing)){const k=`${ST[st].n} work waiting, nobody running it`;sh.wait[k]=(sh.wait[k]||0)+dt}}
+ for(const j of G.jobs){if(j.done||j.phase!=='fab'||!j.place)continue;if(!G.crew.some(w=>w.at===j.place&&w.doing)){const k=anyReady(j)?`${PROD[j.p].short} ready to weld, no welder on it`:`${PROD[j.p].short} welder waiting on cut or bent parts`;sh.wait[k]=(sh.wait[k]||0)+dt}}
+ const gs=goalState();if(gs&&gs.ok&&!sh.hit){sh.hit=true;sh.hitAt=G.t;toast('Shift goal done: '+G.goal.t);log('Shift goal done: '+G.goal.t,'ok');UI.dirty=true;if(typeof AU!=='undefined')AU.fx('ding')}}
+function shiftReport(){const sh=G.sh||{done:[],wait:{},idle:{}},gs=goalState(),out=[];
+ out.push(G.goal?`<b>${gs&&gs.ok?'✅ Goal met':'❌ Goal missed'}:</b> ${G.goal.t}${gs&&gs.ok&&sh.hitAt!=null?` (done at ${clock(sh.hitAt)})`:gs&&!gs.ok&&gs.left?` · ${hm(gs.left*60)} of welding left`:''}${gs&&gs.bonus?` · ⭐ ${gs.bonus}`:''}`:'<b>Shift over.</b>');
+ if(sh.done.length)out.push(`<b>Got done:</b> ${sh.done.slice(0,5).join(' · ')}${sh.done.length>5?` and ${sh.done.length-5} more`:''}`);
+ const held=Object.entries(sh.wait).filter(([k,v])=>v>=30).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k,v])=>`${k} (${hm(v)})`);
+ const idle=Object.entries(sh.idle).filter(([k,v])=>v>=45).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k,v])=>`${k} stood around ${hm(v)}`);
+ if(held.length||idle.length)out.push(`<b>Held up by:</b> ${[...held,...idle].join(' · ')}`);else out.push('<b>Held up by:</b> nothing. The floor kept moving all day.');
+ return out}
+function endDay(){const rep=shiftReport();G.morning=[];G.t=DAY;
  const wages=Math.round(G.crew.filter(w=>!w.off).reduce((s,w)=>s+wageOf(w)*8,0));G.cash-=wages;G.mo.wages+=wages;G.morning.push(`Paid ${fmt(wages)} in wages.`);
  if(G.day%MONTH===0){const cons=Math.round(G.mo.cons),bills=fixedBills()+G.bud.ads+G.bud.maint+cons;G.cash-=bills;const net=G.mo.rev-G.mo.mat-G.mo.wages-G.mo.paint-bills;
   G.hist.push({m:G.day/MONTH,rev:G.mo.rev,net});G.morning.push(`<b>Month ${G.day/MONTH} closed.</b> Bills ${fmt(bills)} paid (lease, triple net, insurance…). Month result <b class="${net<0?'bad':'ok'}">${fmt(net)}</b>.`);G.mo={rev:0,mat:0,wages:0,paint:0,cons:0}}
@@ -310,6 +343,7 @@ function endDay(){G.morning=[];G.t=DAY;
  const mo=morale();for(const w of G.crew){w.off=w.id!=='kyle'&&Math.random()<.02+(100-mo)/2500;if(w.off)G.morning.push(`${w.n} called in sick.`)}
  if(mo<40)for(const w of [...G.crew]){if(w.id!=='kyle'&&Math.random()<(40-mo)/900){G.crew=G.crew.filter(x=>x!==w);G.morning.push(`${w.n} quit over pay.`)}}
  for(const w of G.crew)w.trip=null;
+ newShift();G.morning=[`<div class="rep">${rep.map(x=>`<div>${x}</div>`).join('')}${G.goal?`<div><b>Today's goal:</b> ${G.goal.t}</div>`:''}</div>`,...G.morning];
  autosave();if(G.cash<-25000){UI.over();return}lastSpeed=speed||lastSpeed;setSpeed(0);UI.morning()}
 function nextHire(){return ROSTER.find(r=>!G.crew.some(w=>w.id===r.id))}
 function hire(){const r=nextHire();if(!r||G.cash<1000)return;G.crew.push(mkWorker(r));G.cash-=1000;log(`Hired ${r.n} (${r.r.toLowerCase()}).`,'ok');toast(`${r.n} starts today`);
@@ -537,21 +571,27 @@ function frame3d(dt){if(!SC.R)return;const T=performance.now()/1000;
   for(const id in SC.trucks){const t=SC.trucks[id];t.g.position.x+=(t.tx-t.g.position.x)*Math.min(1,dt*2);t.g.position.z+=(t.tz-t.g.position.z)*Math.min(1,dt*2)}
   let fi=0;G.crew.forEach((w,i)=>{let p=SC.people[w.id];if(!p){p=SC.people[w.id]=makePerson(w);const t0=personTarget(w,i)||zc('board');p.position.set(t0[0],0,t0[1])}
    const t=personTarget(w,i);p.visible=!!t;if(!t)return;const dx=t[0]-p.position.x,dz=t[1]-p.position.z,d=Math.hypot(dx,dz);const walking=d>.08;
+   if(p.userData.at!==w.at){if(p.userData.at!==undefined&&w.at&&p.visible){p.userData.go={to:w.at,t:T};ringAt(t[0],t[1]);if(typeof AU!=='undefined')AU.fx('ack')}p.userData.at=w.at}p.userData.walking=walking;if(!walking&&p.userData.go&&T-p.userData.go.t>.5)p.userData.go=null;
    if(walking){const s=Math.min(d,dt*4.2);p.position.x+=dx/d*s;p.position.z+=dz/d*s;p.rotation.y=Math.atan2(dx,dz)+Math.PI}
    else{const fz=ST[w.at]&&(ST[w.at].bay||w.at==='asm')?zc(w.at):[p.position.x,p.position.z-1];p.rotation.y+=((Math.atan2(fz[0]-p.position.x,fz[1]-p.position.z)+Math.PI)-p.rotation.y)*.1}
    const bob=walking?Math.abs(Math.sin(T*9+i))*.06:0;p.userData.body.position.y=.95+bob;p.userData.arm1.rotation.x=walking?Math.sin(T*9+i)*.6:-.9;p.userData['arm-1'].rotation.x=walking?-Math.sin(T*9+i)*.6:-.9;
    const k=w.doing&&!walking?w.doing.kind:null;
-   if((k==='fab'||k==='tig')&&fi<SC.flashes.length){const hx=p.position.x-Math.sin(p.rotation.y)*.7,hz=p.position.z-Math.cos(p.rotation.y)*.7;const fl=SC.flashes[fi++];fl.position.set(hx,1.1,hz);fl.intensity=speed?(4+Math.random()*10)*(Math.random()<.85?1:0):2;
+   const bead=((T*.32+i*.37)%1)<.68;if((k==='fab'||k==='tig')&&bead&&fi<SC.flashes.length){const hx=p.position.x-Math.sin(p.rotation.y)*.7,hz=p.position.z-Math.cos(p.rotation.y)*.7;const fl=SC.flashes[fi++];fl.position.set(hx,1.1,hz);fl.intensity=speed?(4+Math.random()*10)*(Math.random()<.85?1:0):2;
     if(speed&&Math.random()<.5)emit(hx,1.1,hz,Math.random()<.5?[1,.85,.4]:[.7,.9,1],3)}
    if(k==='saw'&&speed&&Math.random()<.25){const [x,z]=zc('saw');emit(x-.6,1.2,z+1.2,[1,.6,.2],2)}});
-  for(let i=fi;i<SC.flashes.length;i++)SC.flashes[i].intensity=0;
+  SC.arcLive=speed?fi:0;for(let i=fi;i<SC.flashes.length;i++)SC.flashes[i].intensity=0;tickRings(T);
   const dr=G.crew.find(w=>w.doing&&w.doing.kind==='drive'&&w.doing.trip.kind!=='count');SC.pickup.visible=!!dr;if(dr){const ph=(T*.08)%1;SC.pickup.position.set(ph<.5?37.5:34.5,0,ph<.5?30-ph*2*90:-60+(ph-.5)*2*90);SC.pickup.rotation.y=ph<.5?0:Math.PI}
   for(const id in SC.people)if(!G.crew.some(w=>w.id===id)){SC.scene.remove(SC.people[id]);delete SC.people[id]}
   const dusk=Math.max(0,(G.t-420)/120);SC.sun.intensity=2.2-dusk*.9;SC.sun.color.setHSL(.09,.6,.85-dusk*.15)}
+ if(!SC._oh&&SC.ctl){SC.ctl.addEventListener('start',()=>{UI.obsHold=performance.now()+5000});SC._oh=1}
+ if(UI.observe&&G&&!SC.fly&&performance.now()>(UI.obsHold||0)){const w=G.crew[UI.observe.i%G.crew.length],p=w&&SC.people[w.id];if(p&&p.visible){UI.observe.a=(UI.observe.a||0)+dt*.07;const tg=new THREE.Vector3(p.position.x,1.1,p.position.z),cp=new THREE.Vector3(p.position.x+Math.sin(UI.observe.a)*6.5,4.2,p.position.z+Math.cos(UI.observe.a)*6.5);SC.ctl.target.lerp(tg,Math.min(1,dt*1.5));SC.cam.position.lerp(cp,Math.min(1,dt*1.2))}}
  if(SC.fly){SC.fly.age=(SC.fly.age||0)+dt;SC.cam.position.lerp(SC.fly.p,Math.min(1,dt*3));SC.ctl.target.lerp(SC.fly.t,Math.min(1,dt*3));if(SC.cam.position.distanceTo(SC.fly.p)<.2||SC.fly.age>2.5)SC.fly=null}{const k=.45+.35*Math.sin(T*4);HL.forEach(h=>h.emissiveIntensity=k)}{const el=$('#view'),w=el.clientWidth,h=el.clientHeight,popOn=!$('#pop').hidden&&w>=760;const dx=popOn?Math.min(380,w*.32):0;SC.vx=(SC.vx||0)+(dx-(SC.vx||0))*Math.min(1,dt*5);if(SC.vx>1){SC.cam.setViewOffset(w+SC.vx,h,SC.vx,0,w,h)}else SC.cam.clearViewOffset()}tickSparks(dt);SC.ctl.update();SC.R.render(SC.scene,SC.cam);placeLabels()}
 function toScreen(x,y,z){const v=new THREE.Vector3(x,y,z).project(SC.cam);const el=$('#view');return{x:(v.x+1)/2*el.clientWidth,y:(1-v.y)/2*el.clientHeight,vis:v.z<1}}
 function floorAt(cx,cy){const el=$('#view').getBoundingClientRect();const v=new THREE.Vector2((cx-el.left)/el.width*2-1,-(cy-el.top)/el.height*2+1);SC.ray.setFromCamera(v,SC.cam);const p=new THREE.Vector3();if(!SC.ray.ray.intersectPlane(SC.plane,p))return null;
  for(const k in ZONES){const [x0,z0,x1,z1]=ZONES[k];if(p.x>=x0&&p.x<=x1&&p.z>=z0&&p.z<=z1)return k}return null}
+
+function ringAt(x,z){if(!SC.scene)return;SC.rings=SC.rings||[];const m=new THREE.Mesh(new THREE.RingGeometry(.55,.75,40),new THREE.MeshBasicMaterial({color:'#ff6a13',transparent:true,opacity:.9,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.03,z);SC.scene.add(m);SC.rings.push({m,t:performance.now()/1000})}
+function tickRings(T){if(!SC.rings)return;SC.rings=SC.rings.filter(r=>{const a=T-r.t;if(a>1.8){SC.scene.remove(r.m);r.m.geometry.dispose();return false}const k=1+a*1.2;r.m.scale.set(k,k,k);r.m.material.opacity=.9*(1-a/1.8);return true})}
 // ===================== UI =====================
 const IP={jobs:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8 11h8M8 15h6"/>',buy:'<path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
  crew:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14.5c3 0 6 2 6 5.5"/>',shop:'<path d="M3 21V9l9-6 9 6v12M7 21v-7h10v7M7 17h10"/>',
@@ -607,7 +647,8 @@ function placeLabels(){if(!G)return;for(const k in LB)LB[k]._seen=0;const foc=UI
  if(!foc){const rd=G.jobs.filter(j=>j.phase==='ready').length,bk=G.jobs.filter(j=>j.phase==='back').length,pt=G.jobs.filter(j=>['paintq','paint','vready'].includes(j.phase));
   if(rd)lab('lotR',`Ready for Viking <i>${rd}</i>`,25,.2,-1.2,'st small');if(bk)lab('lotB',`Back from paint <i>${bk}</i>`,25,.2,4.8,'st small');
   const [vx,vz]=zc('viking');lab('vik',`<b>Viking</b> ${pt.length?pt.map(j=>`${PROD[j.p].short} ${j.phase==='vready'?'ready':j.phase==='paint'?j.pleft+'d':'queued'}`).join(' · '):'<span class="mut">empty</span>'}`,vx,5.6,vz,'st small')}
- G.crew.forEach(w=>{const p=SC.people[w.id];if(!p||!p.visible){if(LB['w'+w.id])LB['w'+w.id].style.display='none';return}const d=w.doing;const e=lab('w'+w.id,`<span class="av" style="--c:${w.col}">${w.ab}</span>${!d&&!w.off&&!inBreak(G.t)?'<span class="q"></span>':''}`,p.position.x,2.35,p.position.z,'wl'+(sel&&sel.id===w.id?' sel':''));e.dataset.drag='worker:'+w.id;e.title=w.n+' · '+(d?(d.kind==='drive'?d.trip.label:TN[d.kind]):why(w))});
+ G.crew.forEach(w=>{const p=SC.people[w.id];if(!p||!p.visible){if(LB['w'+w.id])LB['w'+w.id].style.display='none';return}const d=w.doing;const e=lab('w'+w.id,`<span class="av" style="--c:${w.col}">${w.ab}</span>${!d&&!w.off&&!inBreak(G.t)?'<span class="q"></span>':''}${p.userData.go&&p.userData.walking?`<span class="go">→ ${BAYNO[w.at]||(ST[w.at]&&ST[w.at].n)||''}</span>`:!d&&!w.off&&!inBreak(G.t)&&!p.userData.walking&&ST[w.at]&&ST[w.at].bay&&G.jobs.some(j=>!j.done&&j.place===w.at&&j.phase==='fab'&&!anyReady(j))?'<span class="wt">needs parts</span>':''}`,p.position.x,2.35,p.position.z,'wl'+(sel&&sel.id===w.id?' sel':''));e.dataset.drag='worker:'+w.id;e.title=w.n+' · '+(d?(d.kind==='drive'?d.trip.label:TN[d.kind]):why(w))});
+ UI.pops=(UI.pops||[]).filter(q=>q.until>performance.now());UI.pops.forEach((q,k)=>{const [x,z]=zc(q.s);lab('pop'+q.id,`<span>${q.h}</span>`,x,3.2+((performance.now()-q.until+4000)/4000)*.8,z,'popl')});
  if(UI.randy&&!foc){const [x,z]=zc('office');lab('randy',`<b>Randy:</b> ${UI.randy.m}`,x,2.6,z,'bub')}
  for(const k in LB)if(!LB[k]._seen)LB[k].style.display='none'}
 // ---------- selection / drag & drop ----------
@@ -624,7 +665,7 @@ document.addEventListener('pointermove',e=>{if(!DR)return;if(!DR.moved&&Math.hyp
 document.addEventListener('pointerup',e=>{if(!DR)return;const d=DR;DR=null;SC.ctl.enabled=true;$('#ghost').hidden=true;const [t,id]=d.what.split(':');
  if(!d.moved){UI.sel=UI.sel&&UI.sel.id===id?null:{t,id};hiliteTargets();renderAll();return}
  const st=dropAt(e.clientX,e.clientY);const sel=UI.sel;UI.sel=null;hiliteTargets();if(st&&sel)doDrop(sel,st);else renderAll()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(UI.sel){UI.sel=null;hiliteTargets();renderAll()}else if(UI.focus)unfocus();else closePop()}if(e.key==='D'&&e.shiftKey)devReport()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(UI.observe)setObserve(false);else if(UI.sel){UI.sel=null;hiliteTargets();renderAll()}else if(UI.focus)unfocus();else closePop()}if(e.key==='D'&&e.shiftKey)devReport()});
 function dropAt(x,y){const el=document.elementFromPoint(x,y);if(!el)return null;const d=el.closest('[data-drop]');if(d)return d.dataset.drop;if(el.closest('#view'))return floorAt(x,y);return null}
 function hiliteTargets(){const s=UI.sel;for(const k in SC.zoneHi){const ok=!!s&&validDrop(s,k);SC.zoneHi[k].userData.ok=ok;SC.zoneHi[k].material.opacity=ok?.1:0}}
 // clicks on the floor / labels
@@ -729,18 +770,26 @@ function renderPage(){document.querySelectorAll('#nav [data-page]').forEach(b=>b
  const n={office:G.offers.length+G.jobs.filter(j=>!j.done&&Object.entries(j.mat).some(([k,p])=>p.st==='none'&&!((k==='laser'||k==='alum')&&j.draw>0))).length};document.querySelectorAll('#nav [data-page]').forEach(b=>{const i=b.querySelector('i');if(i)i.textContent=n[b.dataset.page]||'';if(i)i.hidden=!n[b.dataset.page]})}
 function renderHUD(){const s=Math.round(G.rep/20);$('#hud').innerHTML=`<span class="st">${ic('sun',15)} Day ${G.day} · ${clock(G.t)}${inBreak(G.t)?' · break':''}</span><span class="st ${G.cash<0?'bad':''}">${ic('cash',15)} ${fmt(G.cash)}</span><span class="st" title="Reputation ${G.rep}"><span class="stars">${'★'.repeat(s)}</span><span class="dim">${'★'.repeat(5-s)}</span></span><span class="st" title="Crew morale">${ic('face',15)} ${morale()}</span>`}
 function nextStep(){if(!G)return null;const act=G.jobs.filter(j=>!j.done);const kyle=G.crew.find(w=>w.id==='kyle')||G.crew[0];
- const free=(t)=>G.crew.filter(w=>!w.off&&!w.doing&&!inBreak(G.t)&&sk(w,t)>0)[0];
+ const busyBay=w=>ST[w.at]&&ST[w.at].bay&&G.jobs.some(j=>!j.done&&j.place===w.at&&j.phase==='fab'&&anyReady(j));const free=(t)=>G.crew.filter(w=>!w.off&&!w.doing&&!inBreak(G.t)&&sk(w,t)>0&&!busyBay(w))[0];
  for(const s of ['bay0','bay1','bay2']){const j=G.jobs.find(x=>!x.done&&x.place===s&&x.phase==='fab');if(j&&anyReady(j)&&!G.crew.some(w=>w.at===s&&!w.off)){const w=free('fab');const i=j.focus>=0&&asmReady(j,j.focus)?j.focus:j.asm.findIndex((x,k)=>asmReady(j,k));
   if(w)return[`Put ${w.n} on the ${PROD[j.p].short} ${PROD[j.p].asm[i][0].toLowerCase()}`,s,()=>{w.at=s;w.trip=null;j.focus=i;focusBay(s);if(!speed)setSpeed(1)}]}}
  if(!act.length&&G.offers.length)return['Take an order','office'];
  const nm=act.find(j=>Object.entries(j.mat).some(([k,p])=>p.st==='none'&&!(j.draw>0&&(k==='laser'||k==='alum'))));if(nm)return[`Order material for ${PROD[nm.p].short} ${nm.no}`,'office',()=>{buyAll(nm);toast(`Ordered from the usual vendors`)}];
  if(trips().length&&!G.crew.some(w=>w.at==='yard')){const w=G.crew.filter(x=>!x.off&&!x.doing&&!inBreak(G.t)).sort((a,b)=>(!!b.app-!!a.app))[0];if(w)return[`Send ${w.n} to Shipping & receiving`,'yard',()=>{w.at='yard';w.trip=null}]}
- for(const [st,mk,lbl] of [['saw','steel','saw'],['brake','laser','bend'],['tig','alum','aluminum']]){const q=act.find(j=>ok(j,mk)&&canQueue(j,st));if(q)return[`Add ${PROD[q.p].short} to the ${lbl} list`,st,()=>queue(q,st)];
-  if(G.sq[st].some(id=>{const j=job(id);return j&&ok(j,mk)})&&!G.crew.some(w=>w.at===st&&!w.off)&&!G.down[ST[st].t]){const w=free(ST[st].t);if(w)return[`Send ${w.n} to the ${ST[st].n.toLowerCase()}`,st,()=>{w.at=st;w.trip=null}]}}
+ const SL=[['saw','steel','saw'],['brake','laser','bend'],['tig','alum','aluminum']];for(const [st,mk,lbl] of SL){const q=act.find(j=>ok(j,mk)&&canQueue(j,st));if(q)return[`Add ${PROD[q.p].short} to the ${lbl} list`,st,()=>queue(q,st)]}
+ for(const [st,mk] of SL){
+  if(G.sq[st].some(id=>{const j=job(id);return j&&ok(j,mk)})&&!G.crew.some(w=>w.at===st&&!w.off)&&!G.down[ST[st].t]){const w=free(ST[st].t);if(w)return[`Send ${w.n} to the ${ST[st].n.toLowerCase()}`,st,()=>{w.at=st;w.trip=null}];const r=nextHire();if(r&&G.cash>=1000&&!inBreak(G.t))return[`Hire ${r.n} to run the ${ST[st].n.toLowerCase()}`,st,()=>{hire();const nw=G.crew.find(x=>x.id===r.id);if(nw&&sk(nw,ST[st].t)>0){nw.at=st;nw.trip=null}}]}}
  const fb=['bay0','bay1','bay2'].find(s=>open(s)&&!G.jobs.some(j=>!j.done&&j.place===s));const wj=act.find(j=>j.phase==='open');if(fb&&wj)return[`Put ${PROD[wj.p].short} in ${BAYNO[fb]}`,fb,()=>place(wj,fb)];
  const bk=act.find(j=>j.phase==='back');if(bk&&!G.jobs.some(j=>!j.done&&j.place==='asm'))return[`Put ${PROD[bk.p].short} in the Assembly bay`,'asm',()=>place(bk,'asm')];
  if(!speed)return['Press play',null,()=>setSpeed(lastSpeed||1)];
  if(G.offers.length&&act.length<['bay0','bay1','bay2'].filter(open).length)return['Take another order','office'];return null}
+function setObserve(on){UI.observe=on?{i:Math.max(0,G.crew.findIndex(w=>w.doing&&w.doing.kind==='fab')),a:0}:null;document.body.classList.toggle('obs',!!on);if(on){closePop&&closePop();if(UI.focus)UI.focus=null}else{UI.obsHold=0;unfocus()}renderObs();renderAll()}
+function renderObs(){const e=$('#obsbar');if(!UI.observe){e.hidden=true;return}e.hidden=false;const w=G.crew[UI.observe.i%G.crew.length];if(!w)return;const d=w.doing,j=d&&d.jid&&job(d.jid);
+ const what=d?(d.kind==='drive'?d.trip.label:`${TN[d.kind]}${j?' · '+PROD[j.p].short+(d.ai!=null?' '+PROD[j.p].asm[d.ai][0].toLowerCase():''):''}`):(inBreak(G.t)?'on break':why(w));
+ const h=`<button class="sm" data-act="obsprev">◀</button><span><b>Watching ${w.n}</b> · ${what}</span><button class="sm" data-act="obsnext">▶</button><button class="sm" data-act="obsexit">✕ Back to running the shop</button>`;if(e._h!==h){e.innerHTML=h;e._h=h}}
+function renderGoal(){const e=$('#goal');const gs=G&&goalState();if(!gs||UI.observe){e.hidden=true;return}e.hidden=false;const left=DAY-G.t;
+ const h=`<div class="gl"><span class="gt">Shift goal</span><span class="gt">${gs.ok?'done ✓':left>0?hm(left)+' left in shift':'shift over'}</span></div><div><b>${G.goal.t}</b></div>${G.goal.ai!=null?`<div class="bar"><i style="width:${Math.round((gs.ok?1:Math.max(0,gs.p))*100)}%"></i></div>`:''}${gs.bt?`<div class="bn ${gs.bonus?'y':''}">${gs.bonus?'⭐ '+gs.bonus:gs.bt}</div>`:''}`;
+ if(e._h!==h){e.innerHTML=h;e._h=h}e.classList.toggle('done',!!gs.ok)}
 function renderNext(){const b=$('#next'),t=$('#tut');if(!G.tut){b.hidden=true;t.hidden=true;return}const n=nextStep();UI.nextAct=n&&n[2];t.hidden=false;t.classList.toggle('low',!!UI.focus);b.hidden=!n;if(n){const h=`${ic('check',15)} ${n[0]}`;if(b._h!==h){b.innerHTML=h;b._h=h}b.dataset.go=n[1]||''}}
 // ---------- overlays ----------
 function show(h){$('#box').innerHTML=h;$('#ov').hidden=false}function hide(){$('#ov').hidden=true}
@@ -761,7 +810,7 @@ function title(){const a=readSave(SAVE);$('#title').hidden=false;$('#game').hidd
   c.globalAlpha=1;c.drawImage(im,(fr%6)*W,Math.floor(fr/6)*H,W,H,(cv.width-dw)/2,(cv.height-dh)/2,dw,dh);const ph=(el%7);if(ph<.6||ph>6.4){c.fillStyle=`rgba(10,12,14,${ph<.6?1-ph/.6:(ph-6.4)/.6})`;c.fillRect(0,0,cv.width,cv.height)}};
  TT=requestAnimationFrame(loop)}
 function startGame(){UI.focus=null;UI.sel=null;UI.drawer=null;POP=null;$('#title').hidden=true;$('#game').hidden=false;hide();page='shop';if(!SC.R)initScene();resize();for(const id in SC.trucks){SC.scene.remove(SC.trucks[id].g)}SC.trucks={};for(const id in SC.people){SC.scene.remove(SC.people[id])}SC.people={};UI.dirty=true;UI.dirty3d=true;renderAll()}
-function renderAll(){renderHUD();renderPage();renderDock();renderNext();renderAlerts();renderPop();$('#back').hidden=!UI.focus;placeLabels&&SC.R&&placeLabels()}
+function renderAll(){renderHUD();renderGoal();renderPage();renderDock();renderNext();renderAlerts();renderPop();$('#back').hidden=!UI.focus;placeLabels&&SC.R&&placeLabels()}
 const VIEWS={all:[[2,30,30],[1,0,-1]],bays:[[0,18,22],[0,0,2]],back:[[-2,14,6],[-2,0,-9]],yard:[[30,20,22],[26,0,-2]]};
 document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(!v)return;const [p,t]=VIEWS[v.dataset.view];SC.fly={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)}});
 // ---------- events ----------
@@ -778,7 +827,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  case 'loadmenu':show(`<h2>Load game</h2>${slots('load')}<div class="slot"><span><b>Autosave</b><br><span class="mut small">${(s=>s?`Day ${s.day} · ${fmt(s.cash)}`:'None')(readSave(SAVE))}</span></span><button class="sm" data-act="loadauto" ${readSave(SAVE)?'':'disabled'}>Load</button></div><button class="wide" data-act="close">Back</button>`);return;
  case 'loadslot':case 'loadauto':{const s=readSave(a==='loadauto'?SAVE:SLOT(b.dataset.i));if(!s)return;G=s;norm();startGame();UI.morning();toast('Game loaded');return}
  case 'saveslot':G.savedAt=new Date().toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});try{localStorage.setItem(SLOT(b.dataset.i),JSON.stringify(G));toast('Saved to slot '+b.dataset.i)}catch(err){toast('Could not save here')}hide();return;
- case 'menu':lastSpeed=speed||lastSpeed;setSpeed(0);show(`<h2>Paused</h2><button class="pri wide" data-act="resume">Resume</button><h3>${ic('save')} Save game</h3>${slots('save')}<div class="row" style="margin-top:12px"><button data-act="howto">How to play</button><button data-act="devrep">Asset report</button><button data-act="home">Title screen</button></div>`);return;
+ case 'menu':lastSpeed=speed||lastSpeed;setSpeed(0);show(`<h2>Paused</h2><button class="pri wide" data-act="resume">Resume</button><h3>${ic('save')} Save game</h3>${slots('save')}<div class="row" style="margin-top:12px"><button data-act="howto">How to play</button><button data-act="tmusic">Music: ${AU.pref.music?'on':'off'}</button><button data-act="tsfx">Sounds: ${AU.pref.sfx?'on':'off'}</button><button data-act="devrep">Asset report</button><button data-act="home">Title screen</button></div>`);return;
+ case 'snd':{const on=AU.pref.music||AU.pref.sfx;if(on===AU.pref.music)AU.toggle('music');if(on===AU.pref.sfx)AU.toggle('sfx');return}
+ case 'tmusic':case 'tsfx':AU.toggle(a==='tmusic'?'music':'sfx');b.textContent=(a==='tmusic'?'Music: ':'Sounds: ')+(AU.pref[a==='tmusic'?'music':'sfx']?'on':'off');return;
+ case 'observe':setObserve(true);return;case 'obsexit':setObserve(false);return;
+ case 'obsnext':case 'obsprev':UI.observe.i=(UI.observe.i+(a==='obsnext'?1:G.crew.length-1))%G.crew.length;UI.obsHold=0;renderObs();return;
  case 'resume':case 'start':hide();setSpeed(lastSpeed||1);return;
  case 'howto':show(HOWTO);return;case 'devrep':devReport();return;case 'close':hide();return;
  case 'home':autosave();setSpeed(0);hide();closePop();title();return;
@@ -799,8 +852,87 @@ let last=performance.now(),acc=0;const SPDV=[0,10,25,60];
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;requestAnimationFrame(loop);if(!G||$('#game').hidden)return;
  if(speed&&$('#ov').hidden){let m=dt*SPDV[speed];while(m>0){const s=Math.min(1,m);step(s);m-=s;if(G.t>=DAY){endDay();break}}}
  if(UI.dirty)UI.dirty3d=true;if(page==='shop')frame3d(dt);
- acc+=dt;if(acc>.4){acc=0;UI.dirty3d=true;renderHUD();renderNext();if(!DR&&Date.now()>HOLD){renderDock();renderPop();renderAlerts();$('#back').hidden=!UI.focus;if(UI.dirty&&page!=='shop'&&!document.activeElement.matches('input[type=range]'))renderPage();else if(page==='office'&&UI.dirty)renderPage()}UI.dirty=false}}
-window.__gvc={SC,get G(){return G},PROD,MODELS,ASSETS,focusBay,unfocus,devReport,accept,offer,hire,place,syncPrep,nextStep,renderNext};window.addEventListener('hashchange',()=>{if(location.hash==='#dev'&&G)devReport()});title();requestAnimationFrame(loop);
+ acc+=dt;if(acc>.4){acc=0;UI.dirty3d=true;renderHUD();renderNext();renderGoal();renderObs();if(!DR&&Date.now()>HOLD){renderDock();renderPop();renderAlerts();$('#back').hidden=!UI.focus;if(UI.dirty&&page!=='shop'&&!document.activeElement.matches('input[type=range]'))renderPage();else if(page==='office'&&UI.dirty)renderPage()}UI.dirty=false}}
+window.__gvc={SC,get G(){return G},PROD,MODELS,ASSETS,focusBay,unfocus,devReport,accept,offer,hire,place,syncPrep,nextStep,renderNext,step,queue,endDay,goalState,get AU(){return AU}};window.addEventListener('hashchange',()=>{if(location.hash==='#dev'&&G)devReport()});title();requestAnimationFrame(loop);
+
+// ---------- sound: everything is made in the browser (no audio files) ----------
+const AU=(()=>{
+ const KEY='gvc-sim3-audio';let pref={music:true,sfx:true};try{Object.assign(pref,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+ let ac=null,master,musicBus,sfxBus,loops={},nextBar=0,bar=0,timer=null,lastThunk=0,lastImpact=0,prevDown='';
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pref))}catch(e){}};
+ function noiseBuf(sec,fn){const n=Math.floor(ac.sampleRate*sec),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=fn(i,i/ac.sampleRate);return b}
+ function start(){if(ac){if(ac.state==='suspended')ac.resume();return}
+  try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
+  const comp=ac.createDynamicsCompressor();comp.connect(master);
+  musicBus=ac.createGain();musicBus.gain.value=pref.music?.16:0;musicBus.connect(comp);
+  sfxBus=ac.createGain();sfxBus.gain.value=pref.sfx?.55:0;sfxBus.connect(comp);
+  // MIG: steady hiss with random crackle pops
+  let pop=0;const weld=noiseBuf(3,()=>{if(Math.random()<.004)pop=1;pop*=.985;return (Math.random()*2-1)*(.18+pop*.9)});
+  loops.weld=mkLoop(weld,[['highpass',900],['bandpass',3200,.6]]);
+  // saw: blade hum plus cutting hiss
+  const saw=noiseBuf(2,(i,t)=>.35*Math.sin(2*Math.PI*118*t)+.18*Math.sin(2*Math.PI*236*t)+.25*(Math.random()*2-1)*(.7+.3*Math.sin(2*Math.PI*1.3*t)));
+  loops.saw=mkLoop(saw,[['bandpass',1400,.8]]);
+  // TIG: soft buzz
+  const tig=noiseBuf(2,(i,t)=>.25*Math.sign(Math.sin(2*Math.PI*60*t))*.3+.12*(Math.random()*2-1));
+  loops.tig=mkLoop(tig,[['bandpass',2400,1.2]]);
+  schedMusic()}
+ function mkLoop(buf,filters){const s=ac.createBufferSource();s.buffer=buf;s.loop=true;let n=s;for(const [t,f,q] of filters){const b=ac.createBiquadFilter();b.type=t;b.frequency.value=f;if(q)b.Q.value=q;n.connect(b);n=b}
+  const g=ac.createGain();g.gain.value=0;n.connect(g);g.connect(sfxBus);s.start();return g}
+ const set=(g,v)=>g&&g.gain.setTargetAtTime(v,ac.currentTime,.12);
+ // ---- one-shots ----
+ function tone(f,t0,dur,type='sine',vol=.3,bus=sfxBus,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.008);g.gain.exponentialRampToValueAtTime(.0008,t0+dur);o.connect(g);g.connect(bus);o.start(t0);o.stop(t0+dur+.05)}
+ function burst(t0,dur,ftype,f,vol,bus=sfxBus,q=1){const s=ac.createBufferSource();s.buffer=noiseBuf(dur,()=>Math.random()*2-1);const b=ac.createBiquadFilter();b.type=ftype;b.frequency.value=f;b.Q.value=q;const g=ac.createGain();
+  g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+dur);s.connect(b);b.connect(g);g.connect(bus);s.start(t0)}
+ const FX={
+  click(){const t=ac.currentTime;tone(1800,t,.04,'square',.04)},
+  cash(){const t=ac.currentTime;burst(t,.08,'highpass',3000,.25);tone(1568,t+.05,.5,'triangle',.22);tone(2093,t+.12,.7,'triangle',.2);burst(t+.18,.25,'bandpass',5000,.12,sfxBus,4)},
+  ding(){const t=ac.currentTime;tone(880,t,.35,'sine',.22);tone(1320,t+.12,.6,'sine',.2)},
+  thunk(){const t=ac.currentTime;tone(95,t,.35,'sine',.5,sfxBus,42);burst(t,.12,'lowpass',500,.35);burst(t+.02,.5,'bandpass',300,.06,sfxBus,2)},
+  impact(){const t=ac.currentTime;for(let i=0;i<9;i++)burst(t+i*.035,.03,'bandpass',900+Math.random()*300,.18,sfxBus,3)},
+  clunk(){const t=ac.currentTime;tone(160,t,.5,'sawtooth',.18,sfxBus,55);burst(t,.3,'lowpass',400,.4);tone(70,t+.25,.6,'sine',.3)},
+  horn(){const t=ac.currentTime;tone(311,t,.55,'sawtooth',.12);tone(392,t,.55,'sawtooth',.1);tone(311,t+.7,.8,'sawtooth',.12);tone(392,t+.7,.8,'sawtooth',.1)},
+  whistle(){const t=ac.currentTime;tone(1180,t,1.1,'sine',.15,sfxBus,1250);tone(1480,t,1.1,'sine',.08,sfxBus,1560)},
+  clang(){const t=ac.currentTime;[523,1187,1663,2310,3170].forEach((f,i)=>tone(f*(.97+Math.random()*.06),t+i*.004,1.1-i*.15,'sine',.12-i*.015));burst(t,.06,'highpass',2500,.3);tone(180,t+.12,.25,'sine',.15,sfxBus,90)},
+  ack(){const t=ac.currentTime;tone(520,t,.09,'triangle',.12);tone(780,t+.06,.14,'triangle',.11)},
+  order(){const t=ac.currentTime;tone(660,t,.12,'triangle',.15);tone(990,t+.08,.18,'triangle',.13)}};
+ function fx(n){if(!ac||!pref.sfx)return;try{FX[n]()}catch(e){}}
+ // ---- shop radio: easygoing blues-rock loop in E, made up as it plays ----
+ const BPM=88,B=60/BPM,PROG=[[40,44,47],[40,44,47],[45,49,52],[40,44,47],[47,51,54],[45,49,52],[40,44,47],[47,51,54]];
+ const mf=m=>440*Math.pow(2,(m-69)/12),PENT=[52,55,57,59,62,64,67,69];
+ function schedMusic(){nextBar=ac.currentTime+.1;timer=setInterval(()=>{if(!ac)return;while(nextBar<ac.currentTime+1.2){playBar(nextBar,bar++);nextBar+=4*B}},250)}
+ function strum(notes,t,vol){notes.forEach((n,i)=>{const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.value=mf(n+12);f.type='lowpass';f.frequency.value=1400;
+  const s=t+i*.018;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(vol,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+B*1.6);o.connect(f);f.connect(g);g.connect(musicBus);o.start(s);o.stop(s+B*1.8)})}
+ function playBar(t,n){if(!pref.music)return;const ch=PROG[n%PROG.length],root=ch[0]-12;
+  for(let b=0;b<4;b++){const s=t+b*B;
+   tone(mf(b%2?root+7:root),s,B*.9,'triangle',.5,musicBus);                       // bass
+   if(b===0||b===2)tone(120,s,.25,'sine',.6,musicBus,45);                           // kick
+   if(b===1||b===3)burst(s,.16,'bandpass',1800,.28,musicBus,.7);                    // snare
+   burst(s,.04,'highpass',7000,.07,musicBus);burst(s+B*.66,.04,'highpass',7000,.05,musicBus); // shuffle hats
+   if(b===1||b===3)strum(ch,s,.05)}
+  if(n%4===3){for(let i=0;i<4;i++)if(Math.random()<.7){const m=PENT[Math.floor(Math.random()*PENT.length)];const s=t+i*B*.5+B*2;
+   const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='square';o.frequency.value=mf(m+12);f.type='lowpass';f.frequency.value=1800;
+   g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.04,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+B*.6);o.connect(f);f.connect(g);g.connect(musicBus);o.start(s);o.stop(s+B*.7)}}}
+ // ---- follow the shop floor ----
+ function tick(){if(!ac)return;const on=typeof G!=='undefined'&&G&&!$('#game').hidden&&speed>0&&!inBreak(G.t);
+  const c={fab:0,saw:0,bend:0,tig:0,assy:0};if(on)for(const w of G.crew){const d=w.doing;if(d&&!w.off&&c[d.kind]!==undefined)c[d.kind]++}
+  const near=UI.focus&&G&&G.crew.some(w=>w.at===UI.focus&&w.doing)?1.6:1;
+  set(loops.weld,Math.min(1,(typeof SC!=='undefined'&&SC.arcLive!=null?SC.arcLive:c.fab)*.45)*near);set(loops.saw,c.saw?.55:0);set(loops.tig,c.tig?.4:0);
+  const now=ac.currentTime;if(c.bend&&now-lastThunk>2.6/Math.max(1,speed*.7)){lastThunk=now;fx('thunk')}
+  if(c.assy&&now-lastImpact>3.5){lastImpact=now;fx('impact')}
+  if(G){const d=JSON.stringify(G.down||{});if(d!==prevDown){if(Object.values(G.down||{}).some(Boolean)&&prevDown&&d.length>prevDown.length)fx('clunk');prevDown=d}}}
+ setInterval(tick,150);
+ function toggle(k){pref[k]=!pref[k];save();start();if(k==='music')set(musicBus,pref.music?.16:0);else set(sfxBus,pref.sfx?.55:0);renderBtn()}
+ function renderBtn(){const b=document.querySelector('#snd');if(b){b.textContent=pref.music||pref.sfx?'🔊':'🔇';b.title='Sound'}}
+ addEventListener('pointerdown',e=>{start();if(e.target.closest&&e.target.closest('button'))fx('click')},true);
+ return {fx,toggle,pref,start,renderBtn,levels:()=>ac?{state:ac.state,weld:+loops.weld.gain.value.toFixed(2),saw:+loops.saw.gain.value.toFixed(2),music:+musicBus.gain.value.toFixed(2),sfx:+sfxBus.gain.value.toFixed(2)}:null}})();
+// hook sounds onto game events
+{const wrap=(f,n)=>function(...a){const r=f.apply(this,a);AU.fx(n);return r};
+ accept=wrap(accept,'cash');deliver=wrap(deliver,'horn');hire=wrap(hire,'ding');buyAll=wrap(buyAll,'order');repair=wrap(repair,'ding');
+ const _d=deliver;deliver=function(...a){const r=_d.apply(this,a);setTimeout(()=>AU.fx('cash'),900);return r};
+ const _e=endDay;endDay=function(...a){AU.fx('whistle');return _e.apply(this,a)}}
+AU.renderBtn();
 
 </script>
 </body></html>
