@@ -3,7 +3,7 @@
 <title>Gordeyville Customs shop sim</title>
 <meta name="claude:search" content="A 3D shop management game for a custom truck fabrication shop. The player takes orders for picker decks, tote trucks, winch tractors and BBQ trailers, buys steel and parts from vendors, drags jobs onto the saw, press brake and welding bays, drags crew onto stations, sends builds to the paint shop and delivers them, while hiring staff and managing prices, wages and monthly bills. Isometric 3D shop floor with real truck models, a title screen with rotating truck renders, and save slots, like a tycoon game.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>setTimeout(()=>{const m=document.getElementById("tmenu");if(m&&!m.children.length)m.innerHTML='<p style="color:#fff">The game engine did not load. Check the internet connection and reload the page.</p><button onclick="location.reload()">Reload</button>'},12000)</script><script type="importmap">{"imports":{"three":"./assets/three/build/three.module.js","three/addons/":"./assets/three/examples/jsm/"}}</script>
 <style>
 :root{color-scheme:dark;--bg:#0e1114;--pan:#171c20;--pan2:#20262c;--ink:#eef1f3;--mut:#8f9ba5;--acc:#ff6a13;--ok:#6fd36b;--warn:#f2c200;--bad:#ff5a5a;--line:#2e363e}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
@@ -19,6 +19,9 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .bar,.pb{display:block;height:5px;background:#0f1418;border-radius:3px;overflow:hidden;margin:5px 0}.bar b,.pb b{display:block;height:100%;background:var(--acc)}
 .av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#111;font:700 11px Inter;flex:none}.av.big{width:46px;height:46px;font-size:15px}.av.s{width:22px;height:22px;font-size:9px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){nav .t{display:none}nav button{padding:6px 7px}nav{gap:1px}header{gap:4px 8px;padding:4px 8px}header img{max-height:24px}.goal{font-size:12px;max-width:64vw;padding:5px 9px}.cue{font-size:12px;max-width:86vw;white-space:normal}}
+@media(max-height:500px){nav .t{display:none}header{padding:2px 8px;border-bottom-width:2px}header img{max-height:22px}.goal{bottom:44px;padding:4px 9px;font-size:12px}.goal .bn,.goal .gl .gt:last-child{display:none}#dbar{padding:4px 8px;gap:5px}.tut{top:6px}#pop{max-height:calc(100% - 12px);top:6px}}
+.vols{display:grid;gap:8px;margin:12px 0}.vols label{display:flex;justify-content:space-between;align-items:center;gap:12px}.vols input{flex:1;max-width:220px;accent-color:var(--acc)}
 </style></head><body>
 <style>
 #title{position:fixed;inset:0;z-index:30;background:#0a0c0e}#title[hidden]{display:none}
@@ -29,9 +32,9 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .tbox .tag{font:600 17px Oswald,sans-serif;letter-spacing:7px;color:var(--acc);margin:14px 0 26px;text-align:center}
 #tmenu{display:flex;flex-direction:column;gap:10px}#tmenu button{min-height:54px;font:600 20px Oswald,sans-serif;letter-spacing:1px;background:rgba(32,38,44,.85);backdrop-filter:blur(4px)}#tmenu button.pri{background:var(--acc)}
 #tcap{position:absolute;z-index:2;right:24px;bottom:20px;font:600 14px Oswald;letter-spacing:2px;color:#cfd6dc;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:8px}
-@media(max-width:700px){#title::after{background:linear-gradient(0deg,rgba(8,10,12,.95) 0%,rgba(8,10,12,.6) 60%,rgba(8,10,12,.2))}.tbox{top:auto;bottom:24px;transform:none;left:50%;margin-left:min(-220px,-44vw)}.tbox img{width:70%;margin:0 auto}}
+@media(max-width:700px){#title::after{background:linear-gradient(0deg,rgba(8,10,12,.95) 0%,rgba(8,10,12,.6) 60%,rgba(8,10,12,.2))}.tbox{top:auto;bottom:24px;transform:none;left:50%;margin-left:max(-220px,-44vw)}.tbox img{width:70%;margin:0 auto}}
 </style>
-<div id="title"><canvas id="tcv"></canvas><div class="tbox"><img src="assets/logo.png" alt="Gordeyville Customs"><div class="tag">SHOP SIM</div><div id="tmenu"></div><details class="news"><summary>What's new (Dec 16)</summary><ul><li>New music: three recorded easy-listening tracks that shuffle while you work (Music toggle in the menu)</li><li>Shop rebuilt left to right: receiving → racks → saw, drill, brake → prepared rack → bays → assembly</li><li>Real pieces and packages: route each delivery, watch carts move, send a finished package to the bay</li><li>Somebody has to push the carts, so free hands matter</li><li>Map tab: vendors, pickup runs, delivery countdowns. Viking is across town now</li><li>Jobs tab: what is holding up each job, assembly by assembly</li><li>Stay late: from 4 pm you can keep the crew 2h on overtime</li><li>Pre-paint inspection before Viking; sometimes it finds rework</li><li>Shift goal, end-of-shift report, music and shop sounds</li><li>Keys: Space pause · 1 2 3 speed · M map · Esc back</li></ul></details></div><div id="tcap"></div></div>
+<div id="title"><canvas id="tcv"></canvas><div class="tbox"><img src="assets/logo.png" alt="Gordeyville Customs"><div class="tag">SHOP SIM</div><div id="tmenu"></div><details class="news"><summary>What's new (Dec 16)</summary><ul><li>New music: three recorded tracks, with music and shop-sound volume sliders in the menu</li><li>The orange button shows you where first; press it again to have it done for you</li><li>Green button sends every ready package to its bay at once</li><li>One person per machine; extra welders on one bay help less each</li><li>People go back to their own station when they run out of work</li><li>Tighter due dates, stock material is charged, the first Avalanche pays its balance, and on-time jobs build reputation</li><li>Delivery moment: the truck drives out and you get a job profit sheet</li><li>Overtime offered whenever work is waiting; one Viking trip can drop one job and bring another back</li><li>Fixes: price shown is price charged, popups no longer shift the view, skip tutorial asks first, new game warns before overwriting your autosave, phone layout</li></ul><ul style="display:none"><li>Shop rebuilt left to right: receiving → racks → saw, drill, brake → prepared rack → bays → assembly</li><li>Real pieces and packages: route each delivery, watch carts move, send a finished package to the bay</li><li>Somebody has to push the carts, so free hands matter</li><li>Map tab: vendors, pickup runs, delivery countdowns. Viking is across town now</li><li>Jobs tab: what is holding up each job, assembly by assembly</li><li>Stay late: from 4 pm you can keep the crew 2h on overtime</li><li>Pre-paint inspection before Viking; sometimes it finds rework</li><li>Shift goal, end-of-shift report, music and shop sounds</li><li>Keys: Space pause · 1 2 3 speed · M map · Esc back</li></ul></details></div><div id="tcap"></div></div>
 <style>
 #game{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr}#game[hidden]{display:none}
 header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:6px 12px;background:#080a0c;border-bottom:3px solid var(--acc);z-index:6}
@@ -70,7 +73,7 @@ header img{height:38px;width:auto}
 
 .goal .ot{pointer-events:auto;margin-top:6px;width:100%}.goal{position:absolute;left:12px;bottom:52px;z-index:3;background:rgba(14,17,20,.9);border:1px solid #2c333a;border-radius:10px;padding:7px 12px 8px;min-width:280px;max-width:min(520px,70vw);font-size:13px;pointer-events:none}.goal b{color:#fff}.goal .gl{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.goal .gt{color:#9aa4ad;font-size:11px;text-transform:uppercase;letter-spacing:.08em}.goal .bar{height:5px;background:#2a3036;border-radius:3px;margin-top:5px;overflow:hidden}.goal .bar i{display:block;height:100%;background:#4fb26a}.goal.done{border-color:#4fb26a}.goal .bn{font-size:11.5px;color:#9aa4ad;margin-top:4px}.goal .bn.y{color:#ffd35a}.goal[hidden]{display:none}.rep{background:#161b20;border:1px solid #2c333a;border-radius:8px;padding:8px 10px;display:grid;gap:5px;font-size:13.5px}@media(max-width:900px){.goal{min-width:0;max-width:70vw;bottom:88px}.cue{top:58px}}
 .lb .go{background:#ff6a13;color:#111;font-weight:700;font-size:11px;border-radius:6px;padding:1px 6px;margin-left:3px;white-space:nowrap}.lb .wt{background:#ffd35a;color:#111;font-weight:700;font-size:10.5px;border-radius:6px;padding:1px 6px;margin-left:3px;white-space:nowrap}.lb.popl{background:rgba(20,60,32,.92);border:1px solid #4fb26a;color:#d8ffe0;font-weight:700;font-size:13px;padding:4px 9px;border-radius:8px;white-space:nowrap;pointer-events:none}.obsbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;display:flex;gap:8px;align-items:center;background:rgba(14,17,20,.88);border:1px solid #2c333a;border-radius:10px;padding:6px 8px;font-size:13.5px;white-space:nowrap}.obsbar[hidden]{display:none}body.obs #dbar,body.obs .tut,body.obs .alerts,body.obs #pop,body.obs .views,body.obs #goal,body.obs #back,body.obs #labels .lb.st{display:none!important}
-.cue{position:absolute;left:50%;transform:translateX(-50%);top:12px;z-index:4;background:#ff6a13;color:#111;font-weight:700;border-radius:10px;padding:7px 12px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.4)}.cue[hidden]{display:none}.lb.act{border-color:#ff6a13;box-shadow:0 0 0 2px rgba(255,106,19,.35);cursor:pointer}.lb[data-pick]{cursor:pointer;pointer-events:auto}.lb i.okc{background:#4fb26a;color:#fff}.lb em.go2{font-style:normal;background:#4fb26a;color:#fff;border-radius:5px;padding:0 5px;margin-left:4px}.plist{display:grid;gap:4px;margin:8px 0;max-height:220px;overflow:auto}.pi{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;font-size:13px;padding:4px 6px;background:#161b20;border-radius:6px}.pk{width:14px;height:6px;border-radius:2px;background:#aab3b9}.pk.bent{height:10px;width:10px;border-left:3px solid #7f8b95;border-bottom:3px solid #7f8b95;background:none;border-radius:0}.pk.flat{height:10px;width:12px;background:#93a0aa}.sti.big{font-size:20px}
+.cue{position:absolute;left:50%;transform:translateX(-50%);top:12px;z-index:4;background:#ff6a13;color:#111;font-weight:700;border-radius:10px;padding:7px 12px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.4)}.cue[hidden]{display:none}.cue.pk{top:auto;bottom:14px;background:#34c46a;animation:pulse 2.4s ease-in-out infinite}.lb.act{border-color:#ff6a13;box-shadow:0 0 0 2px rgba(255,106,19,.35);cursor:pointer}.lb[data-pick]{cursor:pointer;pointer-events:auto}.lb i.okc{background:#4fb26a;color:#fff}.lb em.go2{font-style:normal;background:#4fb26a;color:#fff;border-radius:5px;padding:0 5px;margin-left:4px}.plist{display:grid;gap:4px;margin:8px 0;max-height:220px;overflow:auto}.pi{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;font-size:13px;padding:4px 6px;background:#161b20;border-radius:6px}.pk{width:14px;height:6px;border-radius:2px;background:#aab3b9}.pk.bent{height:10px;width:10px;border-left:3px solid #7f8b95;border-bottom:3px solid #7f8b95;background:none;border-radius:0}.pk.flat{height:10px;width:12px;background:#93a0aa}.sti.big{font-size:20px}
 .mapw{position:relative;background:#1a2a22;border:1px solid #2c333a;border-radius:12px;overflow:hidden}.mapw svg{display:block;width:100%;height:auto}.mapw text{font-family:Inter,Arial;fill:#e8edf1}.mapw .vn{font-weight:700;font-size:15px}.mapw .vs{font-size:12px;fill:#c3ccd3}.mapw .cd{font-size:12px;font-weight:700}.mapleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 2px;color:#b8c2ca}.maplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:10px}.maplist .card{padding:8px 10px;font-size:13px}
 #next.hint{background:#2a3036;color:#ffd35a;border:1px solid #ffd35a;box-shadow:none}
 .news{margin-top:14px;max-width:340px;font-size:13px;color:#c3ccd3;background:rgba(11,13,15,.75);border:1px solid #2c333a;border-radius:10px;padding:8px 12px}.news summary{cursor:pointer;color:#ffd35a;font-weight:700}.news ul{margin:8px 0 2px 18px;padding:0;display:grid;gap:4px}
@@ -82,7 +85,7 @@ header img{height:38px;width:auto}
 #dbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;background:#0b0e11;border-top:1px solid var(--line)}
 .db{display:flex;align-items:center;gap:7px;font-weight:600}.db.on{border-color:#6b7780;background:#26313b}.db .n{color:var(--mut);font-size:12px;font-weight:500}
 .selhint{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:13px;padding:0 4px}
-#drawer{background:#0d1114;border-top:1px solid var(--line);padding:8px 10px 4px}#drawer[hidden]{display:none}.dh{margin:2px 0 2px}
+#drawer{background:rgba(13,17,20,.97);border-top:1px solid var(--line);padding:8px 10px 4px;position:absolute;left:0;right:0;bottom:var(--dbh,52px);z-index:6;max-height:45%;overflow:auto}#drawer[hidden]{display:none}.dh{margin:2px 0 2px}
 .jc.sel,.cc.sel{border-color:var(--acc);box-shadow:0 0 0 2px rgba(255,106,19,.45)}.jc{border-left-color:#5a6670}
 .lb.st i{background:#3a444d;color:#e6ebef}.lb.st em{background:#7a2b2b}.lb.st.bay{min-width:0;padding:5px 11px;border-radius:14px}.lb.st.bay .iss{display:block;color:var(--warn);font-size:11px;font-weight:600}.lb.st.warnb{border-color:#6b5512}
 .lb.tgt{border-color:var(--ok);box-shadow:0 0 0 2px rgba(111,211,107,.35)}.lb.wl.sel .av{box-shadow:0 0 0 3px var(--acc)}.lb .q{width:9px;height:9px;border-radius:50%;background:#9aa5ae;display:block}
@@ -103,7 +106,7 @@ header img{height:38px;width:auto}
 <div id="game" hidden><header><img src="assets/logo.png" alt="Gordeyville Customs">
 <nav id="nav"><button data-page="shop" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M7 21v-7h10v7M7 17h10"/></svg><span class="t">Shop</span></button><button data-page="office"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8 11h8M8 15h6"/></svg><span class="t">Office</span><i hidden></i></button><button data-page="jobs"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8 11h8M8 15h6"/></svg><span class="t">Jobs</span></button><button data-page="map"><svg class="i" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><span class="t">Map</span></button><button data-page="crew"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14.5c3 0 6 2 6 5.5"/></svg><span class="t">Crew</span></button><button data-page="money"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-7M22 20H2"/></svg><span class="t">Money</span></button><button data-page="log"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="t">Log</span></button></nav>
 <div id="hud"></div><div id="spd"><button data-s="0" title="Pause">❚❚</button><button data-s="1" title="Normal">▶</button><button data-s="2" title="Fast">▶▶</button><button data-s="3" title="Faster">▶▶▶</button><button id="snd" data-act="snd" title="Sound">🔊</button><button data-act="menu" title="Menu">☰</button></div></header>
-<section id="shop"><div id="view"><div id="labels"></div><div class="goal" id="goal" hidden></div><button class="cue" id="cue" data-act="cue" hidden></button><div class="tut" id="tut" hidden><button id="next" hidden></button><button class="sm skip" data-act="skiptut">Skip tutorial</button></div><div class="alerts" id="alerts" hidden></div><button id="back" data-act="unfocus" hidden>← Overview</button><div class="views"><button data-view="all">Fit shop</button><button data-view="recv">Receiving</button><button data-view="prep">Prep</button><button data-view="bays">Bays</button><button data-view="paint">Paint & assembly</button><button data-act="observe" class="watch">👁 Watch the floor</button></div><div class="obsbar" id="obsbar" hidden></div><div id="pop" hidden></div></div>
+<section id="shop"><div id="view"><div id="labels"></div><div class="goal" id="goal" hidden></div><button class="cue" id="cue" data-act="cue" hidden></button><button class="cue pk" id="pcue" data-act="sendall" hidden></button><div class="tut" id="tut" hidden><button class="sm skip" data-act="skiptut" title="Turn the tutorial off">✕</button><button id="next" hidden></button></div><div class="alerts" id="alerts" hidden></div><button id="back" data-act="unfocus" hidden>← Overview</button><div class="views"><button data-view="all">Fit shop</button><button data-view="recv">Receiving</button><button data-view="prep">Prep</button><button data-view="bays">Bays</button><button data-view="paint">Paint & assembly</button><button data-act="observe" class="watch">👁 Watch the floor</button></div><div class="obsbar" id="obsbar" hidden></div><div id="pop" hidden></div></div>
 <div id="drawer" hidden></div><div id="dbar"></div></section>
 <style>
 #page{overflow:auto;min-height:0}#page[hidden]{display:none}
@@ -118,7 +121,7 @@ header img{height:38px;width:auto}
 .person{border-top:4px solid var(--c)}.skills{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;color:var(--mut)}.skills span{display:flex;align-items:center;gap:4px}.skills i{display:flex;gap:2px}.skills i b,.skills i s{width:8px;height:8px;border-radius:2px;background:var(--acc)}.skills i s{background:#323a42}
 .hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;padding:3px 0}.hb .bar{height:8px;margin:3px 0 0}
 input[type=range]{width:100%;accent-color:var(--acc);height:34px}
-.log p{display:flex;gap:10px;margin:0;padding:5px 0;border-top:1px solid #262e35;font-size:13px}.log p span:first-child{white-space:nowrap}
+.log p{display:flex;gap:10px;margin:0;padding:5px 0;border-top:1px solid #262e35;font-size:13px}.log p span:first-child{white-space:nowrap;flex:0 0 auto;min-width:84px}
 .ov{position:fixed;inset:0;background:rgba(5,7,9,.8);display:flex;align-items:center;justify-content:center;padding:16px;z-index:40}.ov[hidden]{display:none}
 .box{background:var(--pan);border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:16px;max-width:520px;width:100%;padding:22px;max-height:90vh;overflow:auto}.box h2{font:700 34px/1 Oswald;margin:0 0 12px}.box h3{display:flex;gap:6px;align-items:center;font:600 16px Oswald}
 .ev{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid #262e35;font-size:14px}.ev svg{color:var(--acc);margin-top:2px}
@@ -136,7 +139,7 @@ import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 // ===================== GAME LOGIC =====================
 const $=s=>document.querySelector(s);
-const DAY=540,BRK=[[120,135],[240,270],[420,435]],MONTH=20,SAVE='gvc-sim4-auto',HF=.75;
+const DAY=540,BRK=[[120,135],[240,270],[420,435]],MONTH=20,SAVE='gvc-sim4-auto',HF=.75,HFW=1,HFP=.45;
 const fmt=n=>(n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString();
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
 const dayEnd=()=>DAY+((typeof G!=='undefined'&&G&&G.ot)||0);
@@ -152,16 +155,16 @@ const VEN={
  amazon:{n:'Amazon',c:{lights:3},m:.82,late:.3,wrong:.15,note:'Cheap lights. Sometimes late or the wrong part.'}};
 // asm: [name, weld hours, model match]
 const PROD={
- PT:{n:'Picker deck',c:'PT',price:58000,due:12,paint:3200,pd:3,cust:['Sundown','Wapiti Energy','Clearwater Services','Peace River Oilfield'],mat:{steel:4500,laser:3800,hw:14000,lights:1200},cut:14,bend:15,tig:0,
+ PT:{n:'Picker deck',c:'PT',price:58000,due:9,paint:3200,pd:3,cust:['Sundown','Wapiti Energy','Clearwater Services','Peace River Oilfield'],mat:{steel:4500,laser:3800,hw:14000,lights:1200},cut:14,bend:15,tig:0,
   asm:[['Subframe',14,p=>/^Sub.Frame/.test(p)],['Rear apron',10,p=>/^Rear.Apron/.test(p)],['Shovel rack',10,p=>/^Shovel.Rack/.test(p)],['Big cabinet',24,p=>/^Big.Cabinet|^Cabinet.Headache/.test(p)],['Deck',22,p=>/^Top.Frame|^Fifth.wheel|^Rear.Belly|^Picker.mounting/.test(p)]],
   fin:['Deck boards, wiring & HIAB',26,p=>/^Wood.Deck|^HIAB/.test(p)],model:'pt',short:'Picker'},
- DT:{n:'Tote truck',c:'DT',price:62000,due:14,custom:1,paint:3200,pd:3,cust:['Onyx','Elite','Smoky River Fluids','Northern Totes'],mat:{steel:5200,laser:3000,alum:1400,hw:16000,lights:1100},cut:18,bend:13,tig:10,
+ DT:{n:'Tote truck',c:'DT',price:62000,due:11,custom:1,paint:3200,pd:3,cust:['Onyx','Elite','Smoky River Fluids','Northern Totes'],mat:{steel:5200,laser:3000,alum:1400,hw:16000,lights:1100},cut:18,bend:13,tig:10,
   asm:[['Deck & subframe',22,p=>/^Frame Subassembly/.test(p)&&!/Side rails|Rear rail|Fifth wheel/.test(p)],['Side & rear rails',13,p=>/Side rails|Rear rail/.test(p)],['Fifth wheel',5,p=>/Fifth wheel/.test(p)],['Headache rack',9,p=>/^Head ache rack/.test(p)],['Front deck',6,p=>/^Front Deck section/.test(p)],['Rear apron',9,p=>/^Rear Apron/.test(p)],['Belly boxes',5,p=>/^Belly box/.test(p)],['Ladder, placards & flaps',4,p=>/^simple ladder|^Placard|^methanol|^Mudflaps/.test(p)]],
   tigM:p=>/^Hexagonal tank/.test(p),fin:['Totes, pump & wiring',30,p=>/^IBCTank|OIL COOLER/.test(p)],model:'dt',short:'Tote'},
- WT:{n:'Winch tractor',c:'WT',price:165000,due:25,custom:1,rep:25,paint:6000,pd:4,cust:['Avalanche','Prime Towing','Big Rig Recovery'],mat:{steel:11000,laser:9000,alum:4500,hw:42000,lights:2400},cut:21,bend:22,tig:20,
+ WT:{n:'Winch tractor',c:'WT',price:165000,due:18,custom:1,rep:25,paint:6000,pd:4,cust:['Avalanche','Prime Towing','Big Rig Recovery'],mat:{steel:11000,laser:9000,alum:4500,hw:42000,lights:2400},cut:21,bend:22,tig:20,
   asm:[['Subframe & fifth wheel',24,null,7,3],['Headache & winch rack',36,null,8,6],['Window cage',6,null,3,0],['Hydraulic tank',21,null,1,5],['Chain baskets & hangers',15,null,0,5],['Rear apron',17,null,2,3],['Fender mounts',6,null,2,0]],
   fin:['Winch, hydraulics, lights & fenders',52],model:'wt',short:'Avalanche'},
- BQ:{n:'BBQ trailer',c:'BQ',price:24000,due:10,paint:1800,pd:2,trailer:1,cust:['Big Smoke BBQ','Prairie Pit Crew','GP Rodeo Committee','Wapiti Catering'],mat:{steel:3800,laser:1600,hw:2800,lights:300},cut:9,bend:7,tig:0,
+ BQ:{n:'BBQ trailer',c:'BQ',price:24000,due:8,paint:1800,pd:2,trailer:1,cust:['Big Smoke BBQ','Prairie Pit Crew','GP Rodeo Committee','Wapiti Catering'],mat:{steel:3800,laser:1600,hw:2800,lights:300},cut:9,bend:7,tig:0,
   asm:[['Trailer frame',12],['Cook chamber',15],['Firebox',10],['Stack & warming box',6],['Doors & grates',8]],fin:['Axle, lights & handles',11],short:'BBQ'}};
 const ROSTER=[
  {id:'kyle',n:'Kyle',r:'Owner · fabricator',col:'#ff6a13',wage:40,ab:'KY',home:'bay0',sk:{saw:1,bend:2,fab:3,tig:3,assy:2}},
@@ -191,7 +194,7 @@ function mkWorker(r){return Object.assign({},r,{sk:Object.assign({},r.sk),at:r.h
 function newGame(){G={day:1,t:0,cash:60000,rep:20,crew:[mkWorker(ROSTER[0])],jobs:[],offers:[],viking:[],sq:{saw:[],drill:[],brake:[],tig:[]},lots:[],mq:[],log:[],seq:1,no:2030,
  stats:{done:0,late:0},morning:[],bud:{price:1,wage:1,ads:500,maint:1000},mo:{rev:0,mat:0,wages:0,paint:0,cons:0},hist:[],down:{},stock:{PT:1,BQ:1}};
  G.offers.push(offer('PT','Sundown'),offer('BQ','Big Smoke BBQ'));G.tut=true;
- const j=accept(offer('WT','Avalanche'));j.draw=0;G.cash-=j.dep;G.mo.rev-=j.dep;j.dep=0;for(const k in j.mat)j.mat[k]={st:'ok',v:'stock',left:0,cost:0};j.tig.left=0;
+ const j=accept(offer('WT','Avalanche'));j.draw=0;G.cash-=j.dep;G.mo.rev-=j.dep;j.dep=Math.round(j.price*.4/100)*100;j.due=G.day+15;for(const k in j.mat)j.mat[k]={st:'ok',v:'stock',left:0,cost:0};j.tig.left=0;
  // the window cage gets a hand-built package: a member that needs the saw and the drill, two saw-only uprights, a brake bracket and a weld-ready gusset
  j.pcs=j.pcs.filter(p=>p.ai!==2);j.pcs.push(mkPiece(j,2,'mem','Cage crossmember',['saw','drill'],{saw:.6,drill:.45}),mkPiece(j,2,'mem','Cage upright',['saw'],{saw:.45}),mkPiece(j,2,'mem','Cage upright',['saw'],{saw:.45}),mkPiece(j,2,'bent','Cage bracket',['brake'],{brake:.6}),mkPiece(j,2,'flat','Cage gusset',[],{}));
  for(const p of j.pcs){if([0,3,5,6].includes(p.ai))p.loc='used';else if(p.ai===1)p.loc='bay';else if(p.ai===4)p.loc=p.kind==='bent'?'rackF':p.kind==='mem'?'prep':'prep';else p.loc='out';if(p.loc!=='q'){p.oi=['used','bay','prep'].includes(p.loc)?p.ops.length:0;p.left=p.oi<p.ops.length?p.h[p.ops[p.oi]]:0}}
@@ -201,7 +204,7 @@ function newGame(){G={day:1,t:0,cash:60000,rep:20,crew:[mkWorker(ROSTER[0])],job
 function offer(p,cust,rush){const P=PROD[p];const v=.92+Math.random()*.18;
  return{id:'o'+(G.seq++),p,cust:cust||pick(P.cust),price:Math.round(P.price*v*G.bud.price*(rush?1.15:1)/100)*100,days:Math.round(P.due*(rush?.75:1)),exp:3,rush:!!rush}}
 const W=(h)=>({h:h*HF,left:h*HF});
-function shares(P,key,idx){const tot=P[key];const a=P.asm.map(x=>x[idx]);if(a.every(v=>v!=null))return a.map(v=>v*HF);const w=P.asm.reduce((s,x)=>s+x[1],0);return P.asm.map(x=>tot*HF*x[1]/w)}
+function shares(P,key,idx){const tot=P[key];const a=P.asm.map(x=>x[idx]);if(a.every(v=>v!=null))return a.map(v=>v*HFP);const w=P.asm.reduce((s,x)=>s+x[1],0);return P.asm.map(x=>tot*HFP*x[1]/w)}
 // ---------- pieces: every cut member, bent part and flat laser part is tracked on the floor ----------
 // loc: out (not delivered) · recv (receiving floor) · rackS / rackF (raw racks) · q (in a machine queue, station = ops[oi]) · prep (prepared rack) · bay (staged in the job's bay) · used (welded in)
 const PNM={mem:['Crossmember','Upright','Side rail','Brace','Post','Stringer','Cross tube','Rail'],bent:['Bracket','Formed channel','Side skin','Cover','Angle clip','Hat channel'],flat:['Gusset','Base plate','Tab','Doubler','Cap plate','Spacer']};
@@ -254,13 +257,13 @@ function sendPkg(j,i){if(!j.place||!ST[j.place].bay)return `Put ${PROD[j.p].shor
 function normJob(j){const P=PROD[j.p];if(!P)return;if(j.focus==null)j.focus=-1;if(!j.pcs){j.pcs=mkPieces(j);for(const p of j.pcs)p.loc=j.mat[p.mk]&&j.mat[p.mk].st==='ok'?(p.kind==='mem'?'rackS':'rackF'):'out'}syncPrep(j)}
 function accept(o){const P=PROD[o.p];const no=(G.no++)+P.c;
  const j={id:'j'+(G.seq++),no,p:o.p,cust:o.cust,price:o.price,due:G.day+o.days,dep:Math.round(o.price*.25),draw:P.custom?1+rnd(2):0,mat:{},
-  cut:W(P.cut),bend:W(P.bend),tig:W(P.tig),asm:P.asm.map(a=>a[1]*HF),asm0:P.asm.map(a=>a[1]*HF),fin:W(P.fin[1]),place:null,phase:'open',pleft:0,focus:-1};j.pcs=mkPieces(j);
+  cut:W(P.cut),bend:W(P.bend),tig:W(P.tig),asm:P.asm.map(a=>a[1]*HFW),asm0:P.asm.map(a=>a[1]*HFW),fin:W(P.fin[1]),place:null,phase:'open',pleft:0,focus:-1};j.pcs=mkPieces(j);
  for(const k in P.mat)j.mat[k]={st:'none',v:null,left:0,cost:0};
- if(G.stock[o.p]>0){G.stock[o.p]--;for(const k of ['steel','hw'])if(j.mat[k])Object.assign(j.mat[k],{st:'ok',v:'stock'});j.pcs.filter(p=>p.mk==='steel').forEach(p=>p.loc='rackS');log(`${no}: raw steel and hardware pulled from shop stock (structural rack).`,'ok')}
+ if(G.stock[o.p]>0){G.stock[o.p]--;let sc=0;for(const k of ['steel','hw'])if(j.mat[k]){const c=Math.round(PROD[o.p].mat[k]);sc+=c;Object.assign(j.mat[k],{st:'ok',v:'stock',cost:c})}G.cash-=sc;G.mo.mat+=sc;log(`${no}: used ${fmt(sc)} of shop stock (steel and hardware), charged to the job.`);j.pcs.filter(p=>p.mk==='steel').forEach(p=>p.loc='rackS');log(`${no}: raw steel and hardware pulled from shop stock (structural rack).`,'ok')}
  syncPrep(j);G.cash+=j.dep;G.mo.rev+=j.dep;G.jobs.push(j);G.offers=G.offers.filter(x=>x!==o);
  const fb=['bay0','bay1','bay2'].find(s=>open(s)&&!G.jobs.some(x=>!x.done&&x.place===s));if(fb){j.place=fb;j.phase='fab'}
  log(`Took ${no} ${P.n} for ${o.cust}. Deposit ${fmt(j.dep)}.${j.place?' Rolled into '+ST[j.place].n+'.':''}`,'ok');if(j.draw)log(`${no} is custom: waiting on Jesse's drawings (${j.draw}d) before laser can be ordered.`);return j}
-function order(j,k,v){const p=j.mat[k],V=VEN[v];const cost=Math.round(PROD[j.p].mat[k]*V.m*(.97+Math.random()*.06));G.cash-=cost;G.mo.mat+=cost;Object.assign(p,{st:'ord',v,left:V.c[k],cost,lr:0});
+function order(j,k,v){const p=j.mat[k],V=VEN[v];const cost=Math.round(PROD[j.p].mat[k]*V.m);G.cash-=cost;G.mo.mat+=cost;Object.assign(p,{st:'ord',v,left:V.c[k],cost,lr:0});
  log(`${j.no}: ${PKL[k].toLowerCase()} ordered from ${V.n} (${fmt(cost)}, ${V.c[k]}d).`)}
 function buyAll(j){const pref={steel:'russel',laser:'russel',alum:'russel',hw:'gregs',lights:'gregs'};let skip=0;
  for(const k in j.mat)if(j.mat[k].st==='none'){if((k==='laser'||k==='alum')&&j.draw>0){skip++;continue}order(j,k,pref[k])}return skip}
@@ -283,11 +286,12 @@ const wk2n=id=>(ROSTER.find(r=>r.id===id)||{}).n;
 function unplace(j){if(j.phase==='fab'){j.place=null;j.phase='open';for(const p of j.pcs||[])if(p.loc==='bay')p.loc='prep';UI.dirty=true}}
 // trips for shipping & receiving
 function trips(){const t=[];const vend={};
- for(const j of G.jobs){if(j.done)continue;for(const k in j.mat){const p=j.mat[k];if(p.st==='pick')vend[p.v]=1;if(p.st==='arr'&&!(G.lots||[]).some(l=>l.jid===j.id&&l.k===k))t.push({kind:'count',jid:j.id,k,h:1,label:`Count ${j.no} ${PKL[k].toLowerCase()}`})}
-  if(j.phase==='ready')t.push({kind:'haul',jid:j.id,h:2,label:`Haul ${j.no} to Viking`});if(j.phase==='vready')t.push({kind:'vpick',jid:j.id,h:3,label:`Pick up ${j.no} from Viking`})}
- for(const v in vend)t.unshift({kind:'pickup',ven:v,h:2,label:`Pickup run to ${VEN[v].n}`});
+ for(const j of G.jobs){if(j.done)continue;for(const k in j.mat){const p=j.mat[k];if(p.st==='pick')vend[p.v]=1;if(p.st==='arr'&&!(G.lots||[]).some(l=>l.jid===j.id&&l.k===k))t.push({kind:'count',jid:j.id,k,h:k==='lights'?.3:k==='hw'?.6:.75,label:`Count ${j.no} ${PKL[k].toLowerCase()}`})}
+}
+ {const R=G.jobs.filter(j=>!j.done&&j.phase==='ready'),V=G.jobs.filter(j=>!j.done&&j.phase==='vready');while(R.length&&V.length){const a=R.shift(),b=V.shift();t.push({kind:'haul',jid:a.id,jid2:b.id,h:2.5,label:`Viking swap: drop ${a.no}, bring back ${b.no}`})}R.forEach(j=>t.push({kind:'haul',jid:j.id,h:2,label:`Haul ${j.no} to Viking`}));V.forEach(j=>t.push({kind:'vpick',jid:j.id,h:2,label:`Pick up ${j.no} from Viking`}))}
+ for(const v in vend)t.unshift({kind:'pickup',ven:v,h:1.25,label:`Pickup run to ${VEN[v].n}`});
  const taken=G.crew.filter(w=>w.trip).map(w=>w.trip.key);
- return t.map(x=>(x.key=x.kind+(x.jid||'')+(x.ven||'')+(x.k||''),x)).filter(x=>!taken.includes(x.key))}
+ const busyJ=G.crew.filter(w=>w.trip).flatMap(w=>[w.trip.jid,w.trip.jid2]).filter(Boolean);return t.map(x=>(x.key=x.kind+(x.jid||'')+(x.ven||'')+(x.k||''),x)).filter(x=>!taken.includes(x.key)&&!(x.kind!=='count'&&x.kind!=='pickup'&&(busyJ.includes(x.jid)||busyJ.includes(x.jid2))))}
 function work(w){const x=work0(w);if(x)return x;if(inBreak(G.t))return null;return moveWork(w)}
 function work0(w){// what the worker can do right now -> {kind,jid,fn}
  const s=w.at;if(!s||!ST[s]||!ST[s].t)return null;
@@ -326,12 +330,17 @@ function why(w){const s=w.at;if(!s)return 'In the lunch room';if(w.off)return 'O
  if(S.bay){const b=jobBlocker(j);return b?b.t:(j.phase==='fab'?'':'Job is past welding')}
  if(!ok(j,'hw')||!ok(j,'lights'))return `${j.no} waiting on hardware or lights`;return ''}
 function repair(k){if(!G.down[k]||(G.mend&&G.mend[k]))return;G.mend=G.mend||{};const c=650;G.cash-=c;G.mo.cons+=c;G.mend[k]=90;log(`Called the repair tech for the ${k==='saw'?'saw':'brake'} (${fmt(c)}). About an hour and a half.`);UI.dirty=true}
+const MACH=['saw','drill','brake','tig'];
 function step(dt){G.t+=dt;const br=inBreak(G.t);
  if(G.mend)for(const k in G.mend){G.mend[k]-=dt;if(G.mend[k]<=0){delete G.mend[k];delete G.down[k];log(`The ${k==='saw'?'saw':'brake'} is fixed and running.`,'ok');toast(`${k==='saw'?'Saw':'Brake'} fixed`);UI.dirty=true}}
- for(const w of G.crew){w.doing=null;if(w.off||br)continue;const x=work(w);if(!x)continue;w.doing=x;
+ const used={};for(const w of G.crew){w.doing=null;if(w.off||br)continue;const mach=MACH.includes(w.at);let x=mach&&used[w.at]?moveWork(w):work(w);
+  if(!x){w.idle=(w.idle||0)+dt;if(w.idle>=60&&w.home&&w.at!==w.home&&ST[w.home]&&!(ST[w.home].need&&ST[w.home].need!==w.id)&&!(G.mq||[]).some(t=>t.who===w.id)){log(`${w.n} had nothing to do at ${ST[w.at]?ST[w.at].n:'that spot'} and went back to ${ST[w.home].n}.`);w.at=w.home;w.trip=null;w.idle=0;UI.dirty=true}continue}
+  w.idle=0;if(mach&&x.kind!=='move')used[w.at]=1;
+  let crowd=1;if(x.kind==='fab'||x.kind==='assy'){const key=x.kind+x.jid+':'+(x.ai==null?'':x.ai);const n=used[key]=(used[key]||0)+1;crowd=(x.kind==='fab'?[1,.6,.35]:[1,.75,.45])[n-1]||.25}
+  w.doing=x;if(x.jid){const jj=job(x.jid);if(jj)jj.lab=(jj.lab||0)+dt/60*wageOf(w)}
   if(x.kind==='move'){const t=G.mq.find(t=>t.id===x.mid);if(t){t.left-=dt/60;if(t.left<=0)finishMove(t)}continue}
   if(x.kind==='drive'){x.trip.left-=dt/60;if(x.trip.left<=0)finishTrip(w,x.trip);continue}
-  const r=dt/60*spd(w,x.kind);w.xp[x.kind]=(w.xp[x.kind]||0)+dt/60;
+  const r=dt/60*spd(w,x.kind)*crowd;w.xp[x.kind]=(w.xp[x.kind]||0)+dt/60;
   if(w.app){const l=w.sk[x.kind]||0;if(l<3&&w.xp[x.kind]>=20*(l+1)){w.sk[x.kind]=l+1;log(`${w.n} got better at ${TN[x.kind]} (level ${l+1}).`,'ok');toast(`${w.n} levelled up: ${TN[x.kind]}`)}}
   if(x.kind==='fab'){G.mo.cons+=dt/60*7;const j=job(x.jid);j.asm[x.ai]-=r;if(j.asm[x.ai]<=0){j.asm[x.ai]=0;pcsOf(j,x.ai).forEach(p=>p.loc='used');if(j.focus===x.ai)j.focus=-1;log(`${j.no}: ${PROD[j.p].asm[x.ai][0]} welded up.`);G.sh&&G.sh.done.push(`${PROD[j.p].short} ${PROD[j.p].asm[x.ai][0].toLowerCase()} welded`);UI.pops=UI.pops||[];UI.pops.push({id:G.seq+'_'+x.ai+'_'+G.t,s:j.place,h:`✓ ${PROD[j.p].asm[x.ai][0]} welded`,until:performance.now()+4000});UI.dirty=true;afterFab(j)}}
   else if(x.pid){const p=pcById(x.pid),j=job(x.jid);if(!p)continue;p.left-=r;if(p.left<=0){const st=p.ops[p.oi];p.oi++;
@@ -353,11 +362,11 @@ function afterFab(j){if(j.phase==='fab'&&fabLeft(j)<=0&&j.tig.left<=0&&!j.inspOK
 function finishTrip(w,t){w.trip=null;UI.dirty=true;const j=t.jid&&job(t.jid);
  if(t.kind==='pickup'){for(const x of G.jobs)for(const k in x.mat){const p=x.mat[k];if(p.st==='pick'&&p.v===t.ven)arrive(x,k)}log(`${w.n} is back from ${VEN[t.ven].n} and unloaded at receiving.`)}
  if(t.kind==='count'){const p=j.mat[t.k],V=VEN[p.v];if(V&&V.wrong&&Math.random()<V.wrong){G.cash+=p.cost;Object.assign(p,{st:'none',v:null,cost:0});log(`${j.no}: ${V.n} sent the wrong ${PKL[t.k].toLowerCase()}. Refunded, order it again.`,'bad');toast('Wrong part from '+V.n)}else{p.st='ok';log(`${j.no}: ${PKL[t.k].toLowerCase()} counted in.`)}}
- if(t.kind==='haul'){const P=PROD[j.p];G.cash-=P.paint;G.mo.paint+=P.paint;j.phase='paintq';j.pleft=P.pd;G.viking.push(j.id);vik();log(`${j.no} dropped at Viking (${fmt(P.paint)}).`)}
+ if(t.kind==='haul'){const P=PROD[j.p];G.cash-=P.paint;G.mo.paint+=P.paint;j.phase='paintq';j.pleft=P.pd;G.viking.push(j.id);vik();log(`${j.no} dropped at Viking (${fmt(P.paint)}).`);if(t.jid2){const j2=job(t.jid2);if(j2&&j2.phase==='vready'){j2.phase='back';log(`${j2.no} came back on the same trip. Put it in the Assembly bay.`,'ok');toast(`${j2.no} back from paint`)}}}
  if(t.kind==='vpick'){j.phase='back';log(`${j.no} is back from Viking. Put it in the Assembly bay.`,'ok');toast(`${j.no} back from paint`)}}
 function vik(){G.viking.forEach((id,i)=>{const j=job(id);if(j&&i<2&&j.phase==='paintq')j.phase='paint'})}
 function deliver(j){const late=Math.max(0,G.day-j.due),pen=Math.min(.4,.05*late),pay=Math.round(j.price*(1-pen))-j.dep;
- G.cash+=pay;G.mo.rev+=pay;G.stats.done++;G.tut=false;if(late)G.stats.late++;G.rep=Math.max(0,Math.min(100,G.rep+(late?-2*late:4)));j.done=true;j.place=null;j.phase='done';
+ G.cash+=pay;G.mo.rev+=pay;G.stats.done++;G.tut=false;if(late)G.stats.late++;G.rep=Math.max(0,Math.min(100,G.rep+(late?-3*late:10+(j.due-G.day>=3?3:0))));j.done=true;j.place=null;j.phase='done';
  log(`${j.no} delivered to ${j.cust}! ${fmt(pay)} collected${late?`, ${late}d late`:', on time'}.`,late?'bad':'ok');toast(`${j.no} delivered: ${fmt(pay)}`);say(late?`${j.cust} wasn't happy it was late.`:`${j.cust} loves it. Nice work.`);
  G.jobs=G.jobs.filter(x=>!x.done||x===j);}
 function offerChance(){return Math.max(.05,Math.min(.95,(.4+G.rep/200)*Math.pow(2-G.bud.price,2.2)*(.75+G.bud.ads/2000)))}
@@ -377,7 +386,7 @@ function goalState(){const g=G.goal;if(!g)return null;const j=g.jid&&job(g.jid);
  if(!j)return{ok:true,p:1};
  if(g.ph){const order=['open','fab','insp','ready','paintq','paint','vready','back','final','done'];return{ok:j.done||order.indexOf(j.phase)>=order.indexOf(g.ph),p:j.done?1:0}}
  const a0=j.asm0[g.ai]||1,left=j.asm[g.ai];const st={ok:left<=0,p:1-left/a0,left};
- if(g.bonus!=null){const b=g.bonus,k=pkg(j,b);st.bonus=k.staged?(j.asm[b]<j.asm0[b]?'Window cage package staged and started':'Window cage package staged in the bay'):null;st.bt=`Bonus: get the window cage package to the bay (${k.at+k.sent}/${k.n} pieces ready)`}
+ if(g.bonus!=null){const b=g.bonus,k=pkg(j,b);st.bonus=k.staged?(j.asm[b]<j.asm0[b]?'Window cage package staged and started':'Window cage package staged in the bay'):null;const mv=k.ps.filter(p=>p.loc==='move'&&(G.mq||[]).some(t=>t.id===p.mv&&t.to==='bay')).length;st.bt=mv?'Bonus: window cage package is on a cart to the bay':`Bonus: get the window cage package to the bay (${k.at+k.sent}/${k.n} pieces ready)`}
  return st}
 function shiftTrack(dt){if(!G.sh)newShift();const sh=G.sh,br=inBreak(G.t);if(br)return;if(G.t>DAY)dt=0;
  for(const w of G.crew){if(w.off||w.doing)continue;sh.idle[w.n]=(sh.idle[w.n]||0)+dt}
@@ -397,7 +406,7 @@ function shiftReport(){const sh=G.sh||{done:[],wait:{},idle:{}},gs=goalState(),o
  return out}
 function endDay(){const rep=shiftReport();const ot=G.ot||0;let otPay=0;if(ot){otPay=Math.round(G.crew.filter(w=>!w.off).reduce((s,w)=>s+wageOf(w)*1.5*ot/60,0));G.cash-=otPay;G.mo.wages+=otPay;rep.push(`<b>Stayed late:</b> ${hm(ot)} of overtime · ${fmt(otPay)}`)}G.ot=0;G.morning=[];G.t=DAY;
  const wages=Math.round(G.crew.filter(w=>!w.off).reduce((s,w)=>s+wageOf(w)*8,0));G.cash-=wages;G.mo.wages+=wages;G.morning.push(`Paid ${fmt(wages)} in wages.`);
- if(G.day%MONTH===0){const cons=Math.round(G.mo.cons),bills=fixedBills()+G.bud.ads+G.bud.maint+cons;G.cash-=bills;const net=G.mo.rev-G.mo.mat-G.mo.wages-G.mo.paint-bills;
+ if(G.day%MONTH===0){const cons=Math.round(G.mo.cons),bills=fixedBills()+G.bud.ads+G.bud.maint+cons;G.cash-=bills;const net=G.mo.rev-G.mo.mat-G.mo.wages-G.mo.paint-(G.mo.hire||0)-bills;
   G.hist.push({m:G.day/MONTH,rev:G.mo.rev,net});G.morning.push(`<b>Month ${G.day/MONTH} closed.</b> Bills ${fmt(bills)} paid (lease, triple net, insurance…). Month result <b class="${net<0?'bad':'ok'}">${fmt(net)}</b>.`);G.mo={rev:0,mat:0,wages:0,paint:0,cons:0}}
  for(const k in G.down){if(G.mend&&G.mend[k])continue;G.down[k]--;if(G.down[k]<=0){delete G.down[k];G.morning.push(`The ${k==='saw'?'saw':'press brake'} is fixed.`)}}
  for(const k of ['saw','bend'])if(!G.down[k]&&Math.random()<Math.max(.005,.04*(1.4-G.bud.maint/1500))){G.down[k]=1+rnd(2);G.morning.push(`The ${k==='saw'?'saw':'brake'} broke down. It'll be out ${G.down[k]} day${G.down[k]>1?'s':''} unless you pay for a repair call (tap the station).`)}
@@ -415,7 +424,7 @@ function endDay(){const rep=shiftReport();const ot=G.ot||0;let otPay=0;if(ot){ot
  newShift();G.morning=[`<div class="rep">${rep.map(x=>`<div>${x}</div>`).join('')}${G.goal?`<div><b>Today's goal:</b> ${G.goal.t}</div>`:''}</div>`,...G.morning];
  autosave();if(G.cash<-25000){UI.over();return}lastSpeed=speed||lastSpeed;setSpeed(0);UI.morning()}
 function nextHire(){return ROSTER.find(r=>!G.crew.some(w=>w.id===r.id))}
-function hire(){const r=nextHire();if(!r||G.cash<1000)return;G.crew.push(mkWorker(r));G.cash-=1000;log(`Hired ${r.n} (${r.r.toLowerCase()}).`,'ok');toast(`${r.n} starts today`);
+function hire(){const r=nextHire();if(!r||G.cash<1000)return;G.crew.push(mkWorker(r));G.cash-=1000;G.mo.hire=(G.mo.hire||0)+1000;log(`Hired ${r.n} (${r.r.toLowerCase()}).`,'ok');toast(`${r.n} starts today`);
  if(ST[r.home]&&ST[r.home].need===r.id)log(`${ST[r.home].n} is open.`,'ok');UI.dirty=true}
 function norm(){G.sq=G.sq||{};for(const k of ['saw','drill','brake','tig'])G.sq[k]=G.sq[k]||[];G.lots=G.lots||[];G.mq=G.mq||[];(G.jobs||[]).forEach(normJob);if(G.tut==null)G.tut=!(G.stats&&G.stats.done>0);G.bud=G.bud||{price:1,wage:1,ads:500,maint:1000};G.down=G.down||{};G.hist=G.hist||[];G.stock=G.stock||{}}
 function autosave(){try{localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}}
@@ -545,7 +554,7 @@ function makePerson(w){const g=new THREE.Group();const cov=pm('cov','#2d3a48',{r
  for(const s of [-1,1]){const sh=new THREE.Group();sh.position.set(s*.36,1.4,-.02);const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.08,.46,3,6),cov);arm.position.y=-.27;arm.castShadow=true;sh.add(arm);const hand=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),pm('glove','#8a6a3a'));hand.position.y=-.56;sh.add(hand);body.add(sh);g.userData['arm'+s]=sh}
  const torch=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.45,6),pm('torch','#222'));torch.rotation.x=Math.PI/2.4;torch.position.set(.36,.92,-.35);torch.visible=false;body.add(torch);
  Object.assign(g.userData,{body,legs,helm,lens,torch});SC.scene.add(g);return g}
-function personTarget(w,i){if(w.off)return null;const br=G&&inBreak(G.t);
+function personTarget(w,i){if(w.off)return null;const br=G&&inBreak(G.t);if(w.at==='yard'&&w.doing&&w.doing.trip&&w.doing.trip.kind!=='count')return null;
  if(br||!w.at||w.at==='lunch'){const [x,z]=zc('lunch');return[x-3.2+(i%4)*.8,z+(i<4?-1.4:1.4)]}
  const d=w.doing,s=w.at;
  if(d&&d.kind==='move'){const t=(G.mq||[]).find(t=>t.id===d.mid);if(t){const c=cartPos(t);return[c[0]-Math.sin(c[2])*1.3,c[1]-Math.cos(c[2])*1.3]}}
@@ -634,14 +643,14 @@ const LAY3={// x,z,w,d,height,y0 in deck fractions
  DT:{'Deck & subframe':[[0,.02,1,.96,.2]],'Side rails':[[-.03,.2,.03,.75,.7],[1,.2,.03,.75,.7]],'Fifth wheel':[[.35,.66,.3,.12,.25,.2]],'Headache rack':[[0,0,1,.04,1.6]],'Front deck':[[0,.04,1,.16,.4,.2]],'Rear apron':[[0,.96,1,.04,.5,-.4]],'Belly boxes':[[-.12,.55,.12,.2,.5,-.6],[1,.55,.12,.2,.5,-.6]],'Ladder & placards':[[.05,.22,.1,.1,1.2,.2]]},
  WT:{'Subframe':[[.05,.0,.9,1,.25]],'Headache & winch rack':[[0,0,1,.12,2.4,.25]],'Window cage':[[.2,-.04,.6,.04,1.6,.6]],'Hydraulic tank':[[.25,.13,.5,.14,.8,.25]],'Chain baskets':[[0,.13,.24,.14,.9,.25],[.76,.13,.24,.14,.9,.25]],'Rear apron':[[0,.9,1,.1,.6,-.2]],'Fender mounts':[[-.12,.55,.1,.35,.15,.2],[1.02,.55,.1,.35,.15,.2]]},
  BQ:{'Trailer frame':[[0,0,1,1,.15]],'Cook chamber':[[.12,.25,.76,.4,1.1,.15]],'Firebox':[[.15,.68,.7,.2,.9,.15]],'Stack & warming box':[[.2,.08,.25,.12,2.2,.15],[.5,.08,.35,.14,.6,.15]],'Doors & grates':[[-.06,.27,.06,.36,.6,.4],[1,.27,.06,.36,.6,.4]]}};
-function truckPos(j){if(j.place)return zc(j.place);
+function truckPos(j){if(j.done){const o=UI.out&&UI.out[j.id];if(!o)return null;const a=(performance.now()-o)/9000;if(a>=1)return null;const [ax,az]=zc('asm');if(a<.3){const k=a/.3;return[ax,az+(28.5-az)*k,0]}return[ax+(a-.3)/.7*220,28.5,-Math.PI/2]}if(j.place)return zc(j.place);
  const dw=G.crew.find(w=>w.trip&&w.trip.jid===j.id&&(w.trip.kind==='haul'||w.trip.kind==='vpick')&&w.doing&&w.doing.kind==='drive');
  if(dw){const a=Math.max(0,Math.min(1,1-dw.trip.left/dw.trip.h));if(dw.trip.kind==='haul'){if(a<.15){const k=a/.15;return[39.5-1.5*k,-6+32.5*k,0]}return[38+(a-.15)/.85*190,26.5,-Math.PI/2]}
   if(a<.85)return[228-a/.85*190,30.5,Math.PI/2];const k=(a-.85)/.15;return[38+1.5*k,30.5-25.5*k,Math.PI]}
  if(j.phase==='ready'){const i=G.jobs.filter(x=>x.phase==='ready').indexOf(j);return[39.5+i*4,-6]}
  if(j.phase==='back'){const i=G.jobs.filter(x=>x.phase==='back').indexOf(j);return[39.5+i*4,5]}
  return null}
-function syncTrucks(){const seen={};for(const j of G.jobs){if(j.done)continue;const p=truckPos(j);if(!p)continue;seen[j.id]=1;
+function syncTrucks(){const seen={};for(const j of G.jobs){if(j.done&&!(UI.out&&UI.out[j.id]))continue;const p=truckPos(j);if(!p)continue;seen[j.id]=1;
   let T=SC.trucks[j.id];if(!T){T=SC.trucks[j.id]=makeTruck(j);T.g.position.set(p[0],0,p[1])}
   T.tx=p[0];T.tz=p[1];T.tr=p[2]!=null?p[2]:0;const P=PROD[j.p];const painted=['back','final','done'].includes(j.phase);
   const act=new Set(),fa=G.crew.some(w=>w.doing&&w.doing.jid===j.id&&w.doing.kind==='assy');for(const w of G.crew)if(w.doing&&w.doing.jid===j.id&&w.doing.kind==='fab')act.add(w.doing.ai);
@@ -721,7 +730,7 @@ function frame3d(dt){if(!SC.R)return;const T=performance.now()/1000;
   const dusk=Math.min(1.4,Math.max(0,(G.t-420)/120));SC.sun.intensity=2.2-dusk*.9;SC.sun.color.setHSL(.09,.6,.85-dusk*.15)}
  if(!SC._oh&&SC.ctl){SC.ctl.addEventListener('start',()=>{UI.obsHold=performance.now()+5000});SC._oh=1}
  if(UI.observe&&G&&!SC.fly&&performance.now()>(UI.obsHold||0)){const OT=obsTargets(),tg=OT[UI.observe.i%OT.length];if(tg&&tg.j){const q=pkgFocusPos(tg.j,tg.ai);UI.observe.a=(UI.observe.a||0)+dt*.05;const tv=new THREE.Vector3(q[0],.8,q[1]),cv=new THREE.Vector3(q[0]+Math.sin(UI.observe.a)*9,7,q[1]+Math.cos(UI.observe.a)*9);SC.ctl.target.lerp(tv,Math.min(1,dt*1.5));SC.cam.position.lerp(cv,Math.min(1,dt*1.2))}const w=tg&&tg.w,p=w&&SC.people[w.id];if(p&&p.visible){UI.observe.a=(UI.observe.a||0)+dt*.07;const tg=new THREE.Vector3(p.position.x,1.1,p.position.z),cp=new THREE.Vector3(p.position.x+Math.sin(UI.observe.a)*6.5,4.2,p.position.z+Math.cos(UI.observe.a)*6.5);SC.ctl.target.lerp(tg,Math.min(1,dt*1.5));SC.cam.position.lerp(cp,Math.min(1,dt*1.2))}}
- if(SC.fly){SC.fly.age=(SC.fly.age||0)+dt;SC.cam.position.lerp(SC.fly.p,Math.min(1,dt*3));SC.ctl.target.lerp(SC.fly.t,Math.min(1,dt*3));if(SC.cam.position.distanceTo(SC.fly.p)<.2||SC.fly.age>2.5)SC.fly=null}{const k=.45+.35*Math.sin(T*4);HL.forEach(h=>h.emissiveIntensity=k)}{const el=$('#view'),w=el.clientWidth,h=el.clientHeight,popOn=!$('#pop').hidden&&w>=760;const dx=popOn?Math.min(380,w*.32):0;SC.vx=(SC.vx||0)+(dx-(SC.vx||0))*Math.min(1,dt*5);if(SC.vx>1){SC.cam.setViewOffset(w+SC.vx,h,SC.vx,0,w,h)}else SC.cam.clearViewOffset()}tickSparks(dt);SC.ctl.update();SC.R.render(SC.scene,SC.cam);placeLabels()}
+ if(SC.fly){SC.fly.age=(SC.fly.age||0)+dt;SC.cam.position.lerp(SC.fly.p,Math.min(1,dt*3));SC.ctl.target.lerp(SC.fly.t,Math.min(1,dt*3));if(SC.cam.position.distanceTo(SC.fly.p)<.2||SC.fly.age>2.5)SC.fly=null}{const k=.45+.35*Math.sin(T*4);HL.forEach(h=>h.emissiveIntensity=k)}tickSparks(dt);SC.ctl.update();SC.R.render(SC.scene,SC.cam);placeLabels()}
 function toScreen(x,y,z){const v=new THREE.Vector3(x,y,z).project(SC.cam);const el=$('#view');return{x:(v.x+1)/2*el.clientWidth,y:(1-v.y)/2*el.clientHeight,vis:v.z<1}}
 function floorAt(cx,cy){const el=$('#view').getBoundingClientRect();const v=new THREE.Vector2((cx-el.left)/el.width*2-1,-(cy-el.top)/el.height*2+1);SC.ray.setFromCamera(v,SC.cam);const p=new THREE.Vector3();if(!SC.ray.ray.intersectPlane(SC.plane,p))return null;
  for(const k in ZONES){const [x0,z0,x1,z1]=ZONES[k];if(p.x>=x0&&p.x<=x1&&p.z>=z0&&p.z<=z1)return k}return null}
@@ -789,7 +798,7 @@ function placeLabels(){if(!G)return;for(const k in LB)LB[k]._seen=0;const foc=UI
   if(!far)for(const [r,t] of [['rackS','Structural rack'],['rackF','Flat stock']]){const n=G.jobs.reduce((a,j)=>a+(j.pcs||[]).filter(p=>p.loc===r).length,0);const [x,z]=zc(r);lab('rk'+r,`<span>${t}${n?` <i>${n}</i>`:''}</span>`,x,3.3,z,'st',null,'zone:'+r)}
   lab('prephd',`<span><b>Prepared rack</b></span>`,-10.5,2.2,-11.4,'st',null,'zone:prep');
   if(!far)pkgSlots().forEach((q,k)=>{const [x,z,y]=pkgPos(k);const K=pkg(q.j,q.ai);const P=PROD[q.j.p];lab('pk'+q.j.id+'_'+q.ai,`<span><b>${P.short}</b> · ${P.asm[q.ai][0]} <i class="${K.ready?'okc':''}">${K.at+K.sent}/${K.n}</i>${K.ready&&q.j.place&&ST[q.j.place].bay?` <em class="go2">→ ${BAYNO[q.j.place]}</em>`:''}</span>`,x,y+(k%2?2.1:.9),z,'st small'+(K.ready?' act':''),null,'pkg:'+q.j.id+':'+q.ai)})}
- for(const t of (G.mq||[])){const g=SC.tc&&SC.tc[t.id];if(!g||(far&&t.who))continue;const j=job(t.jid);lab('mv'+t.id,`<span>${t.who?`🛒 ${wk(t.who)?wk(t.who).n:''} → ${mvTo(t)}`:`🛒 ${t.n} pc${t.n>1?'s':''} for ${mvTo(t)} · <b class="warn">needs a hand</b>`}</span>`,g.position.x,1.6+(t.who?0:G.mq.filter(x=>!x.who).indexOf(t)*1.15),g.position.z,'st small'+(t.who?'':' warnb'))}
+ for(const t of (G.mq||[])){const g=SC.tc&&SC.tc[t.id];if(!g||(far&&t.who))continue;const j=job(t.jid);lab('mv'+t.id,`<span>${t.who?`🛒 ${wk(t.who)?wk(t.who).n:''} → ${mvTo(t)}`:`🛒 ${t.n} pc${t.n>1?'s':''} for ${mvTo(t)} · <b class="warn">needs a hand</b>`}</span>`,g.position.x,1.6+(t.who?0:G.mq.filter(x=>!x.who).indexOf(t)*1.15),g.position.z,'st small'+(t.who?'':' warnb act'),null,t.who?null:'cart:'+t.id)}
  UI.pops=(UI.pops||[]).filter(q=>q.until>performance.now());UI.pops.forEach((q,k)=>{const [x,z]=zc(q.s);lab('pop'+q.id,`<span>${q.h}</span>`,x,3.2+((performance.now()-q.until+4000)/4000)*.8,z,'popl')});
  if(UI.randy&&!foc){const [x,z]=zc('office');lab('randy',`<b>Randy:</b> ${UI.randy.m}`,x,2.6,z,'bub')}
  for(const k in LB)if(!LB[k]._seen)LB[k].style.display='none'}
@@ -814,7 +823,7 @@ function hiliteTargets(){const s=UI.sel;for(const k in SC.zoneHi){const ok=!!s&&
 // clicks on the floor / labels
 let PD=null;document.addEventListener('pointerdown',e=>{PD={x:e.clientX,y:e.clientY}},true);
 document.addEventListener('click',e=>{if(!G||DR||$('#game').hidden)return;if(PD&&Math.hypot(e.clientX-PD.x,e.clientY-PD.y)>6)return;if(e.target.closest('button,#pop,#drawer,#dbar,.alerts,.tut'))return;
- const pk=e.target.closest('.lb[data-pick]');if(pk&&!UI.sel){const [t,...r]=pk.dataset.pick.split(':');if(t==='zone')openPop(r[0]);else{POP={k:t,id:r.join(':')};renderPop()}return}
+ const pk=e.target.closest('.lb[data-pick]');if(pk&&!UI.sel){const [t,...r]=pk.dataset.pick.split(':');if(t==='zone')openPop(r[0]);else if(t==='cart')grabCart(r[0]);else{POP={k:t,id:r.join(':')};renderPop()}return}
  const l=e.target.closest('.lb[data-drop]');let k=l?l.dataset.drop:null;if(!k&&e.target.closest('#view canvas'))k=floorAt(e.clientX,e.clientY);if(!k)return;
  if(!UI.sel&&['recv','rackS','rackF','prep'].includes(k)){openPop(k);return}
  if(UI.sel){if(validDrop(UI.sel,k)||UI.sel.t==='worker')doDrop(UI.sel,k);else toast("That doesn't go there");return}
@@ -907,7 +916,7 @@ function alerts(){const out=[];const push=(t,go,lvl)=>out.push({t,go,lvl});
   if(G.day>j.due)push(`${P.short} ${j.no} is ${G.day-j.due}d late`,j.place||'office','w')}
  const tr=trips();if(tr.length&&!G.crew.some(w=>w.at==='yard'))push(`${tr.length} pickup or count job${tr.length>1?'s':''} waiting · nobody on receiving`,'yard','w');
  for(const k in G.down)push(`The ${k==='saw'?'saw':'brake'} is broken down`,k==='saw'?'saw':'brake','w');
- for(const w of G.crew)if(!w.off&&!w.doing&&!inBreak(G.t)&&G.t>15)push(`${w.n} is idle at ${w.at?(BAYNO[w.at]||ST[w.at].n):'the lunch room'}${w.at?' · '+why(w).toLowerCase():''}`,w.at||'lunch','i');
+ for(const w of G.crew)if(!w.off&&!w.doing&&!inBreak(G.t)&&G.t>15)push(`${w.n} is idle at ${w.at?(BAYNO[w.at]||ST[w.at].n):'the lunch room'}${w.at&&why(w)?' · '+why(w).toLowerCase():''}`,w.at||'lunch','i');
  return out.sort((a,b)=>(a.lvl==='w'?0:1)-(b.lvl==='w'?0:1))}
 function renderAlerts(){const el=$('#alerts');el.classList.toggle('low',!!UI.focus);if(G.tut){el.hidden=true;return}const a=alerts().filter(x=>!UI.focus||x.lvl==='w');el.hidden=!a.length;
  setH(el,a.slice(0,UI.allAlerts?12:3).map(x=>`<button class="al ${x.lvl}" data-act="go" data-g="${x.go}">${ic(x.lvl==='w'?'warn':'clock',14)} ${x.t}</button>`).join('')+(a.length>3?`<button class="al more" data-act="moreal">${UI.allAlerts?'Show less':'+'+(a.length-3)+' more'}</button>`:''))}
@@ -937,7 +946,7 @@ function pCrew(){const nx=nextHire();let h=`<div class="pg"><h2>${ic('crew')} Yo
 function budTxt(id){const b=G.bud;if(id==='price')return[Math.round(b.price*100)+'%',`${Math.round(offerChance()*100)}% chance of a new order each night`];if(id==='wage')return[Math.round(b.wage*100)+'%',`Morale ${morale()} · speed ×${mfac().toFixed(2)}${morale()<40?' · people may quit':''}`];if(id==='ads')return[fmt(b.ads),'More ads, more order requests'];return[fmt(b.maint),`${Math.round(Math.max(.005,.04*(1.4-b.maint/1500))*100)}% daily breakdown chance per machine`]}
 function sl(id,l,i,mn,mx,st){const [t,x]=budTxt(id);return `<div class="card pad"><div class="row"><span class="vl">${ic(i)} ${l}</span><b id="v_${id}" class="big acc">${t}</b></div><input type="range" data-bud="${id}" min="${mn}" max="${mx}" step="${st}" value="${G.bud[id]}" aria-label="${l}"><div class="mut small" id="h_${id}">${x}</div></div>`}
 function pMoney(){const b=G.bud,mo=G.mo,cons=Math.round(mo.cons);const lines=[...BILLS,['Advertising',b.ads],['Machine upkeep',b.maint],['Consumables (wire, gas, discs)',cons]];const tot=lines.reduce((s,l)=>s+l[1],0),mx=Math.max(...lines.map(l=>l[1]));
- const wages=G.crew.reduce((s,w)=>s+wageOf(w)*8*MONTH,0),net=mo.rev-mo.mat-mo.wages-mo.paint-tot,fl=[['Money in',mo.rev,'var(--ok)'],['Material',mo.mat,'#c8102e'],['Wages',mo.wages,'#7a4fd1'],['Paint',mo.paint,'#2d6bb0'],['Bills',tot,'#8d99a3']],fm=Math.max(1,...fl.map(f=>f[1]));
+ const wages=G.crew.reduce((s,w)=>s+wageOf(w)*8*MONTH,0),dIn=((G.day-1)%MONTH)+1,billsSoFar=Math.round((tot-cons)*dIn/MONTH+cons),net=mo.rev-mo.mat-mo.wages-mo.paint-(mo.hire||0)-billsSoFar,fl=[['Money in',mo.rev,'var(--ok)'],['Material',mo.mat,'#c8102e'],['Wages',mo.wages,'#7a4fd1'],['Paint',mo.paint,'#2d6bb0'],['Hiring fees',mo.hire||0,'#d18a2c'],[`Bills so far (${dIn} of ${MONTH} days)`,billsSoFar,'#8d99a3']],fm=Math.max(1,...fl.map(f=>f[1]));
  return `<div class="pg"><div class="grid2"><div><h2>${ic('cash')} Pricing & pay</h2>${sl('price','What we charge','cash',.8,1.3,.05)}${sl('wage','Crew wages','face',.85,1.2,.05)}<h2>${ic('money')} Spending</h2>${sl('ads','Advertising','jobs',0,3000,250)}${sl('maint','Machine upkeep','assy',0,3000,250)}</div>
  <div><h2>${ic('clock')} Monthly bills <span class="chip">${MONTH-((G.day-1)%MONTH)}d to month end</span></h2><div class="card pad">${lines.map(([n,v])=>`<div class="hb"><span>${n}<span class="bar"><b style="width:${v/mx*100}%"></b></span></span><span>${fmt(v)}</span></div>`).join('')}<div class="hb"><b>Due at month end</b><b>${fmt(tot)}</b></div><div class="hb mut"><span>Payroll at this crew size</span><span>~${fmt(wages)}/mo</span></div></div>
  <h2>${ic('money')} This month</h2><div class="card pad">${fl.map(([n,v,c])=>`<div class="hb"><span>${n}<span class="bar"><b style="width:${v/fm*100}%;background:${c}"></b></span></span><span>${fmt(v)}</span></div>`).join('')}<div class="hb"><b>Net so far</b><b class="${net<0?'bad':'ok'}">${fmt(net)}</b></div></div>
@@ -952,7 +961,7 @@ function mapState(){const movers=[],badges={};const add=(k,t,c)=>{(badges[k]=bad
   if(m.st==='pick')add(m.v,`${P.short} ${PKL[k].toLowerCase()} · READY for pickup`,'#6fd36b')}}
  for(const w of G.crew){const t=w.trip;if(!t||!(w.doing&&w.doing.kind==='drive'))continue;const a=Math.max(0,Math.min(1,1-t.left/t.h));const left=hm(t.left*60);
   if(t.kind==='pickup')movers.push({from:'shop',to:t.ven,a:a<.5?a*2:2-a*2,ic:'🛻',txt:`${w.n} · pickup run to ${VEN[t.ven].n}`,cd:left,col:'#ff6a13'});
-  if(t.kind==='haul'){const j=job(t.jid);movers.push({from:'shop',to:'viking',a,ic:'🚛',txt:`${w.n} hauling ${PROD[j.p].short} to Viking`,cd:left,col:'#ff6a13'})}
+  if(t.kind==='haul'){const j=job(t.jid);movers.push({from:'shop',to:'viking',a,ic:'🚛',txt:`${w.n} hauling ${PROD[j.p].short} to Viking${t.jid2&&job(t.jid2)?` · bringing back the ${PROD[job(t.jid2).p].short}`:''}`,cd:left,col:'#ff6a13'})}
   if(t.kind==='vpick'){const j=job(t.jid);movers.push({from:'viking',to:'shop',a,ic:'🚛',txt:`${w.n} bringing ${PROD[j.p].short} back from paint`,cd:left,col:'#ff6a13'})}}
  for(const j of G.jobs){if(['paintq','paint','vready'].includes(j.phase))add('viking',`${PROD[j.p].short} · ${j.phase==='paint'?'painting · '+j.pleft+'d left':j.phase==='vready'?'READY to pick up':'in line'}`,j.phase==='vready'?'#6fd36b':'#9fc4ff')}
  return{movers,badges}}
@@ -1005,10 +1014,10 @@ function nextStep(){if(!G)return null;const act=G.jobs.filter(j=>!j.done);
  for(const st of ['saw','brake']){const k=ST[st].t;if(G.down[k]&&!(G.mend&&G.mend[k])&&qCount(st)>0&&G.cash>=650)return[`Call the repair tech for the ${ST[st].n.toLowerCase()} ($650)`,st,()=>repair(k)]}
  for(const st of ['saw','drill','brake','tig']){const q=act.find(j=>canQueue(j,st));if(q)return[st==='tig'?`Add ${PROD[q.p].short} to the aluminum list`:`Pull the ${PROD[q.p].short} pieces from the rack for the ${ST[st].n.toLowerCase()}`,st,()=>queue(q,st)]}
  for(const st of ['saw','drill','brake','tig']){const has=st==='tig'?G.sq.tig.some(id=>{const j=job(id);return j&&ok(j,'alum')}):qCount(st)>0;
-  if(has&&!G.crew.some(w=>w.at===st&&!w.off)&&!G.down[ST[st].t]){const w=free(ST[st].t);if(w)return[`Send ${w.n} to the ${ST[st].n.toLowerCase()}`,st,()=>{w.at=st;w.trip=null}];const waited=st==='tig'||G.jobs.some(j=>(j.pcs||[]).some(p=>p.loc==='q'&&p.ops[p.oi]===st&&(G.day>(p.qd||G.day)||G.t-(p.qt||0)>=45)));const r=nextHire();if(waited&&r&&G.cash>=1000&&!inBreak(G.t)&&sk(r,ST[st].t)>0)return[`Hire ${r.n} to run the ${ST[st].n.toLowerCase()}`,st,()=>{hire();const nw=G.crew.find(x=>x.id===r.id);if(nw){nw.at=st;nw.trip=null}}]}}
+  if(has&&!G.crew.some(w=>w.at===st&&!w.off)&&!G.down[ST[st].t]){const w=free(ST[st].t);if(w)return[`Send ${w.n} to the ${ST[st].n.toLowerCase()}`,st,()=>{w.at=st;w.trip=null}];const waited=st==='tig'||G.jobs.some(j=>(j.pcs||[]).some(p=>p.loc==='q'&&p.ops[p.oi]===st&&(G.day>(p.qd||G.day)||G.t-(p.qt||0)>=45)));const r=nextHire();if(waited&&(st==='tig'||qCount(st)>=3)&&r&&G.cash>=1000&&!inBreak(G.t)&&sk(r,ST[st].t)>0)return[`Hire ${r.n} to run the ${ST[st].n.toLowerCase()}`,st,()=>{hire();const nw=G.crew.find(x=>x.id===r.id);if(nw){nw.at=st;nw.trip=null}}]}}
  const fb=['bay0','bay1','bay2'].find(s=>open(s)&&!G.jobs.some(j=>!j.done&&j.place===s));const wj=act.find(j=>j.phase==='open');if(fb&&wj)return[`Put ${PROD[wj.p].short} in ${BAYNO[fb]}`,fb,()=>place(wj,fb)];
  const bk=act.find(j=>j.phase==='back');if(bk&&!G.jobs.some(j=>!j.done&&j.place==='asm'))return[`Put ${PROD[bk.p].short} in the Assembly bay`,'asm',()=>place(bk,'asm')];
- const fj=act.find(j=>j.phase==='final'&&j.place==='asm'&&ok(j,'hw')&&ok(j,'lights')&&j.fin.left>0);if(fj&&G.crew.filter(w=>w.at==='asm'&&!w.off).length===1){const w2=free('assy');if(w2&&!inBreak(G.t))return[`Put ${w2.n} on final assembly too`,'asm',()=>{w2.at='asm';w2.trip=null}]}if(fj&&!G.crew.some(w=>w.at==='asm'&&!w.off)){const w=free('assy')||G.crew.filter(x=>!x.off&&sk(x,'assy')>0&&!(x.doing&&x.doing.kind==='fab')).sort((a,b)=>sk(b,'assy')-sk(a,'assy'))[0];if(w)return[`Put ${w.n} on final assembly for the ${PROD[fj.p].short}`,'asm',()=>{w.at='asm';w.trip=null}];const r=nextHire();if(r&&G.cash>=1000&&sk(r,'assy')>0)return[`Hire ${r.n} for final assembly`,'asm',()=>{hire();const nw=G.crew.find(x=>x.id===r.id);if(nw){nw.at='asm';nw.trip=null}}]}
+ const fj=act.find(j=>j.phase==='final'&&j.place==='asm'&&ok(j,'hw')&&ok(j,'lights')&&j.fin.left>0);if(fj&&G.crew.filter(w=>w.at==='asm'&&!w.off).length===1){const w2=G.crew.filter(w=>!w.off&&!w.doing&&w.at!=='asm'&&sk(w,'assy')>0&&!busyBay(w))[0];if(w2&&!inBreak(G.t))return[`Put ${w2.n} on final assembly too`,'asm',()=>{w2.at='asm';w2.trip=null}]}if(fj&&!G.crew.some(w=>w.at==='asm'&&!w.off)){const w=free('assy')||G.crew.filter(x=>!x.off&&sk(x,'assy')>0&&!(x.doing&&x.doing.kind==='fab')).sort((a,b)=>sk(b,'assy')-sk(a,'assy'))[0];if(w)return[`Put ${w.n} on final assembly for the ${PROD[fj.p].short}`,'asm',()=>{w.at='asm';w.trip=null}];const r=nextHire();if(r&&G.cash>=1000&&sk(r,'assy')>0)return[`Hire ${r.n} for final assembly`,'asm',()=>{hire();const nw=G.crew.find(x=>x.id===r.id);if(nw){nw.at='asm';nw.trip=null}}]}
  if(!speed)return['Press play',null,()=>setSpeed(lastSpeed||1)];
  if(G.offers.length&&act.length<['bay0','bay1','bay2'].filter(open).length)return['Take another order','office'];return null}
 function obsTargets(){const t=G.crew.map(w=>({w}));for(const j of G.jobs){if(j.done||!j.pcs)continue;for(let i=0;i<j.asm.length;i++){if(j.asm[i]<=0)continue;const ps=pcsOf(j,i);if(ps.some(p=>!['bay','used','out'].includes(p.loc)))t.push({j,ai:i})}}return t}
@@ -1017,11 +1026,12 @@ function setObserve(on){UI.observe=on?{i:Math.max(0,G.crew.findIndex(w=>w.doing&
 function renderObs(){const e=$('#obsbar');if(!UI.observe){e.hidden=true;return}e.hidden=false;const T=obsTargets();const tg=T[UI.observe.i%T.length];if(tg&&tg.j){const h=`<button class="sm" data-act="obsprev">◀</button><span><b>Following 📦 ${PROD[tg.j.p].short} ${PROD[tg.j.p].asm[tg.ai][0].toLowerCase()}</b> · ${pkgLine(tg.j,tg.ai)}</span><button class="sm" data-act="obsnext">▶</button><button class="sm" data-act="obsexit">✕ Back to running the shop</button>`;if(e._h!==h){e.innerHTML=h;e._h=h}return}const w=tg&&tg.w;if(!w)return;const d=w.doing,j=d&&d.jid&&job(d.jid);
  const what=d?(d.kind==='drive'?d.trip.label:`${TN[d.kind]}${j?' · '+PROD[j.p].short+(d.ai!=null?' '+PROD[j.p].asm[d.ai][0].toLowerCase():''):''}`):(inBreak(G.t)?'on break':why(w));
  const h=`<button class="sm" data-act="obsprev">◀</button><span><b>Watching ${w.n}</b> · ${what}</span><button class="sm" data-act="obsnext">▶</button><button class="sm" data-act="obsexit">✕ Back to running the shop</button>`;if(e._h!==h){e.innerHTML=h;e._h=h}}
-function renderCue(){const e=$('#cue');const on=UI.truck&&UI.truck.until>Date.now()&&(G.lots||[]).length&&!UI.observe;e.hidden=!on;if(on){const h=`🚚 Truck at receiving · ${(G.lots||[]).length} to unload`;if(e._h!==h){e.innerHTML=h;e._h=h}}}
-function renderGoal(){const e=$('#goal');const gs=G&&goalState();if(!gs||UI.observe){e.hidden=true;return}e.hidden=false;const left=dayEnd()-G.t;const canOT=!gs.ok&&!G.ot&&G.t>=480&&G.t<DAY;
+function readyPkgs(){const r=[];for(const j of G.jobs){if(j.done||!j.place||!ST[j.place]||!ST[j.place].bay||j.phase!=='fab')continue;j.asm.forEach((a,i)=>{if(a>0){const k=pkg(j,i);if(k.ready&&!k.staged)r.push([j,i])}})}return r}
+function renderCue(){{const p=$('#pcue'),rp=UI.observe?[]:readyPkgs();p.hidden=!rp.length;if(rp.length){const h=`📦 ${rp.length} package${rp.length>1?'s':''} ready on the prepared rack · Send ${rp.length>1?'all':'it'} to the bay${rp.length>1?'s':''}`;if(p._h!==h){p.innerHTML=h;p._h=h}}}const e=$('#cue');const on=UI.truck&&UI.truck.until>Date.now()&&(G.lots||[]).length&&!UI.observe;e.hidden=!on;if(on){const h=`🚚 Truck at receiving · ${(G.lots||[]).length} to unload`;if(e._h!==h){e.innerHTML=h;e._h=h}}}
+function renderGoal(){const e=$('#goal');const gs=G&&goalState();if(!gs||UI.observe){e.hidden=true;return}e.hidden=false;const left=dayEnd()-G.t;const canOT=!G.ot&&G.t>=480&&G.t<DAY&&(!gs.ok||G.jobs.some(j=>!j.done&&['fab','insp','final'].includes(j.phase))||(G.lots||[]).length>0);
  const h=`<div class="gl"><span class="gt">Shift goal</span><span class="gt">${gs.ok?'done ✓':left>0?hm(left)+' left in shift':'shift over'}</span></div><div><b>${G.goal.t}</b></div>${G.goal.ai!=null?`<div class="bar"><i style="width:${Math.round((gs.ok?1:Math.max(0,gs.p))*100)}%"></i></div>`:''}${gs.bt?`<div class="bn ${gs.bonus?'y':''}">${gs.bonus?'⭐ '+gs.bonus:gs.bt}</div>`:''}${canOT?`<button class="sm pri ot" data-act="overtime">Stay 2h late · ~${fmt(G.crew.filter(w=>!w.off).reduce((s,w)=>s+wageOf(w)*3,0))} overtime</button>`:''}${G.ot?`<div class="bn y">⏱ Staying late tonight (+${hm(G.ot)})</div>`:''}`;
  if(e._h!==h){e.innerHTML=h;e._h=h}e.classList.toggle('done',!!gs.ok)}
-function renderNext(){const b=$('#next'),t=$('#tut');if(!G.tut){b.hidden=true;t.hidden=true;return}const n=nextStep();const hint=G.day>=2&&!(UI.hintOpen>Date.now());UI.nextAct=n&&(hint?()=>{UI.hintOpen=Date.now()+25000}:n[2]);t.hidden=false;t.classList.toggle('low',!!UI.focus);b.hidden=!n;b.classList.toggle('hint',hint);if(n){const h=hint?`💡 Hint`:`${ic('check',15)} ${n[0]}`;if(b._h!==h){b.innerHTML=h;b._h=h}b.dataset.go=n[1]||''}}
+function renderNext(){const b=$('#next'),t=$('#tut');if(!G.tut){b.hidden=true;t.hidden=true;return}const n=nextStep();const hint=G.day>=2&&!(UI.hintOpen>Date.now());UI.nextAct=n&&(hint?()=>{UI.hintOpen=Date.now()+25000}:n[2]);UI.nextTxt=n&&!hint?n[0]:null;t.hidden=false;t.classList.toggle('low',!!UI.focus);b.hidden=!n;b.classList.toggle('hint',hint);if(n){const h=hint?`💡 Hint`:UI.shown===n[0]?`${ic('check',15)} Do it for me · ${n[0]}`:`${ic('check',15)} ${n[0]}`;if(b._h!==h){b.innerHTML=h;b._h=h}b.dataset.go=n[1]||''}}
 // ---------- overlays ----------
 function show(h){$('#box').innerHTML=h;$('#ov').hidden=false}function hide(){$('#ov').hidden=true}
 UI.morning=()=>show(`<h2>Day ${G.day}</h2><div class="row" style="justify-content:flex-start;margin-bottom:8px"><span class="chip">${ic('cash',14)} ${fmt(G.cash)}</span><span class="chip">${G.crew.length} on the crew</span><span class="chip acc">${G.offers.length} order request${G.offers.length==1?'':'s'}</span></div>${G.morning.map(m=>`<div class="ev">${m}</div>`).join('')}<button class="pri wide" data-act="start">Start the day</button>`);
@@ -1049,17 +1059,17 @@ document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.act==='ghost'){UI.ghost=e.target.checked;UI.dirty3d=true}});
 document.addEventListener('input',e=>{const id=e.target.dataset&&e.target.dataset.bud;if(!id)return;G.bud[id]=+e.target.value;for(const k of ['price','wage','ads','maint']){const v=$('#v_'+k);if(v){const [t,x]=budTxt(k);v.textContent=t;$('#h_'+k).textContent=x}}renderHUD()});
 let ACT_T=0;document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.closest('#pop')&&b.dataset.act&&b.dataset.act!=='closepop'&&Date.now()-ACT_T<450){e.stopPropagation();return}if(b.closest('#pop')&&b.dataset.act)ACT_T=Date.now();
- if(b.id==='next'){if(UI.nextAct){const wasHint=b.classList.contains('hint');UI.nextAct();UI.nextAct=null;if(wasHint){renderNext();return}UI.dirty=true;UI.dirty3d=true;renderAll();return}const g=b.dataset.go;if(!g)setSpeed(lastSpeed||1);else if(['office','crew','money','log','map','jobs'].includes(g)){page=g;renderAll()}else{page='shop';if(ST[g]&&(ST[g].bay||g==='asm'))focusBay(g);else{renderAll();openPop(g)}}return}
+ if(b.id==='next'){if(UI.nextAct&&UI.nextTxt&&UI.shown!==UI.nextTxt&&b.dataset.go){UI.shown=UI.nextTxt;const g=b.dataset.go;if(['office','crew','money','log','map','jobs'].includes(g)){page=g;renderAll()}else{page='shop';if(ST[g]&&(ST[g].bay||g==='asm'))focusBay(g);else{renderAll();openPop(g)}}b._h='';renderNext();toast('This is where. Do it yourself, or press the orange button again and I will do it.');return}if(UI.nextAct){const wasHint=b.classList.contains('hint');UI.nextAct();UI.nextAct=null;if(wasHint){renderNext();return}UI.dirty=true;UI.dirty3d=true;renderAll();return}const g=b.dataset.go;if(!g)setSpeed(lastSpeed||1);else if(['office','crew','money','log','map','jobs'].includes(g)){page=g;renderAll()}else{page='shop';if(ST[g]&&(ST[g].bay||g==='asm'))focusBay(g);else{renderAll();openPop(g)}}return}
  if(b.dataset.s!=null&&b.closest('#spd')){setSpeed(+b.dataset.s);return}
  if(b.dataset.page){page=b.dataset.page;closePop();renderAll();return}
  const a=b.dataset.act;if(!a)return;const j=b.dataset.j&&job(b.dataset.j);
  switch(a){
- case 'new':newGame();startGame();setSpeed(0);toast('Welcome to the shop. Follow the orange button.');return;
+ case 'new':{const a=readSave(SAVE);if(a&&!b.dataset.ok){show(`<h2>Start a new game?</h2><p>Your autosave (day ${a.day}, ${fmt(a.cash)}) will be replaced. To keep it, cancel, press Continue, then save it to a slot from the menu.</p><div class="row"><button class="pri" data-act="new" data-ok="1">Start new game</button><button data-act="close">Cancel</button></div>`);return}}hide();newGame();startGame();setSpeed(0);toast('Welcome to the shop. Follow the orange button.');return;
  case 'cont':G=readSave(SAVE);norm();startGame();UI.morning();if(location.hash==='#dev')devReport();return;
  case 'loadmenu':show(`<h2>Load game</h2>${slots('load')}<div class="slot"><span><b>Autosave</b><br><span class="mut small">${(s=>s?`Day ${s.day} · ${fmt(s.cash)}`:'None')(readSave(SAVE))}</span></span><button class="sm" data-act="loadauto" ${readSave(SAVE)?'':'disabled'}>Load</button></div><button class="wide" data-act="close">Back</button>`);return;
  case 'loadslot':case 'loadauto':{const s=readSave(a==='loadauto'?SAVE:SLOT(b.dataset.i));if(!s)return;G=s;norm();startGame();UI.morning();toast('Game loaded');return}
  case 'saveslot':G.savedAt=new Date().toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});try{localStorage.setItem(SLOT(b.dataset.i),JSON.stringify(G));toast('Saved to slot '+b.dataset.i)}catch(err){toast('Could not save here')}hide();return;
- case 'menu':lastSpeed=speed||lastSpeed;setSpeed(0);show(`<h2>Paused</h2><button class="pri wide" data-act="resume">Resume</button><h3>${ic('save')} Save game</h3>${slots('save')}<div class="row" style="margin-top:12px"><button data-act="howto">How to play</button><button data-act="tmusic">Music: ${AU.pref.music?'on':'off'}</button><button data-act="tsfx">Sounds: ${AU.pref.sfx?'on':'off'}</button><button data-act="devrep">Asset report</button><button data-act="home">Title screen</button></div>`);return;
+ case 'menu':lastSpeed=speed||lastSpeed;setSpeed(0);show(`<h2>Paused</h2><button class="pri wide" data-act="resume">Resume</button><h3>${ic('save')} Save game</h3>${slots('save')}<div class="row" style="margin-top:12px"><button data-act="howto">How to play</button></div><div class="vols"><label>🎵 Music <input type="range" data-vol="music" min="0" max="100" value="${AU.pref.music?Math.round(AU.pref.mv*100):0}"></label><label>🔧 Shop sounds <input type="range" data-vol="sfx" min="0" max="100" value="${AU.pref.sfx?Math.round(AU.pref.sv*100):0}"></label></div><div class="row">${G&&!G.tut?'<button data-act="tuton">Tutorial: turn back on</button>':''}<button data-act="devrep">Asset report</button><button data-act="home">Title screen</button></div>`);return;
  case 'snd':{const on=AU.pref.music||AU.pref.sfx;if(on===AU.pref.music)AU.toggle('music');if(on===AU.pref.sfx)AU.toggle('sfx');return}
  case 'tmusic':case 'tsfx':AU.toggle(a==='tmusic'?'music':'sfx');b.textContent=(a==='tmusic'?'Music: ':'Sounds: ')+(AU.pref[a==='tmusic'?'music':'sfx']?'on':'off');return;
  case 'overtime':G.ot=120;log('Crew is staying 2 hours late tonight (time and a half).');toast('Staying late: shift ends at 7:00 pm');if(typeof AU!=='undefined')AU.fx('ack');renderGoal();return;
@@ -1073,14 +1083,14 @@ let ACT_T=0;document.addEventListener('click',e=>{const b=e.target.closest('butt
  case 'buy':order(j,b.dataset.k,b.dataset.v);break;
  case 'buyall':if(buyAll(j))toast('Laser and aluminum wait on Jesse\'s drawings');break;
  case 'q':queue(j,b.dataset.s);break;case 'unq':{const st=b.dataset.s;if(st==='tig')G.sq.tig=G.sq.tig.filter(i=>i!==j.id);else{movePcs(j.pcs.filter(p=>p.loc==='q'&&p.ops[p.oi]===st&&!G.crew.some(w=>w.doing&&w.doing.pid===p.id)),'rack',st);G.sq[st]=G.sq[st].filter(i=>i!==j.id||j.pcs.some(p=>p.loc==='q'&&p.ops[p.oi]===st))}break}
- case 'route':{const l=lotOf(b.dataset.l);if(l){const n=routeLot(l,b.dataset.w);if(n)toast(`${n} piece${n>1?'s':''} on the move`)}break}
+ case 'route':{const l=lotOf(b.dataset.l);if(l){const n=routeLot(l,b.dataset.w);if(n){const fr=G.crew.some(w=>!w.off&&!w.doing);toast(`${n} piece${n>1?'s':''} loaded on a cart`+(fr?' · a free hand will push it':' · nobody free to push it yet. Click the cart to grab someone'))}}break}
  case 'sendpkg':{const err=sendPkg(j,+b.dataset.i);if(err)toast(err);else{toast('Package on its way to '+BAYNO[j.place]);if(POP&&POP.k==='pkg')POP={s:j.place}}break}
  case 'openpk':POP={k:'pkg',id:j.id+':'+b.dataset.i};break;case 'openpk2':page='shop';POP={k:'pkg',id:j.id+':'+b.dataset.i};break;case 'openlot':POP={k:'lot',id:b.dataset.l};break;
  case 'rackprep':movePcs(j.pcs.filter(p=>p.loc===b.dataset.r&&!p.ops[p.oi]),'next',b.dataset.r);break;
- case 'cue':{UI.truck=null;flyTo('recv');openPop('recv');return}
+ case 'sendall':{const rp=readyPkgs();let n=0;for(const [j,i] of rp){const m=sendPkg(j,i);if(!m)n++}toast(n?`${n} package${n>1?'s':''} loaded on carts to the bay${n>1?'s':''}`:'Nothing could be sent');UI.dirty=true;UI.dirty3d=true;break}case 'cue':{UI.truck=null;flyTo('recv');openPop('recv');return}
  case 'place':{const err=place(j,b.dataset.s);if(err)toast(err);break}case 'unplace':unplace(j);break;
  case 'send':{const w=wk(b.dataset.w);w.at=b.dataset.s==='lunch'?null:b.dataset.s;w.trip=null;toast(`${w.n} → ${BAYNO[b.dataset.s]||ST[b.dataset.s].n}`);break}
- case 'hire':hire();break;case 'drawer':UI.drawer=UI.drawer===b.dataset.d?null:b.dataset.d;break;case 'cancelsel':UI.sel=null;hiliteTargets();break;case 'unfocus':unfocus();return;case 'moreal':UI.allAlerts=!UI.allAlerts;break;case 'skiptut':G.tut=false;break;
+ case 'hire':hire();break;case 'drawer':UI.drawer=UI.drawer===b.dataset.d?null:b.dataset.d;break;case 'cancelsel':UI.sel=null;hiliteTargets();break;case 'unfocus':unfocus();return;case 'moreal':UI.allAlerts=!UI.allAlerts;break;case 'skiptut':if(b.dataset.arm&&+b.dataset.arm>Date.now()){G.tut=false;b.dataset.arm='';b.textContent='✕';toast('Tutorial off. Turn it back on from the menu.')}else{b.dataset.arm=Date.now()+4000;b.textContent='Skip tutorial? Click again';setTimeout(()=>{if(b.dataset.arm&&+b.dataset.arm<=Date.now()){b.dataset.arm='';b.textContent='✕'}},4100)}break;case 'tuton':G.tut=true;G.tutHint=true;toast('Tutorial back on');break;
  case 'go':{const g=b.dataset.g;if(['office','crew','money','log','map','jobs'].includes(g)){page=g;closePop()}else{page='shop';if(ST[g]&&(ST[g].bay||g==='asm')){focusBay(g);return}openPop(g)}break}
  case 'focusasm':j.focus=+b.dataset.i;break;case 'qup':G.sq[b.dataset.s]=[j.id,...G.sq[b.dataset.s].filter(i=>i!==j.id)];break;case 'repair':repair(b.dataset.k);break;case 'gopage':page=b.dataset.p;closePop();break;case 'closepop':closePop();return}
  if(b.id==='back'){unfocus();return}
@@ -1093,9 +1103,23 @@ function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;requestAnimati
  acc+=dt;if(acc>.4){acc=0;UI.dirty3d=true;renderHUD();renderNext();renderGoal();renderObs();renderCue();if(!DR&&Date.now()>HOLD){renderDock();renderPop();renderAlerts();$('#back').hidden=!UI.focus;if(UI.dirty&&page!=='shop'&&!document.activeElement.matches('input[type=range]'))renderPage();else if(page==='office'&&UI.dirty)renderPage();if(page==='map'||page==='jobs')renderPage()}UI.dirty=false}}
 window.__gvc={SC,get G(){return G},PROD,MODELS,ASSETS,focusBay,unfocus,devReport,accept,offer,hire,place,syncPrep,nextStep,renderNext,step,queue,endDay,goalState,arrive,obsTargets,pkgLine,pkg,routeLot,sendPkg,movePcs,get AU(){return AU}};window.addEventListener('hashchange',()=>{if(location.hash==='#dev'&&G)devReport()});title();requestAnimationFrame(loop);
 
+function grabCart(id){const t=(G.mq||[]).find(x=>String(x.id)===String(id));if(!t||t.who)return;const busyBay=w=>ST[w.at]&&ST[w.at].bay&&w.doing;
+ const w=G.crew.find(w=>!w.off&&!w.doing&&!G.mq.some(x=>x.who===w.id));
+ if(!w){toast('Nobody is free right now. Carts get pushed by whoever finishes next, or hire help.');return}
+ t.who=w.id;toast(`${w.n} will push the cart`);UI.dirty=true;UI.dirty3d=true}
+
+new ResizeObserver(()=>{const d=$('#dbar');if(d)$('#shop').style.setProperty('--dbh',d.offsetHeight+'px')}).observe($('#dbar'));
+
+{const _dl=deliver;deliver=function(j){const r0=G.rep,c0=G.cash;const r=_dl.apply(this,arguments);try{const P=PROD[j.p],paid=G.cash-c0,mat=Object.values(j.mat).reduce((s,m)=>s+(m.cost||0),0),lab=Math.round(j.lab||0),paint=P.paint,profit=j.price-mat-paint-lab,late=Math.max(0,G.day-j.due);
+ UI.out=UI.out||{};UI.out[j.id]=performance.now();const s0=Math.round(r0/20),s1=Math.round(G.rep/20);
+ const row=(a,b,c)=>`<div class="hb${c?' '+c:''}"><span>${a}</span><b>${b}</b></div>`;
+ setTimeout(()=>{if(!G)return;lastSpeed=speed||lastSpeed;setSpeed(0);show(`<h2>🚛 ${P.short} ${j.no} delivered to ${j.cust}</h2><p class="mut">${late?`${late} day${late>1?'s':''} late. ${j.cust} wasn't happy.`:j.due-G.day>=3?`${j.due-G.day} days early. ${j.cust} will tell their friends.`:'On time.'}</p><div class="card pad">${row('Job price',fmt(j.price))}${j.dep?row('Deposit (taken earlier)',fmt(j.dep),'mut'):''}${row('Collected today',fmt(paid),'ok')}${row('Material',fmt(-mat))}${row('Paint at Viking',fmt(-paint))}${row('Labour on this job',fmt(-lab))}${row('Job profit',fmt(profit),profit<0?'bad':'ok')}</div><p>Reputation: ${'★'.repeat(s0)}${'☆'.repeat(5-s0)} → <b>${'★'.repeat(s1)}${'☆'.repeat(5-s1)}</b></p><button class="pri wide" data-act="resume">Back to work</button>`)},2500)}catch(e){}return r}}
+
+document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('[data-vol]');if(r)AU.vol(r.dataset.vol,+r.value/100)});
+
 // ---------- sound: everything is made in the browser (no audio files) ----------
 const AU=(()=>{
- const KEY='gvc-sim3-audio',MV=.5;let pref={music:true,sfx:true};try{Object.assign(pref,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+ const KEY='gvc-sim3-audio';let pref={music:true,sfx:true,mv:.5,sv:.55};try{Object.assign(pref,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
  let ac=null,master,musicBus,sfxBus,loops={},nextBar=0,bar=0,timer=null,lastThunk=0,lastImpact=0,prevDown='';
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pref))}catch(e){}};
  function noiseBuf(sec,fn){const n=Math.floor(ac.sampleRate*sec),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=fn(i,i/ac.sampleRate);return b}
@@ -1103,8 +1127,8 @@ const AU=(()=>{
   try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
   const comp=ac.createDynamicsCompressor();comp.connect(master);
-  musicBus=ac.createGain();musicBus.gain.value=pref.music?MV:0;musicBus.connect(comp);
-  sfxBus=ac.createGain();sfxBus.gain.value=pref.sfx?.55:0;sfxBus.connect(comp);
+  musicBus=ac.createGain();musicBus.gain.value=pref.music?pref.mv:0;musicBus.connect(master);
+  sfxBus=ac.createGain();sfxBus.gain.value=pref.sfx?pref.sv:0;sfxBus.connect(comp);
   // MIG: steady hiss with random crackle pops
   let pop=0;const weld=noiseBuf(3,()=>{if(Math.random()<.004)pop=1;pop*=.985;return (Math.random()*2-1)*(.18+pop*.9)});
   loops.weld=mkLoop(weld,[['highpass',900],['bandpass',3200,.6]]);
@@ -1151,10 +1175,11 @@ const AU=(()=>{
   if(c.assy&&now-lastImpact>3.5){lastImpact=now;fx('impact')}
   if(G){const d=JSON.stringify(G.down||{});if(d!==prevDown){if(Object.values(G.down||{}).some(Boolean)&&prevDown&&d.length>prevDown.length)fx('clunk');prevDown=d}}}
  setInterval(tick,150);
- function toggle(k){pref[k]=!pref[k];save();start();if(k==='music'){set(musicBus,pref.music?MV:0);if(radio){if(pref.music)radio.play().catch(()=>{});else setTimeout(()=>{if(!pref.music)radio.pause()},400)}}else set(sfxBus,pref.sfx?.55:0);renderBtn()}
+ function toggle(k){pref[k]=!pref[k];if(pref.music&&!pref.mv)pref.mv=.5;if(pref.sfx&&!pref.sv)pref.sv=.55;save();start();if(k==='music'){set(musicBus,pref.music?pref.mv:0);if(radio){if(pref.music)radio.play().catch(()=>{});else setTimeout(()=>{if(!pref.music)radio.pause()},400)}}else set(sfxBus,pref.sfx?pref.sv:0);renderBtn()}
+ function vol(k,v){v=Math.max(0,Math.min(1,v));if(k==='music'){pref.mv=v;pref.music=v>0}else{pref.sv=v;pref.sfx=v>0}save();start();if(k==='music'){set(musicBus,pref.music?pref.mv:0);if(radio){if(pref.music)radio.play().catch(()=>{});else radio.pause()}}else set(sfxBus,pref.sfx?pref.sv:0);renderBtn()}
  function renderBtn(){const b=document.querySelector('#snd');if(b){b.textContent=pref.music||pref.sfx?'🔊':'🔇';b.title='Sound'}}
  addEventListener('pointerdown',e=>{start();if(e.target.closest&&e.target.closest('button'))fx('click')},true);
- return {fx,toggle,pref,start,renderBtn,radio:()=>radio,levels:()=>ac?{state:ac.state,weld:+loops.weld.gain.value.toFixed(2),saw:+loops.saw.gain.value.toFixed(2),music:+musicBus.gain.value.toFixed(2),track:radio?radio.src.split('/').pop():null,playing:radio?!radio.paused:false,t:radio?+radio.currentTime.toFixed(1):0,sfx:+sfxBus.gain.value.toFixed(2)}:null}})();
+ return {fx,toggle,vol,pref,start,renderBtn,radio:()=>radio,levels:()=>ac?{state:ac.state,weld:+loops.weld.gain.value.toFixed(2),saw:+loops.saw.gain.value.toFixed(2),music:+musicBus.gain.value.toFixed(2),track:radio?radio.src.split('/').pop():null,playing:radio?!radio.paused:false,t:radio?+radio.currentTime.toFixed(1):0,sfx:+sfxBus.gain.value.toFixed(2)}:null}})();
 // hook sounds onto game events
 {const wrap=(f,n)=>function(...a){const r=f.apply(this,a);AU.fx(n);return r};
  accept=wrap(accept,'cash');deliver=wrap(deliver,'horn');hire=wrap(hire,'ding');buyAll=wrap(buyAll,'order');repair=wrap(repair,'ding');
