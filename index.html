@@ -31,7 +31,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #tcap{position:absolute;z-index:2;right:24px;bottom:20px;font:600 14px Oswald;letter-spacing:2px;color:#cfd6dc;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:8px}
 @media(max-width:700px){#title::after{background:linear-gradient(0deg,rgba(8,10,12,.95) 0%,rgba(8,10,12,.6) 60%,rgba(8,10,12,.2))}.tbox{top:auto;bottom:24px;transform:none;left:50%;margin-left:min(-220px,-44vw)}.tbox img{width:70%;margin:0 auto}}
 </style>
-<div id="title"><canvas id="tcv"></canvas><div class="tbox"><img src="assets/logo.png" alt="Gordeyville Customs"><div class="tag">SHOP SIM</div><div id="tmenu"></div><details class="news"><summary>What's new (Dec 15 night)</summary><ul><li>Shop rebuilt left to right: receiving → racks → saw, drill, brake → prepared rack → bays → assembly</li><li>Real pieces and packages: route each delivery, watch carts move, send a finished package to the bay</li><li>Somebody has to push the carts, so free hands matter</li><li>Map tab: vendors, pickup runs, delivery countdowns. Viking is across town now</li><li>Jobs tab: what is holding up each job, assembly by assembly</li><li>Stay late: from 4 pm you can keep the crew 2h on overtime</li><li>Pre-paint inspection before Viking; sometimes it finds rework</li><li>Shift goal, end-of-shift report, music and shop sounds</li><li>Keys: Space pause · 1 2 3 speed · M map · Esc back</li></ul></details></div><div id="tcap"></div></div>
+<div id="title"><canvas id="tcv"></canvas><div class="tbox"><img src="assets/logo.png" alt="Gordeyville Customs"><div class="tag">SHOP SIM</div><div id="tmenu"></div><details class="news"><summary>What's new (Dec 16)</summary><ul><li>New music: three recorded easy-listening tracks that shuffle while you work (Music toggle in the menu)</li><li>Shop rebuilt left to right: receiving → racks → saw, drill, brake → prepared rack → bays → assembly</li><li>Real pieces and packages: route each delivery, watch carts move, send a finished package to the bay</li><li>Somebody has to push the carts, so free hands matter</li><li>Map tab: vendors, pickup runs, delivery countdowns. Viking is across town now</li><li>Jobs tab: what is holding up each job, assembly by assembly</li><li>Stay late: from 4 pm you can keep the crew 2h on overtime</li><li>Pre-paint inspection before Viking; sometimes it finds rework</li><li>Shift goal, end-of-shift report, music and shop sounds</li><li>Keys: Space pause · 1 2 3 speed · M map · Esc back</li></ul></details></div><div id="tcap"></div></div>
 <style>
 #game{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr}#game[hidden]{display:none}
 header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:6px 12px;background:#080a0c;border-bottom:3px solid var(--acc);z-index:6}
@@ -1095,7 +1095,7 @@ window.__gvc={SC,get G(){return G},PROD,MODELS,ASSETS,focusBay,unfocus,devReport
 
 // ---------- sound: everything is made in the browser (no audio files) ----------
 const AU=(()=>{
- const KEY='gvc-sim3-audio';let pref={music:true,sfx:true};try{Object.assign(pref,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+ const KEY='gvc-sim3-audio',MV=.5;let pref={music:true,sfx:true};try{Object.assign(pref,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
  let ac=null,master,musicBus,sfxBus,loops={},nextBar=0,bar=0,timer=null,lastThunk=0,lastImpact=0,prevDown='';
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(pref))}catch(e){}};
  function noiseBuf(sec,fn){const n=Math.floor(ac.sampleRate*sec),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=fn(i,i/ac.sampleRate);return b}
@@ -1103,7 +1103,7 @@ const AU=(()=>{
   try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
   const comp=ac.createDynamicsCompressor();comp.connect(master);
-  musicBus=ac.createGain();musicBus.gain.value=pref.music?.16:0;musicBus.connect(comp);
+  musicBus=ac.createGain();musicBus.gain.value=pref.music?MV:0;musicBus.connect(comp);
   sfxBus=ac.createGain();sfxBus.gain.value=pref.sfx?.55:0;sfxBus.connect(comp);
   // MIG: steady hiss with random crackle pops
   let pop=0;const weld=noiseBuf(3,()=>{if(Math.random()<.004)pop=1;pop*=.985;return (Math.random()*2-1)*(.18+pop*.9)});
@@ -1137,24 +1137,12 @@ const AU=(()=>{
   beep(){const t=ac.currentTime;for(let i=0;i<4;i++)tone(1050,t+i*.55,.28,'square',.07)},
   order(){const t=ac.currentTime;tone(660,t,.12,'triangle',.15);tone(990,t+.08,.18,'triangle',.13)}};
  function fx(n){if(!ac||!pref.sfx)return;try{FX[n]()}catch(e){}}
- // ---- shop radio: easygoing blues-rock loop in E, made up as it plays ----
- const BPM=88,B=60/BPM,PROGA=[[40,44,47],[40,44,47],[45,49,52],[40,44,47],[47,51,54],[45,49,52],[40,44,47],[47,51,54]],PROGB=[[45,48,52],[45,48,52],[43,47,50],[43,47,50],[40,44,47],[40,44,47],[47,51,54],[47,51,54]];
- const progAt=n=>{const sec=Math.floor(n/8)%4;return (sec===2?PROGB:PROGA)[n%8]};
- const mf=m=>440*Math.pow(2,(m-69)/12),PENT=[52,55,57,59,62,64,67,69];
- function schedMusic(){nextBar=ac.currentTime+.1;timer=setInterval(()=>{if(!ac)return;while(nextBar<ac.currentTime+1.2){playBar(nextBar,bar++);nextBar+=4*B}},250)}
- function strum(notes,t,vol){notes.forEach((n,i)=>{const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.value=mf(n+12);f.type='lowpass';f.frequency.value=1400;
-  const s=t+i*.018;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(vol,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+B*1.6);o.connect(f);f.connect(g);g.connect(musicBus);o.start(s);o.stop(s+B*1.8)})}
- function playBar(t,n){if(!pref.music)return;const ch=progAt(n),root=ch[0]-12;const sec=Math.floor(n/8)%4,quiet=sec===3&&n%8<2;
-  for(let b=0;b<4;b++){const s=t+b*B;
-   tone(mf(b%2?root+7:root),s,B*.9,'triangle',.5,musicBus);                       // bass
-   if((b===0||b===2)&&!quiet)tone(120,s,.25,'sine',.6,musicBus,45);                           // kick (drops out for a breath)
-   if(b===1||b===3)burst(s,.16,'bandpass',1800,.28,musicBus,.7);                    // snare
-   burst(s,.04,'highpass',7000,.07,musicBus);burst(s+B*.66,.04,'highpass',7000,.05,musicBus); // shuffle hats
-   if(b===1||b===3)strum(ch,s,.05)}
-  if(n%4===3||(sec===2&&n%2)){for(let i=0;i<4;i++)if(Math.random()<.7){const m=PENT[Math.floor(Math.random()*PENT.length)];const s=t+i*B*.5+B*2;
-   const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='square';o.frequency.value=mf(m+12);f.type='lowpass';f.frequency.value=1800;
-   g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.04,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+B*.6);o.connect(f);f.connect(g);g.connect(musicBus);o.start(s);o.stop(s+B*.7)}}}
- // ---- follow the shop floor ----
+ // ---- shop radio: three recorded tracks (ElevenLabs music via fal), shuffled, streamed through the music bus ----
+ const TRACKS=['assets/music/music_1.mp3','assets/music/music_2.mp3','assets/music/music_3.mp3'];
+ let radio=null,order=[],ti=0;
+ function nextTrack(){if(!order.length||ti>=order.length){order=TRACKS.map((t,i)=>i).sort(()=>Math.random()-.5);ti=0}radio.src=TRACKS[order[ti++]];if(pref.music)radio.play().catch(()=>{})}
+ function schedMusic(){try{radio=new Audio();radio.preload='auto';radio.crossOrigin='anonymous';const src=ac.createMediaElementSource(radio);src.connect(musicBus);
+  radio.addEventListener('ended',()=>setTimeout(nextTrack,1500));radio.addEventListener('error',()=>setTimeout(nextTrack,3000));nextTrack()}catch(e){radio=null}}
  function tick(){if(!ac)return;const on=typeof G!=='undefined'&&G&&!$('#game').hidden&&speed>0&&!inBreak(G.t);
   const c={fab:0,saw:0,bend:0,tig:0,assy:0};if(on)for(const w of G.crew){const d=w.doing;if(d&&!w.off&&c[d.kind]!==undefined)c[d.kind]++}
   const near=UI.focus&&G&&G.crew.some(w=>w.at===UI.focus&&w.doing)?1.6:1;
@@ -1163,10 +1151,10 @@ const AU=(()=>{
   if(c.assy&&now-lastImpact>3.5){lastImpact=now;fx('impact')}
   if(G){const d=JSON.stringify(G.down||{});if(d!==prevDown){if(Object.values(G.down||{}).some(Boolean)&&prevDown&&d.length>prevDown.length)fx('clunk');prevDown=d}}}
  setInterval(tick,150);
- function toggle(k){pref[k]=!pref[k];save();start();if(k==='music')set(musicBus,pref.music?.16:0);else set(sfxBus,pref.sfx?.55:0);renderBtn()}
+ function toggle(k){pref[k]=!pref[k];save();start();if(k==='music'){set(musicBus,pref.music?MV:0);if(radio){if(pref.music)radio.play().catch(()=>{});else setTimeout(()=>{if(!pref.music)radio.pause()},400)}}else set(sfxBus,pref.sfx?.55:0);renderBtn()}
  function renderBtn(){const b=document.querySelector('#snd');if(b){b.textContent=pref.music||pref.sfx?'🔊':'🔇';b.title='Sound'}}
  addEventListener('pointerdown',e=>{start();if(e.target.closest&&e.target.closest('button'))fx('click')},true);
- return {fx,toggle,pref,start,renderBtn,levels:()=>ac?{state:ac.state,weld:+loops.weld.gain.value.toFixed(2),saw:+loops.saw.gain.value.toFixed(2),music:+musicBus.gain.value.toFixed(2),sfx:+sfxBus.gain.value.toFixed(2)}:null}})();
+ return {fx,toggle,pref,start,renderBtn,radio:()=>radio,levels:()=>ac?{state:ac.state,weld:+loops.weld.gain.value.toFixed(2),saw:+loops.saw.gain.value.toFixed(2),music:+musicBus.gain.value.toFixed(2),track:radio?radio.src.split('/').pop():null,playing:radio?!radio.paused:false,t:radio?+radio.currentTime.toFixed(1):0,sfx:+sfxBus.gain.value.toFixed(2)}:null}})();
 // hook sounds onto game events
 {const wrap=(f,n)=>function(...a){const r=f.apply(this,a);AU.fx(n);return r};
  accept=wrap(accept,'cash');deliver=wrap(deliver,'horn');hire=wrap(hire,'ding');buyAll=wrap(buyAll,'order');repair=wrap(repair,'ding');
