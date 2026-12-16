@@ -457,7 +457,7 @@ function initScene(){const el=$('#view');const R=new THREE.WebGLRenderer({antial
  const vsg=new THREE.Mesh(new THREE.PlaneGeometry(6,1.9),new THREE.MeshStandardMaterial({map:vs,roughness:.6}));vsg.position.set(52,3.4,23.6);S.add(vsg);box(.15,3,.15,M('#888',{metalness:.8}),50,1.5,23.6);box(.15,3,.15,M('#888',{metalness:.8}),54,1.5,23.6);
  // walls (back + left, cut-away front/right)
  const siding=cnvTex(512,256,(c,w,h)=>{c.fillStyle='#c9ced2';c.fillRect(0,0,w,h);for(let x=0;x<w;x+=16){c.fillStyle='rgba(0,0,0,.12)';c.fillRect(x,0,3,h);c.fillStyle='rgba(255,255,255,.25)';c.fillRect(x+4,0,2,h)}},[8,1]);
- const wm=M('#fff',{map:siding,roughness:.6,metalness:.3});box(80.6,6,.3,wm,-6,3,-13.15);box(.3,6,8.3,wm,-46.15,3,-9);box(.3,6,9.3,wm,-46.15,3,8.85);box(.3,1.2,9,wm,-46.15,5.4,-.5);
+ const wm=M('#fff',{map:siding,roughness:.6,metalness:.3}),kn0=M('#9aa3aa',{metalness:.4,roughness:.5});box(80.6,6,.3,wm,-6,3,-13.15);box(.3,1.1,8.3,kn0,-46.15,.55,-9);box(.3,1.1,9.3,kn0,-46.15,.55,8.85);
  box(.4,.4,9,M('#f2c200'),-46.05,4.6,-.5);for(const z of [-5,4])box(.4,4.6,.4,M('#f2c200'),-46.05,2.3,z);// overhead door at receiving
  const kn=M('#9aa3aa',{metalness:.4,roughness:.5}),ib=M('#24527e',{metalness:.6,roughness:.4}),dk=M('#1d2226',{metalness:.5});
  box(80.6,1.1,.3,kn,-6,.55,13.65);box(80.6,.12,.36,M('#f2c200'),-6,1.12,13.65);// front knee wall (cut away above)
@@ -466,7 +466,7 @@ function initScene(){const el=$('#view');const R=new THREE.WebGLRenderer({antial
  const ghostS=new THREE.MeshStandardMaterial({color:'#c9d3db',metalness:.5,roughness:.4,transparent:true,opacity:.22,depthWrite:false});
  for(let x=-46;x<=34;x+=10){box(.45,6.2,.45,ib,x,3.1,-12.95);box(.45,1.3,.45,ib,x,.65,13.4);// back columns full height, front ones cut away
   const t=box(.12,.16,26,ghostS,x,6.25,.2);t.castShadow=false}// roof trusses, see-through
- SC.lamps=[];const lampM=M('#fff8e8',{emissive:'#ffe6b0',emissiveIntensity:1.6});for(let x=-41;x<=29;x+=10)for(const z of [-6,5]){box(1.6,.12,.5,lampM,x,5.9,z).castShadow=false}
+ SC.lamps=[];const lampM=M('#fff8e8',{emissive:'#ffe6b0',emissiveIntensity:1.6});for(let x=-41;x<=29;x+=10)for(const z of [-6,5]){}
  for(const [x,z] of [[-40,-2],[-20,-2],[-1,-3],[17,-3],[28,-3]]){const l=new THREE.PointLight('#ffd9a0',18,26,1.6);l.position.set(x,5.2,z);S.add(l);SC.lamps.push(l)}
 
  // big logo on the back wall
@@ -521,14 +521,20 @@ function emit(x,y,z,c,k){const s=SC.sparks;for(let q=0;q<k;q++){const i=s.i++%s.
 function tickSparks(dt){const s=SC.sparks;for(let i=0;i<s.n;i++){if(s.life[i]<=0){s.pos[i*3+1]=-10;continue}s.life[i]-=dt;s.v[i*3+1]-=9*dt;s.pos[i*3]+=s.v[i*3]*dt;s.pos[i*3+1]=Math.max(0,s.pos[i*3+1]+s.v[i*3+1]*dt);s.pos[i*3+2]+=s.v[i*3+2]*dt}
  s.pts.geometry.attributes.position.needsUpdate=true;s.pts.geometry.attributes.color.needsUpdate=true}
 // ---------- people ----------
-function makePerson(w){const g=new THREE.Group();const cov=M('#2d3a48',{roughness:.8});
- const body=new THREE.Mesh(new THREE.CapsuleGeometry(.3,.75,4,10),cov);body.position.y=.95;body.castShadow=true;g.add(body);
- const vest=new THREE.Mesh(new THREE.CylinderGeometry(.33,.33,.12,14),M('#c8ff3a',{emissive:'#405a00',emissiveIntensity:.3}));vest.position.y=1.15;g.add(vest);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.2,14,10),M('#e0b48c'));head.position.y=1.68;head.castShadow=true;g.add(head);
- const hat=new THREE.Mesh(new THREE.SphereGeometry(.24,14,8,0,Math.PI*2,0,Math.PI/2),M(w.col,{roughness:.4}));hat.position.y=1.72;g.add(hat);
- const brim=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.03,16),M(w.col,{roughness:.4}));brim.position.set(0,1.72,-.06);g.add(brim);
- for(const s of [-1,1]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.5,3,6),cov);arm.position.set(s*.38,1.05,-.05);arm.rotation.x=-.5;g.add(arm);g.userData['arm'+s]=arm}
- g.userData.body=body;SC.scene.add(g);return g}
+const PPL={};function pm(k,c,o){return PPL[k]||(PPL[k]=M(c,o))}
+function makePerson(w){const g=new THREE.Group();const cov=pm('cov','#2d3a48',{roughness:.85}),pant=pm('pant','#1e2833',{roughness:.9}),boot=pm('boot','#3a2a1c',{roughness:.8}),skin=pm('skin','#d9a988');
+ const legs=[];for(const s of [-1,1]){const hip=new THREE.Group();hip.position.set(s*.14,.86,0);const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.52,3,8),pant);leg.position.y=-.38;leg.castShadow=true;hip.add(leg);const bt=new THREE.Mesh(new THREE.BoxGeometry(.2,.13,.32),boot);bt.position.set(0,-.8,-.05);hip.add(bt);g.add(hip);legs.push(hip)}
+ const body=new THREE.Group();body.position.y=0;g.add(body);
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.27,.42,4,10),cov);torso.position.y=1.2;torso.castShadow=true;body.add(torso);
+ const vest=new THREE.Mesh(new THREE.CylinderGeometry(.3,.29,.42,14,1,true),pm('vest','#c8ff3a',{emissive:'#405a00',emissiveIntensity:.35,side:THREE.DoubleSide}));vest.position.y=1.24;body.add(vest);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.18,14,10),skin);head.position.y=1.7;head.castShadow=true;body.add(head);
+ const hat=new THREE.Mesh(new THREE.SphereGeometry(.21,14,8,0,Math.PI*2,0,Math.PI/2),M(w.col,{roughness:.35,metalness:.1}));hat.position.y=1.74;body.add(hat);
+ const brim=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.025,16),M(w.col,{roughness:.35}));brim.position.set(0,1.74,-.07);body.add(brim);
+ const helm=new THREE.Mesh(new THREE.BoxGeometry(.34,.34,.1),pm('helm','#15181b',{roughness:.4,metalness:.3}));helm.position.set(0,1.68,-.2);helm.visible=false;body.add(helm);
+ const lens=new THREE.Mesh(new THREE.BoxGeometry(.2,.07,.02),pm('lens2','#2b7a3a',{emissive:'#1f5f2a',emissiveIntensity:.6}));lens.position.set(0,1.7,-.26);lens.visible=false;body.add(lens);
+ for(const s of [-1,1]){const sh=new THREE.Group();sh.position.set(s*.36,1.4,-.02);const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.08,.46,3,6),cov);arm.position.y=-.27;arm.castShadow=true;sh.add(arm);const hand=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),pm('glove','#8a6a3a'));hand.position.y=-.56;sh.add(hand);body.add(sh);g.userData['arm'+s]=sh}
+ const torch=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.45,6),pm('torch','#222'));torch.rotation.x=Math.PI/2.4;torch.position.set(.36,.92,-.35);torch.visible=false;body.add(torch);
+ Object.assign(g.userData,{body,legs,helm,lens,torch});SC.scene.add(g);return g}
 function personTarget(w,i){if(w.off)return null;const br=G&&inBreak(G.t);
  if(br||!w.at||w.at==='lunch'){const [x,z]=zc('lunch');return[x-3.2+(i%4)*.8,z+(i<4?-1.4:1.4)]}
  const d=w.doing,s=w.at;
@@ -651,7 +657,8 @@ function pkgSlots(){const out=[];for(const j of G.jobs){if(j.done||!j.pcs)contin
 function pkgPos(k){return[k%2?-9.3:-11.7,-9+Math.floor(k/2)%7*3,.47]}
 function bayStage(j){const [x0,z0,x1]=ZONES[j.place];return[x1-1.1,z0+2.4]}
 function posKey(k,jid){const j=jid&&job(jid);if(QSPOT[k])return QSPOT[k]();if(k==='bay'&&j&&j.place)return bayStage(j);if(k==='rackS')return[-29.8,-6.5];if(k==='rackF')return[-29.8,6.5];if(k==='prep')return[-10.5,-2];if(k==='recv')return zc('recv');return zc(k)||[0,0]}
-function syncProps(){const P=SC.props;for(const k in P){P[k].traverse(c=>{if(c.isMesh){c.geometry.dispose()}});P[k].clear()}const G1=P.pcs;
+function propSig(){let h='';for(const j of G.jobs){if(j.done||!j.pcs)continue;h+=j.id+(j.place||'')+'|';for(const p of j.pcs)h+=p.loc[0]+p.loc.slice(-1)+p.oi}h+='L'+(G.lots||[]).map(l=>l.pcs.length).join(',');h+='A'+G.crew.map(w=>w.doing&&w.doing.pid||'').join(',');h+='Q'+['saw','drill','brake'].map(k=>G.sq[k].join('.')).join(';');return h}
+function syncProps(){const sig=propSig();if(sig===SC.propSig)return;SC.propSig=sig;const P=SC.props;for(const k in P){P[k].traverse(c=>{if(c.isMesh){c.geometry.dispose()}});P[k].clear()}const G1=P.pcs;
  // receiving lots
  (G.lots||[]).forEach((l,i)=>{const [x,z]=lotPos(i),j=job(l.jid);if(!j)return;const ps=l.pcs.map(pcById).filter(p=>p&&p.loc==='recv');
   if(l.k==='steel'){for(const t of [-1.3,1.3])box(.14,.12,2.8,PM.wood,x+t*.6,.06,z,G1);ps.forEach((p,n)=>pieceMesh(p,x-.9+(n%6)*.32,.2+Math.floor(n/6)*.14,z,G1));box(.05,.4,.05,PM.strap||(PM.strap=M('#f2c200')),x,.35,z+1.3,G1)}
@@ -670,7 +677,7 @@ function syncProps(){const P=SC.props;for(const k in P){P[k].traverse(c=>{if(c.i
  pkgSlots().forEach((s,k)=>{const [x,z,y]=pkgPos(k);const ps=s.j.pcs.filter(p=>p.ai===s.ai&&p.loc==='prep');let mi=0,oi=0;ps.forEach(p=>{if(p.kind==='mem')pieceMesh(p,x-.8+(mi++)*.22,y+.1,z,G1,'z');else{pieceMesh(p,x+.55,y+.08+Math.floor(oi/2)*.06,z-.5+(oi%2)*1,G1);oi++}});box(.3,.25,.04,tagM(s.j.p),x,y+.3,z-1.25,G1)});
  // staged packages in the bays
  for(const j of G.jobs){if(j.done||!j.place||!ST[j.place].bay||!j.pcs)continue;const ps=j.pcs.filter(p=>p.loc==='bay'&&j.asm[p.ai]>0);if(!ps.length)continue;const [x,z]=bayStage(j);box(1.4,.6,2.2,PM.cart,x,.4,z,G1);ps.forEach((p,n)=>pieceMesh(p,x-.45+(n%4)*.3,.76+Math.floor(n/4)*.14,z,G1,'z'));box(.3,.3,.04,tagM(j.p),x,1.2,z-1.12,G1)}
- if(SC.deliv)SC.deliv.visible=!!(UI.truck&&UI.truck.until>Date.now())}
+ }
 function cartPos(t){const A=posKey(t.from,t.jid),B=posKey(t.to,t.jid);const a=t.who?Math.max(0,Math.min(1,1-t.left/t.h)):0;const e=a<.5?2*a*a:1-Math.pow(-2*a+2,2)/2;return[A[0]+(B[0]-A[0])*e+(t.who?0:.8),A[1]+(B[1]-A[1])*e+(t.who?0:1.4),Math.atan2(B[0]-A[0],B[1]-A[1])]}
 function tickTaskCarts(){SC.tc=SC.tc||{};const live=new Set();for(const t of (G&&G.mq)||[]){live.add(t.id);let g=SC.tc[t.id];if(!g){g=SC.tc[t.id]=new THREE.Group();box(1.1,.5,1.6,PM.cart,0,.35,0,g);for(let i=0;i<Math.min(6,t.n);i++)box(t.kind==='mem'?.18:.55,t.kind==='mem'?.18:.05,t.kind==='mem'?1.5:.5,t.kind==='mem'?PM.cut:PM.bent,-.3+(i%3)*.3,.68+Math.floor(i/3)*.14,0,g);box(.3,.3,.04,tagM(job(t.jid)?job(t.jid).p:'WT'),0,1.15,-.82,g);SC.scene.add(g)}
   let c=cartPos(t);const pp=t.who&&SC.people[t.who];if(pp&&pp.visible){const a=pp.rotation.y+Math.PI;c=[pp.position.x+Math.sin(a)*1.3,pp.position.z+Math.cos(a)*1.3,a]}else if(!t.who){const k=G.mq.filter(x=>!x.who).indexOf(t);c=[c[0]+(k%3)*1.5,c[1]+Math.floor(k/3)*2,c[2]]}g.position.x+=(c[0]-g.position.x)*.3;g.position.z+=(c[1]-g.position.z)*.3;g.rotation.y=c[2]}
@@ -687,17 +694,23 @@ function frame3d(dt){if(!SC.R)return;const T=performance.now()/1000;
    if(p.userData.at!==w.at){if(p.userData.at!==undefined&&w.at&&p.visible){p.userData.go={to:w.at,t:T};ringAt(t[0],t[1]);if(typeof AU!=='undefined')AU.fx('ack')}p.userData.at=w.at}p.userData.walking=walking;if(!walking&&p.userData.go&&T-p.userData.go.t>.5)p.userData.go=null;
    if(walking){const s=Math.min(d,dt*4.2);p.position.x+=dx/d*s;p.position.z+=dz/d*s;p.rotation.y=Math.atan2(dx,dz)+Math.PI}
    else{const fz=ST[w.at]&&(ST[w.at].bay||w.at==='asm')?zc(w.at):[p.position.x,p.position.z-1];p.rotation.y+=((Math.atan2(fz[0]-p.position.x,fz[1]-p.position.z)+Math.PI)-p.rotation.y)*.1}
-   const bob=walking?Math.abs(Math.sin(T*9+i))*.06:0;p.userData.body.position.y=.95+bob;p.userData.arm1.rotation.x=walking?Math.sin(T*9+i)*.6:-.9;p.userData['arm-1'].rotation.x=walking?-Math.sin(T*9+i)*.6:-.9;
-   const k=w.doing&&!walking?w.doing.kind:null;
+   const bob=walking?Math.abs(Math.sin(T*9+i))*.05:0;const U=p.userData;U.body.position.y=bob;const sw=Math.sin(T*9+i);
+   const k=w.doing&&!walking?w.doing.kind:null;const weld=k==='fab'||k==='tig';
+   U.legs[0].rotation.x=walking?sw*.55:0;U.legs[1].rotation.x=walking?-sw*.55:0;
+   U.arm1.rotation.x=walking?-sw*.5:k==='move'?-1.2:weld?-1.25:k?-.9+Math.sin(T*3+i)*.15:-.1;U['arm-1'].rotation.x=walking?sw*.5:k==='move'?-1.2:weld?-1.05:k?-.9:-.1;
+   U.helm.visible=U.lens.visible=weld;U.torch.visible=weld;U.body.rotation.x=weld?.18:0;
    const bead=((T*.32+i*.37)%1)<.68;if((k==='fab'||k==='tig')&&bead&&fi<SC.flashes.length){const hx=p.position.x-Math.sin(p.rotation.y)*.7,hz=p.position.z-Math.cos(p.rotation.y)*.7;const fl=SC.flashes[fi++];fl.position.set(hx,1.1,hz);fl.intensity=speed?(4+Math.random()*10)*(Math.random()<.85?1:0):2;
     if(speed&&Math.random()<.5)emit(hx,1.1,hz,Math.random()<.5?[1,.85,.4]:[.7,.9,1],3)}
    if(k==='saw'&&speed&&Math.random()<.3){const [x,z]=zc('saw');emit(x,1.15,z-.6,[1,.6,.2],2)}if(k==='drill'&&speed&&Math.random()<.15){const [x,z]=zc('drill');emit(x,1.2,z-.5,[1,.7,.3],1)}});
+  if(SC.deliv){const tk=UI.truck,dv=SC.deliv;if(tk&&tk.until>Date.now()){if(!tk.t0)tk.t0=performance.now();const e=(performance.now()-tk.t0)/1000;dv.visible=true;let x,z,r;
+   if(e<4){x=-160+(e/4)*108.5;z=26.5;r=-Math.PI/2}else if(e<7.5){const k=(e-4)/3.5;x=-51.5;z=26.5-k*27;r=Math.PI;if(!tk.bp&&typeof AU!=='undefined'){tk.bp=1;AU.fx('beep')}}else{x=-51.5;z=-.5;r=Math.PI/2}
+   dv.position.x+=(x-dv.position.x)*Math.min(1,dt*6);dv.position.z+=(z-dv.position.z)*Math.min(1,dt*6);if(e<.1){dv.position.set(x,0,z)}let d=r-dv.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));dv.rotation.y+=d*Math.min(1,dt*4)}else dv.visible=false}
   SC.arcLive=speed?fi:0;for(let i=fi;i<SC.flashes.length;i++)SC.flashes[i].intensity=0;tickRings(T);tickMoves();
   const dr=G.crew.find(w=>w.doing&&w.doing.kind==='drive'&&w.doing.trip.kind==='pickup');SC.pickup.visible=!!dr;if(dr){const ph=(T*.08)%1;SC.pickup.position.set(ph<.5?-60+ph*2*260:200-(ph-.5)*2*260,0,ph<.5?26.5:30.5);SC.pickup.rotation.y=ph<.5?-Math.PI/2:Math.PI/2}
   for(const id in SC.people)if(!G.crew.some(w=>w.id===id)){SC.scene.remove(SC.people[id]);delete SC.people[id]}
   const dusk=Math.max(0,(G.t-420)/120);SC.sun.intensity=2.2-dusk*.9;SC.sun.color.setHSL(.09,.6,.85-dusk*.15)}
  if(!SC._oh&&SC.ctl){SC.ctl.addEventListener('start',()=>{UI.obsHold=performance.now()+5000});SC._oh=1}
- if(UI.observe&&G&&!SC.fly&&performance.now()>(UI.obsHold||0)){const w=G.crew[UI.observe.i%G.crew.length],p=w&&SC.people[w.id];if(p&&p.visible){UI.observe.a=(UI.observe.a||0)+dt*.07;const tg=new THREE.Vector3(p.position.x,1.1,p.position.z),cp=new THREE.Vector3(p.position.x+Math.sin(UI.observe.a)*6.5,4.2,p.position.z+Math.cos(UI.observe.a)*6.5);SC.ctl.target.lerp(tg,Math.min(1,dt*1.5));SC.cam.position.lerp(cp,Math.min(1,dt*1.2))}}
+ if(UI.observe&&G&&!SC.fly&&performance.now()>(UI.obsHold||0)){const OT=obsTargets(),tg=OT[UI.observe.i%OT.length];if(tg&&tg.j){const q=pkgFocusPos(tg.j,tg.ai);UI.observe.a=(UI.observe.a||0)+dt*.05;const tv=new THREE.Vector3(q[0],.8,q[1]),cv=new THREE.Vector3(q[0]+Math.sin(UI.observe.a)*9,7,q[1]+Math.cos(UI.observe.a)*9);SC.ctl.target.lerp(tv,Math.min(1,dt*1.5));SC.cam.position.lerp(cv,Math.min(1,dt*1.2))}const w=tg&&tg.w,p=w&&SC.people[w.id];if(p&&p.visible){UI.observe.a=(UI.observe.a||0)+dt*.07;const tg=new THREE.Vector3(p.position.x,1.1,p.position.z),cp=new THREE.Vector3(p.position.x+Math.sin(UI.observe.a)*6.5,4.2,p.position.z+Math.cos(UI.observe.a)*6.5);SC.ctl.target.lerp(tg,Math.min(1,dt*1.5));SC.cam.position.lerp(cp,Math.min(1,dt*1.2))}}
  if(SC.fly){SC.fly.age=(SC.fly.age||0)+dt;SC.cam.position.lerp(SC.fly.p,Math.min(1,dt*3));SC.ctl.target.lerp(SC.fly.t,Math.min(1,dt*3));if(SC.cam.position.distanceTo(SC.fly.p)<.2||SC.fly.age>2.5)SC.fly=null}{const k=.45+.35*Math.sin(T*4);HL.forEach(h=>h.emissiveIntensity=k)}{const el=$('#view'),w=el.clientWidth,h=el.clientHeight,popOn=!$('#pop').hidden&&w>=760;const dx=popOn?Math.min(380,w*.32):0;SC.vx=(SC.vx||0)+(dx-(SC.vx||0))*Math.min(1,dt*5);if(SC.vx>1){SC.cam.setViewOffset(w+SC.vx,h,SC.vx,0,w,h)}else SC.cam.clearViewOffset()}tickSparks(dt);SC.ctl.update();SC.R.render(SC.scene,SC.cam);placeLabels()}
 function toScreen(x,y,z){const v=new THREE.Vector3(x,y,z).project(SC.cam);const el=$('#view');return{x:(v.x+1)/2*el.clientWidth,y:(1-v.y)/2*el.clientHeight,vis:v.z<1}}
 function floorAt(cx,cy){const el=$('#view').getBoundingClientRect();const v=new THREE.Vector2((cx-el.left)/el.width*2-1,-(cy-el.top)/el.height*2+1);SC.ray.setFromCamera(v,SC.cam);const p=new THREE.Vector3();if(!SC.ray.ray.intersectPlane(SC.plane,p))return null;
@@ -766,7 +779,7 @@ function placeLabels(){if(!G)return;for(const k in LB)LB[k]._seen=0;const foc=UI
   if(!far)for(const [r,t] of [['rackS','Structural rack'],['rackF','Flat stock']]){const n=G.jobs.reduce((a,j)=>a+(j.pcs||[]).filter(p=>p.loc===r).length,0);const [x,z]=zc(r);lab('rk'+r,`<span>${t}${n?` <i>${n}</i>`:''}</span>`,x,3.3,z,'st',null,'zone:'+r)}
   lab('prephd',`<span><b>Prepared rack</b></span>`,-10.5,2.2,-11.4,'st',null,'zone:prep');
   if(!far)pkgSlots().forEach((q,k)=>{const [x,z,y]=pkgPos(k);const K=pkg(q.j,q.ai);const P=PROD[q.j.p];lab('pk'+q.j.id+'_'+q.ai,`<span><b>${P.short}</b> · ${P.asm[q.ai][0]} <i class="${K.ready?'okc':''}">${K.at+K.sent}/${K.n}</i>${K.ready&&q.j.place&&ST[q.j.place].bay?` <em class="go2">→ ${BAYNO[q.j.place]}</em>`:''}</span>`,x,y+(k%2?2.1:.9),z,'st small'+(K.ready?' act':''),null,'pkg:'+q.j.id+':'+q.ai)})}
- for(const t of (G.mq||[])){const g=SC.tc&&SC.tc[t.id];if(!g||(far&&t.who))continue;const j=job(t.jid);lab('mv'+t.id,`<span>${t.who?`🛒 ${wk(t.who)?wk(t.who).n:''} → ${mvTo(t)}`:`🛒 ${t.n} pc${t.n>1?'s':''} for ${mvTo(t)} · <b class="warn">needs a hand</b>`}</span>`,g.position.x,1.6+(t.who?0:G.mq.filter(x=>!x.who).indexOf(t)*.75),g.position.z,'st small'+(t.who?'':' warnb'))}
+ for(const t of (G.mq||[])){const g=SC.tc&&SC.tc[t.id];if(!g||(far&&t.who))continue;const j=job(t.jid);lab('mv'+t.id,`<span>${t.who?`🛒 ${wk(t.who)?wk(t.who).n:''} → ${mvTo(t)}`:`🛒 ${t.n} pc${t.n>1?'s':''} for ${mvTo(t)} · <b class="warn">needs a hand</b>`}</span>`,g.position.x,1.6+(t.who?0:G.mq.filter(x=>!x.who).indexOf(t)*1.15),g.position.z,'st small'+(t.who?'':' warnb'))}
  UI.pops=(UI.pops||[]).filter(q=>q.until>performance.now());UI.pops.forEach((q,k)=>{const [x,z]=zc(q.s);lab('pop'+q.id,`<span>${q.h}</span>`,x,3.2+((performance.now()-q.until+4000)/4000)*.8,z,'popl')});
  if(UI.randy&&!foc){const [x,z]=zc('office');lab('randy',`<b>Randy:</b> ${UI.randy.m}`,x,2.6,z,'bub')}
  for(const k in LB)if(!LB[k]._seen)LB[k].style.display='none'}
@@ -968,6 +981,7 @@ function nextStep(){if(!G)return null;const act=G.jobs.filter(j=>!j.done);
  if(!act.length&&G.offers.length)return['Take an order','office'];
  const nm=act.find(j=>Object.entries(j.mat).some(([k,p])=>p.st==='none'&&!(j.draw>0&&(k==='laser'||k==='alum'))));if(nm)return[`Order material for ${PROD[nm.p].short} ${nm.no}`,'office',()=>{buyAll(nm);toast(`Ordered from the usual vendors`)}];
  if(trips().length&&!G.crew.some(w=>w.at==='yard')){const w=G.crew.filter(x=>!x.off&&!x.doing&&!inBreak(G.t)).sort((a,b)=>(!!b.app-!!a.app))[0];if(w)return[`Send ${w.n} to Shipping & receiving`,'yard',()=>{w.at='yard';w.trip=null}]}
+ for(const st of ['saw','brake']){const k=ST[st].t;if(G.down[k]&&!(G.mend&&G.mend[k])&&qCount(st)>0&&G.cash>=650)return[`Call the repair tech for the ${ST[st].n.toLowerCase()} ($650)`,st,()=>repair(k)]}
  for(const st of ['saw','drill','brake','tig']){const q=act.find(j=>canQueue(j,st));if(q)return[st==='tig'?`Add ${PROD[q.p].short} to the aluminum list`:`Pull the ${PROD[q.p].short} pieces from the rack for the ${ST[st].n.toLowerCase()}`,st,()=>queue(q,st)]}
  for(const st of ['saw','drill','brake','tig']){const has=st==='tig'?G.sq.tig.some(id=>{const j=job(id);return j&&ok(j,'alum')}):qCount(st)>0;
   if(has&&!G.crew.some(w=>w.at===st&&!w.off)&&!G.down[ST[st].t]){const w=free(ST[st].t);if(w)return[`Send ${w.n} to the ${ST[st].n.toLowerCase()}`,st,()=>{w.at=st;w.trip=null}];const waited=st==='tig'||G.jobs.some(j=>(j.pcs||[]).some(p=>p.loc==='q'&&p.ops[p.oi]===st&&(G.day>(p.qd||G.day)||G.t-(p.qt||0)>=45)));const r=nextHire();if(waited&&r&&G.cash>=1000&&!inBreak(G.t)&&sk(r,ST[st].t)>0)return[`Hire ${r.n} to run the ${ST[st].n.toLowerCase()}`,st,()=>{hire();const nw=G.crew.find(x=>x.id===r.id);if(nw){nw.at=st;nw.trip=null}}]}}
@@ -976,8 +990,10 @@ function nextStep(){if(!G)return null;const act=G.jobs.filter(j=>!j.done);
  const fj=act.find(j=>j.phase==='final'&&j.place==='asm'&&ok(j,'hw')&&ok(j,'lights')&&j.fin.left>0);if(fj&&G.crew.filter(w=>w.at==='asm'&&!w.off).length===1){const w2=free('assy');if(w2&&!inBreak(G.t))return[`Put ${w2.n} on final assembly too`,'asm',()=>{w2.at='asm';w2.trip=null}]}if(fj&&!G.crew.some(w=>w.at==='asm'&&!w.off)){const w=free('assy')||G.crew.filter(x=>!x.off&&sk(x,'assy')>0&&!(x.doing&&x.doing.kind==='fab')).sort((a,b)=>sk(b,'assy')-sk(a,'assy'))[0];if(w)return[`Put ${w.n} on final assembly for the ${PROD[fj.p].short}`,'asm',()=>{w.at='asm';w.trip=null}];const r=nextHire();if(r&&G.cash>=1000&&sk(r,'assy')>0)return[`Hire ${r.n} for final assembly`,'asm',()=>{hire();const nw=G.crew.find(x=>x.id===r.id);if(nw){nw.at='asm';nw.trip=null}}]}
  if(!speed)return['Press play',null,()=>setSpeed(lastSpeed||1)];
  if(G.offers.length&&act.length<['bay0','bay1','bay2'].filter(open).length)return['Take another order','office'];return null}
+function obsTargets(){const t=G.crew.map(w=>({w}));for(const j of G.jobs){if(j.done||!j.pcs)continue;for(let i=0;i<j.asm.length;i++){if(j.asm[i]<=0)continue;const ps=pcsOf(j,i);if(ps.some(p=>!['bay','used','out'].includes(p.loc)))t.push({j,ai:i})}}return t}
+function pkgFocusPos(j,ai){const ps=pcsOf(j,ai).filter(p=>!['used','out','prep','bay'].includes(p.loc));const p=ps.sort((a,b)=>RANKL(a)-RANKL(b))[0];if(!p){return posKey(pcsOf(j,ai).some(q=>q.loc==='prep')?'prep':'bay',j.id)}if(p.loc==='move'){const t=G.mq.find(t=>t.id===p.mv);const g=t&&SC.tc&&SC.tc[t.id];if(g)return[g.position.x,g.position.z]}if(p.loc==='q')return QSPOT[p.ops[p.oi]]();if(p.loc==='recv'){const i=(G.lots||[]).findIndex(l=>l.pcs.includes(p.id));return i>=0?lotPos(i):zc('recv')}return posKey(p.loc,j.id)}
 function setObserve(on){UI.observe=on?{i:Math.max(0,G.crew.findIndex(w=>w.doing&&w.doing.kind==='fab')),a:0}:null;document.body.classList.toggle('obs',!!on);if(on){closePop&&closePop();if(UI.focus)UI.focus=null}else{UI.obsHold=0;unfocus()}renderObs();renderAll()}
-function renderObs(){const e=$('#obsbar');if(!UI.observe){e.hidden=true;return}e.hidden=false;const w=G.crew[UI.observe.i%G.crew.length];if(!w)return;const d=w.doing,j=d&&d.jid&&job(d.jid);
+function renderObs(){const e=$('#obsbar');if(!UI.observe){e.hidden=true;return}e.hidden=false;const T=obsTargets();const tg=T[UI.observe.i%T.length];if(tg&&tg.j){const h=`<button class="sm" data-act="obsprev">◀</button><span><b>Following 📦 ${PROD[tg.j.p].short} ${PROD[tg.j.p].asm[tg.ai][0].toLowerCase()}</b> · ${pkgLine(tg.j,tg.ai)}</span><button class="sm" data-act="obsnext">▶</button><button class="sm" data-act="obsexit">✕ Back to running the shop</button>`;if(e._h!==h){e.innerHTML=h;e._h=h}return}const w=tg&&tg.w;if(!w)return;const d=w.doing,j=d&&d.jid&&job(d.jid);
  const what=d?(d.kind==='drive'?d.trip.label:`${TN[d.kind]}${j?' · '+PROD[j.p].short+(d.ai!=null?' '+PROD[j.p].asm[d.ai][0].toLowerCase():''):''}`):(inBreak(G.t)?'on break':why(w));
  const h=`<button class="sm" data-act="obsprev">◀</button><span><b>Watching ${w.n}</b> · ${what}</span><button class="sm" data-act="obsnext">▶</button><button class="sm" data-act="obsexit">✕ Back to running the shop</button>`;if(e._h!==h){e.innerHTML=h;e._h=h}}
 function renderCue(){const e=$('#cue');const on=UI.truck&&UI.truck.until>Date.now()&&(G.lots||[]).length&&!UI.observe;e.hidden=!on;if(on){const h=`🚚 Truck at receiving · ${(G.lots||[]).length} to unload`;if(e._h!==h){e.innerHTML=h;e._h=h}}}
@@ -1003,9 +1019,9 @@ function title(){const a=readSave(SAVE);$('#title').hidden=false;$('#game').hidd
   if(!im.complete||!im.naturalWidth)return;const W=im.naturalWidth/6,H=im.naturalHeight/4;const s=Math.max(cv.width/W,cv.height/H);const dw=W*s,dh=H*s;
   c.globalAlpha=1;c.drawImage(im,(fr%6)*W,Math.floor(fr/6)*H,W,H,(cv.width-dw)/2,(cv.height-dh)/2,dw,dh);const ph=(el%7);if(ph<.6||ph>6.4){c.fillStyle=`rgba(10,12,14,${ph<.6?1-ph/.6:(ph-6.4)/.6})`;c.fillRect(0,0,cv.width,cv.height)}};
  TT=requestAnimationFrame(loop)}
-function startGame(){UI.prevCam=null;UI.moves=[];UI.focus=null;UI.sel=null;UI.drawer=null;POP=null;$('#title').hidden=true;$('#game').hidden=false;hide();page='shop';if(!SC.R)initScene();resize();for(const id in SC.trucks){SC.scene.remove(SC.trucks[id].g)}SC.trucks={};for(const id in SC.people){SC.scene.remove(SC.people[id])}SC.people={};UI.dirty=true;UI.dirty3d=true;const [cp,ct]=VIEWS.recv;SC.cam.position.set(...cp);SC.ctl.target.set(...ct);renderAll()}
+function startGame(){SC.propSig='';UI.prevCam=null;UI.moves=[];UI.focus=null;UI.sel=null;UI.drawer=null;POP=null;$('#title').hidden=true;$('#game').hidden=false;hide();page='shop';if(!SC.R)initScene();resize();for(const id in SC.trucks){SC.scene.remove(SC.trucks[id].g)}SC.trucks={};for(const id in SC.people){SC.scene.remove(SC.people[id])}SC.people={};UI.dirty=true;UI.dirty3d=true;const [cp,ct]=VIEWS.recv;SC.cam.position.set(...cp);SC.ctl.target.set(...ct);renderAll()}
 function renderAll(){renderHUD();renderGoal();renderPage();renderDock();renderNext();renderAlerts();renderPop();$('#back').hidden=!UI.focus;placeLabels&&SC.R&&placeLabels()}
-const VIEWS={all:[[-4,62,52],[-4,0,-1]],recv:[[-31,26,22],[-33,0,-1]],prep:[[-16,22,24],[-20,0,-1]],bays:[[6,26,26],[7,0,-2]],paint:[[38,28,28],[38,0,-4]]};
+const VIEWS={all:[[-4,62,52],[-4,0,-1]],recv:[[-34,27,23],[-36.5,0,-1]],prep:[[-16,22,24],[-20,0,-1]],bays:[[6,26,26],[7,0,-2]],paint:[[38,28,28],[38,0,-4]]};
 function flyTo(v){const [p,t]=VIEWS[v];SC.fly={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)}}
 document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(!v)return;const [p,t]=VIEWS[v.dataset.view];SC.fly={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)}});
 // ---------- events ----------
@@ -1026,7 +1042,7 @@ let ACT_T=0;document.addEventListener('click',e=>{const b=e.target.closest('butt
  case 'snd':{const on=AU.pref.music||AU.pref.sfx;if(on===AU.pref.music)AU.toggle('music');if(on===AU.pref.sfx)AU.toggle('sfx');return}
  case 'tmusic':case 'tsfx':AU.toggle(a==='tmusic'?'music':'sfx');b.textContent=(a==='tmusic'?'Music: ':'Sounds: ')+(AU.pref[a==='tmusic'?'music':'sfx']?'on':'off');return;
  case 'observe':setObserve(true);return;case 'obsexit':setObserve(false);return;
- case 'obsnext':case 'obsprev':UI.observe.i=(UI.observe.i+(a==='obsnext'?1:G.crew.length-1))%G.crew.length;UI.obsHold=0;renderObs();return;
+ case 'obsnext':case 'obsprev':{const n=obsTargets().length;UI.observe.i=(UI.observe.i+(a==='obsnext'?1:n-1))%n}UI.obsHold=0;renderObs();return;
  case 'resume':case 'start':hide();setSpeed(lastSpeed||1);return;
  case 'howto':show(HOWTO);return;case 'devrep':devReport();return;case 'close':hide();return;
  case 'home':autosave();setSpeed(0);hide();closePop();title();return;
@@ -1050,10 +1066,10 @@ let ACT_T=0;document.addEventListener('click',e=>{const b=e.target.closest('butt
 // ---------- main loop ----------
 let last=performance.now(),acc=0;const SPDV=[0,3,10,30];
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;requestAnimationFrame(loop);if(!G||$('#game').hidden)return;
- if(speed&&$('#ov').hidden){let m=dt*SPDV[speed];while(m>0){const s=Math.min(1,m);step(s);m-=s;if(G.t>=DAY){endDay();break}}}
+ if(speed&&$('#ov').hidden){let m=dt*SPDV[speed];while(m>0){const s=Math.min(1,m);step(s);m-=s;if(G.t>=DAY){endDay();break}}if(Math.floor(G.t/60)!==UI.lastSave){UI.lastSave=Math.floor(G.t/60);autosave()}}
  if(UI.dirty)UI.dirty3d=true;if(page==='shop')frame3d(dt);
  acc+=dt;if(acc>.4){acc=0;UI.dirty3d=true;renderHUD();renderNext();renderGoal();renderObs();renderCue();if(!DR&&Date.now()>HOLD){renderDock();renderPop();renderAlerts();$('#back').hidden=!UI.focus;if(UI.dirty&&page!=='shop'&&!document.activeElement.matches('input[type=range]'))renderPage();else if(page==='office'&&UI.dirty)renderPage();if(page==='map')renderPage()}UI.dirty=false}}
-window.__gvc={SC,get G(){return G},PROD,MODELS,ASSETS,focusBay,unfocus,devReport,accept,offer,hire,place,syncPrep,nextStep,renderNext,step,queue,endDay,goalState,pkgLine,pkg,routeLot,sendPkg,movePcs,get AU(){return AU}};window.addEventListener('hashchange',()=>{if(location.hash==='#dev'&&G)devReport()});title();requestAnimationFrame(loop);
+window.__gvc={SC,get G(){return G},PROD,MODELS,ASSETS,focusBay,unfocus,devReport,accept,offer,hire,place,syncPrep,nextStep,renderNext,step,queue,endDay,goalState,arrive,obsTargets,pkgLine,pkg,routeLot,sendPkg,movePcs,get AU(){return AU}};window.addEventListener('hashchange',()=>{if(location.hash==='#dev'&&G)devReport()});title();requestAnimationFrame(loop);
 
 // ---------- sound: everything is made in the browser (no audio files) ----------
 const AU=(()=>{
@@ -1096,6 +1112,7 @@ const AU=(()=>{
   whistle(){const t=ac.currentTime;tone(1180,t,1.1,'sine',.15,sfxBus,1250);tone(1480,t,1.1,'sine',.08,sfxBus,1560)},
   clang(){const t=ac.currentTime;[523,1187,1663,2310,3170].forEach((f,i)=>tone(f*(.97+Math.random()*.06),t+i*.004,1.1-i*.15,'sine',.12-i*.015));burst(t,.06,'highpass',2500,.3);tone(180,t+.12,.25,'sine',.15,sfxBus,90)},
   ack(){const t=ac.currentTime;tone(520,t,.09,'triangle',.12);tone(780,t+.06,.14,'triangle',.11)},
+  beep(){const t=ac.currentTime;for(let i=0;i<4;i++)tone(1050,t+i*.55,.28,'square',.07)},
   order(){const t=ac.currentTime;tone(660,t,.12,'triangle',.15);tone(990,t+.08,.18,'triangle',.13)}};
  function fx(n){if(!ac||!pref.sfx)return;try{FX[n]()}catch(e){}}
  // ---- shop radio: easygoing blues-rock loop in E, made up as it plays ----
