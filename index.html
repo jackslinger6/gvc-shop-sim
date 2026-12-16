@@ -31,7 +31,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #tcap{position:absolute;z-index:2;right:24px;bottom:20px;font:600 14px Oswald;letter-spacing:2px;color:#cfd6dc;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:8px}
 @media(max-width:700px){#title::after{background:linear-gradient(0deg,rgba(8,10,12,.95) 0%,rgba(8,10,12,.6) 60%,rgba(8,10,12,.2))}.tbox{top:auto;bottom:24px;transform:none;left:50%;margin-left:min(-220px,-44vw)}.tbox img{width:70%;margin:0 auto}}
 </style>
-<div id="title"><canvas id="tcv"></canvas><div class="tbox"><img src="assets/logo.png" alt="Gordeyville Customs"><div class="tag">SHOP SIM</div><div id="tmenu"></div><details class="news"><summary>What's new (Dec 15 night)</summary><ul><li>Shop rebuilt left to right: receiving → racks → saw, drill, brake → prepared rack → bays → assembly</li><li>Real pieces and packages: route each delivery, watch carts move, send a finished package to the bay</li><li>Somebody has to push the carts, so free hands matter</li><li>Map tab: vendors, pickup runs, delivery countdowns. Viking is across town now</li><li>Jobs tab: what is holding up each job, assembly by assembly</li><li>Stay late: from 4 pm you can keep the crew 2h on overtime</li><li>Shift goal, end-of-shift report, music and shop sounds</li><li>Keys: Space pause · 1 2 3 speed · M map · Esc back</li></ul></details></div><div id="tcap"></div></div>
+<div id="title"><canvas id="tcv"></canvas><div class="tbox"><img src="assets/logo.png" alt="Gordeyville Customs"><div class="tag">SHOP SIM</div><div id="tmenu"></div><details class="news"><summary>What's new (Dec 15 night)</summary><ul><li>Shop rebuilt left to right: receiving → racks → saw, drill, brake → prepared rack → bays → assembly</li><li>Real pieces and packages: route each delivery, watch carts move, send a finished package to the bay</li><li>Somebody has to push the carts, so free hands matter</li><li>Map tab: vendors, pickup runs, delivery countdowns. Viking is across town now</li><li>Jobs tab: what is holding up each job, assembly by assembly</li><li>Stay late: from 4 pm you can keep the crew 2h on overtime</li><li>Pre-paint inspection before Viking; sometimes it finds rework</li><li>Shift goal, end-of-shift report, music and shop sounds</li><li>Keys: Space pause · 1 2 3 speed · M map · Esc back</li></ul></details></div><div id="tcap"></div></div>
 <style>
 #game{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr}#game[hidden]{display:none}
 header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:6px 12px;background:#080a0c;border-bottom:3px solid var(--acc);z-index:6}
@@ -178,7 +178,7 @@ const RANDY=['Keep the bays full, boys.','That last deck looked sharp.','Who lef
 const SPD=[0,.6,.9,1.2];
 let G=null,speed=0,lastSpeed=1;
 const job=id=>G.jobs.find(j=>j.id===id),wk=id=>G.crew.find(w=>w.id===id);
-const sk=(w,t)=>t==='drive'?2:t==='drill'?(w.sk.saw||w.sk.bend||0):(w.sk[t]||0);
+const sk=(w,t)=>t==='drive'?2:t==='insp'?(w.sk.fab||0):t==='drill'?(w.sk.saw||w.sk.bend||0):(w.sk[t]||0);
 const morale=()=>Math.max(0,Math.min(100,Math.round(55+(G.bud.wage-1)*220)));
 const mfac=()=>.85+morale()*.0028;
 const spd=(w,t)=>t==='drive'?1:SPD[sk(w,t)]*mfac();
@@ -226,7 +226,7 @@ function pkgLine(j,i){const k=pkg(j,i);if(k.staged)return 'All '+k.n+' pieces st
  if(!k.miss.length)return `${have} of ${k.n} pieces ready · send it to ${j.place?BAYNO[j.place]:'a bay'}`;const p=k.miss.sort((a,b)=>RANKL(a)-RANKL(b))[0];
  return `${have} of ${k.n} pieces ready. ${p.nm} still ${pWhere(p)}${k.miss.length>1?` · ${k.miss.length-1} more on the way`:''}`}
 const RANKL=p=>({out:0,recv:1,rackS:2,rackF:2,move:2.5,q:3}[p.loc]??4);
-const asmReady=(j,i)=>j.asm[i]>0&&(!j.pcs||pkg(j,i).staged);
+const asmReady=(j,i)=>j.asm[i]>0&&(!j.pcs||pkg(j,i).staged||(j.inspOK&&pcsOf(j,i).every(p=>p.loc==='used')));
 function lotOf(id){return (G.lots||[]).find(l=>l.id===id)}
 function arrive(j,k){const ps=j.pcs?j.pcs.filter(p=>p.mk===k&&p.loc==='out'):[];if(!ps.length){j.mat[k].st='arr';return}
  j.mat[k].st='arr';G.lots=G.lots||[];const lot={id:'L'+(G.seq++),jid:j.id,k,pcs:ps.map(p=>p.id),t:G.t,d:G.day};ps.forEach(p=>p.loc='recv');G.lots.push(lot);UI.truck={lot:lot.id,until:Date.now()+20000};
@@ -296,10 +296,11 @@ function work0(w){// what the worker can do right now -> {kind,jid,fn}
  if(s==='tig'){for(const id of G.sq.tig){const j=job(id);if(j&&j.tig.left>0&&ok(j,'alum'))return{kind:'tig',jid:id,b:j.tig}}return null}
  if(ST[s].q){for(const id of G.sq[s]){const j=job(id);if(!j)continue;const p=j.pcs.find(p=>p.loc==='q'&&p.ops[p.oi]===s);if(p)return{kind:ST[s].t,jid:id,pid:p.id,ai:p.ai}}return null}
  const j=G.jobs.find(x=>!x.done&&x.place===s);if(!j)return null;
+ if(ST[s].bay&&j.phase==='insp'){if(sk(w,'fab')<2)return null;return{kind:'insp',jid:j.id,b:j.insp}}
  if(ST[s].bay){if(j.phase!=='fab')return null;const i=j.focus>=0&&asmReady(j,j.focus)?j.focus:j.asm.findIndex((x,k)=>asmReady(j,k));if(i<0)return null;return{kind:'fab',jid:j.id,ai:i}}
  if(s==='asm'){if(j.phase!=='final'||!ok(j,'hw')||!ok(j,'lights')||j.fin.left<=0)return null;return{kind:'assy',jid:j.id,b:j.fin}}
  return null}
-function jobBlocker(j){const P=PROD[j.p];if(j.phase!=='fab')return null;
+function jobBlocker(j){const P=PROD[j.p];if(j.phase==='insp'){if(G.crew.some(w=>w.at===j.place&&!w.off&&sk(w,'fab')>=2))return null;return{t:`${P.short} is welded up · needs a pre-paint inspection (a journeyman welder in ${BAYNO[j.place]})`,go:j.place}}if(j.phase!=='fab')return null;
  if(anyReady(j))return null;let i=j.focus>=0&&j.asm[j.focus]>0?j.focus:j.asm.findIndex(x=>x>0);
  if(i<0){if(j.tig.left>0)return{t:`${P.short} is welded up, waiting on aluminum work`,go:'tig'};return null}
  const nm=`${P.short} ${P.asm[i][0].toLowerCase()}`;const k=pkg(j,i);
@@ -340,12 +341,15 @@ function step(dt){G.t+=dt;const br=inBreak(G.t);
     if(!j.pcs.some(q=>q.loc==='q'&&q.ops[q.oi]===st))G.sq[st]=G.sq[st].filter(i=>i!==j.id);UI.dirty=true;UI.dirty3d=true}syncPrep(j)}
   else{x.b.left-=r;const j=job(x.jid);if(x.b.left<=0){x.b.left=0;UI.dirty=true;
    if(x.kind==='tig'){G.sq.tig=G.sq.tig.filter(i=>i!==j.id);log(`${j.no} aluminum work done.`,'ok');afterFab(j)}
-   if(x.kind==='assy')deliver(j)}}}
+   if(x.kind==='assy')deliver(j);if(x.kind==='insp')finishInsp(j,w)}}}
  for(const t of (G.mq||[]))if(t.who&&!G.crew.some(w=>w.id===t.who&&w.doing&&w.doing.mid===t.id&&!w.off))t.who=null;
  shiftTrack(dt);
  if(UI.randy){UI.randy.t-=dt;if(UI.randy.t<=0)UI.randy=null}else if(Math.random()<dt/500)say(pick(RANDY))}
-const TN={move:'moving material',saw:'saw cutting',drill:'drilling',bend:'bending',fab:'welding',tig:'aluminum',assy:'assembly',drive:'driving'};
-function afterFab(j){if(j.phase==='fab'&&fabLeft(j)<=0&&j.tig.left<=0){j.phase='ready';j.place=null;log(`${j.no} is welded up and parked for Viking.`,'ok');toast(`${j.no} ready for paint`)}}
+const TN={insp:'pre-paint inspection',move:'moving material',saw:'saw cutting',drill:'drilling',bend:'bending',fab:'welding',tig:'aluminum',assy:'assembly',drive:'driving'};
+function finishInsp(j,w){const P=PROD[j.p];if(Math.random()<.3){const i=rnd(P.asm.length);const what=pick(['a cold lap on a fillet','a missed weld under the crossmember','spatter and an undercut on a gusset','a bracket tacked but never welded out']);j.asm[i]=1.5;j.inspOK=true;j.phase='fab';j.focus=i;log(`${w.n} found ${what} on the ${P.short} ${P.asm[i][0].toLowerCase()}. 1.5h of rework before paint.`,'bad');toast(`Inspection: rework on the ${P.asm[i][0].toLowerCase()}`);G.sh&&G.sh.done.push(`${P.short} inspected · rework found`)}
+ else{j.inspOK=true;j.phase='fab';log(`${w.n} signed off the ${P.short} pre-paint inspection. Clean.`,'ok');G.sh&&G.sh.done.push(`${P.short} passed pre-paint inspection`);afterFab(j)}UI.dirty=true;UI.dirty3d=true}
+function afterFab(j){if(j.phase==='fab'&&fabLeft(j)<=0&&j.tig.left<=0&&!j.inspOK&&j.place){j.phase='insp';j.insp={h:.5,left:.5};log(`${j.no} is welded up. Pre-paint inspection next.`,'ok');toast(`${PROD[j.p].short}: pre-paint inspection`);UI.dirty=true;return}
+ if(j.phase==='fab'&&fabLeft(j)<=0&&j.tig.left<=0){j.phase='ready';j.place=null;log(`${j.no} is welded up and parked for Viking.`,'ok');toast(`${j.no} ready for paint`)}}
 function finishTrip(w,t){w.trip=null;UI.dirty=true;const j=t.jid&&job(t.jid);
  if(t.kind==='pickup'){for(const x of G.jobs)for(const k in x.mat){const p=x.mat[k];if(p.st==='pick'&&p.v===t.ven)arrive(x,k)}log(`${w.n} is back from ${VEN[t.ven].n} and unloaded at receiving.`)}
  if(t.kind==='count'){const p=j.mat[t.k],V=VEN[p.v];if(V&&V.wrong&&Math.random()<V.wrong){G.cash+=p.cost;Object.assign(p,{st:'none',v:null,cost:0});log(`${j.no}: ${V.n} sent the wrong ${PKL[t.k].toLowerCase()}. Refunded, order it again.`,'bad');toast('Wrong part from '+V.n)}else{p.st='ok';log(`${j.no}: ${PKL[t.k].toLowerCase()} counted in.`)}}
@@ -371,7 +375,7 @@ function pickGoal(){const j=G.jobs.find(x=>!x.done&&x.place&&ST[x.place]&&ST[x.p
 function goalState(){const g=G.goal;if(!g)return null;const j=g.jid&&job(g.jid);
  if(g.ph==='take')return{ok:G.jobs.filter(x=>!x.done).length>g.n0,p:0};
  if(!j)return{ok:true,p:1};
- if(g.ph){const order=['open','fab','ready','paintq','paint','vready','back','final','done'];return{ok:j.done||order.indexOf(j.phase)>=order.indexOf(g.ph),p:j.done?1:0}}
+ if(g.ph){const order=['open','fab','insp','ready','paintq','paint','vready','back','final','done'];return{ok:j.done||order.indexOf(j.phase)>=order.indexOf(g.ph),p:j.done?1:0}}
  const a0=j.asm0[g.ai]||1,left=j.asm[g.ai];const st={ok:left<=0,p:1-left/a0,left};
  if(g.bonus!=null){const b=g.bonus,k=pkg(j,b);st.bonus=k.staged?(j.asm[b]<j.asm0[b]?'Window cage package staged and started':'Window cage package staged in the bay'):null;st.bt=`Bonus: get the window cage package to the bay (${k.at+k.sent}/${k.n} pieces ready)`}
  return st}
@@ -746,7 +750,7 @@ const ORB={PT:'pt',DT:'dt',WT:'wt'};
 function thumb(p,f){f=f||0;if(!ORB[p])return `<div class="thumb bq">${ic('fab',28)}<span>BBQ trailer</span></div>`;const n=p==='WT'?23:24;f=f%n;return `<div class="thumb" style="background-image:url(assets/orbit_${ORB[p]}.webp);background-position:${(f%6)*20}% ${Math.floor(f/6)*33.333}%"></div>`}
 let page='shop';
 function phaseTxt(j){if(j.draw>0&&!j.place)return['Waiting on drawings','go'];
- return {open:[j.cut.left>0||j.bend.left>0?'Prepping':'Ready for a bay','go'],fab:[prepped(j)?'Welding':'In bay · prepping','ok'],ready:['Ready for Viking','acc'],paintq:['Queued at Viking','go'],paint:[`Painting · ${j.pleft}d`,'go'],vready:['Ready at Viking','acc'],back:['Back from paint','acc'],final:['Final assembly','ok']}[j.phase]||['',''];}
+ return {open:[j.cut.left>0||j.bend.left>0?'Prepping':'Ready for a bay','go'],fab:[prepped(j)?'Welding':'In bay · prepping','ok'],insp:['Pre-paint inspection','acc'],ready:['Ready for Viking','acc'],paintq:['Queued at Viking','go'],paint:[`Painting · ${j.pleft}d`,'go'],vready:['Ready at Viking','acc'],back:['Back from paint','acc'],final:['Final assembly','ok']}[j.phase]||['',''];}
 function matRow(j){return `<span class="mats">${Object.keys(j.mat).map(k=>{const p=j.mat[k];const c={none:'',ord:'go',pick:'pk',arr:'pk',ok:'ok'}[p.st];const t={none:'not ordered',ord:`coming · ${p.left}d`,pick:'ready for pickup',arr:'on the floor · count it',ok:'in the shop'}[p.st];return `<span class="mat ${c}" title="${PKL[k]}: ${t}">${ic(k,14)}</span>`}).join('')}</span>`}
 function setH(el,h){if(el&&el._h!==h){el.innerHTML=h;el._h=h}}
 let HOLD=0;document.addEventListener('pointerdown',e=>{if(e.target.closest('#pop,#dock,#page,#box'))HOLD=Date.now()+600},true);
@@ -835,6 +839,7 @@ function bayPanel(s){const S=ST[s];const j=G.jobs.find(q=>!q.done&&q.place===s);
   if(!ok(j,'hw')||!ok(j,'lights')){h+=`<div class="blk">${ic('warn',14)} Waiting on hardware or lights</div>`;act=`<button class="pri wide" data-act="gopage" data-p="office">Check the order</button>`}
   else if(!here.length){const w=G.crew.filter(x=>!x.off&&sk(x,'assy')>0).sort((a,b)=>sk(b,'assy')-sk(a,'assy'))[0];if(w)act=`<button class="pri wide" data-act="send" data-w="${w.id}" data-s="${s}">Assign ${w.n}</button>`}}
  else{const cur=G.crew.find(w=>w.at===s&&w.doing&&w.doing.kind==='fab');const ai=cur?cur.doing.ai:(j.focus>=0&&asmReady(j,j.focus)?j.focus:j.asm.findIndex((x,i)=>asmReady(j,i)));
+  if(j.phase==='insp'){const ins=G.crew.find(w=>w.at===s&&w.doing&&w.doing.kind==='insp');h+=`<div class="now"><span class="mut small">${ins?ins.n+' inspecting':'Next up'}</span><b>Pre-paint inspection</b><span class="pb"><b style="width:${pc(1-j.insp.left/j.insp.h)}%"></b></span></div>`}
   if(j.phase==='fab'&&ai>=0){const f=1-j.asm[ai]/j.asm0[ai];h+=`<div class="now"><span class="mut small">${cur?'Welding now':'Next up'}</span><b>${P.asm[ai][0]}</b><span class="pb"><b style="width:${pc(f)}%"></b></span></div>`}
   h+=`<div class="kv"><span>Welder</span><b>${here.length?here.map(w=>w.n+(w.off?' (sick)':'')).join(', '):'<span class="warn">Nobody assigned</span>'}</b></div>`;
   const b=jobBlocker(j);if(b){h+=`<div class="blk">${ic('warn',14)} ${b.t}</div>`;act=b.pk?`<button class="pri wide" data-act="sendpkg" data-j="${b.pk[0]}" data-i="${b.pk[1]}">Send the package to ${BAYNO[s]}</button>`:`<button class="pri wide" data-act="go" data-g="${b.go}">${GOTXT(b.go)}</button>`}
@@ -985,6 +990,7 @@ function nextStep(){if(!G)return null;const act=G.jobs.filter(j=>!j.done);
  const busyBay=w=>ST[w.at]&&ST[w.at].bay&&G.jobs.some(j=>!j.done&&j.place===w.at&&j.phase==='fab'&&anyReady(j));const free=(t)=>G.crew.filter(w=>!w.off&&!w.doing&&!inBreak(G.t)&&sk(w,t)>0&&!busyBay(w))[0];
  for(const s of ['bay0','bay1','bay2']){const j=G.jobs.find(x=>!x.done&&x.place===s&&x.phase==='fab');if(j&&anyReady(j)&&!G.crew.some(w=>w.at===s&&!w.off)){const w=free('fab');const i=j.focus>=0&&asmReady(j,j.focus)?j.focus:j.asm.findIndex((x,k)=>asmReady(j,k));
   if(w)return[`Put ${w.n} on the ${PROD[j.p].short} ${PROD[j.p].asm[i][0].toLowerCase()}`,s,()=>{w.at=s;w.trip=null;j.focus=i;if(!speed)setSpeed(1)}]}}
+ for(const j of act){if(j.phase!=='insp'||G.crew.some(w=>w.at===j.place&&!w.off&&sk(w,'fab')>=2))continue;const w=G.crew.filter(x=>!x.off&&sk(x,'fab')>=2&&!(x.doing&&x.doing.kind==='fab')).sort((a,b)=>sk(b,'fab')-sk(a,'fab'))[0];if(w)return[`Have ${w.n} do the ${PROD[j.p].short} pre-paint inspection`,j.place,()=>{w.at=j.place;w.trip=null}]}
  // a ready package for a job that has a bay
  for(const j of act){if(!j.place||!ST[j.place].bay||!j.pcs)continue;for(let i=0;i<j.asm.length;i++)if(j.asm[i]>0&&pkg(j,i).ready)return[`Send the ${PROD[j.p].short} ${PROD[j.p].asm[i][0].toLowerCase()} package to ${BAYNO[j.place]}`,'prep',()=>{sendPkg(j,i)}]}
  // deliveries on the floor
