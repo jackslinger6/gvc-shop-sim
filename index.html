@@ -741,7 +741,7 @@ function nextStep(){if(!G)return null;const act=G.jobs.filter(j=>!j.done);const 
  const bk=act.find(j=>j.phase==='back');if(bk&&!G.jobs.some(j=>!j.done&&j.place==='asm'))return[`Put ${PROD[bk.p].short} in the Assembly bay`,'asm',()=>place(bk,'asm')];
  if(!speed)return['Press play',null,()=>setSpeed(lastSpeed||1)];
  if(G.offers.length&&act.length<['bay0','bay1','bay2'].filter(open).length)return['Take another order','office'];return null}
-function renderNext(){const b=$('#next'),t=$('#tut');if(!G.tut){b.hidden=true;t.hidden=true;return}const n=nextStep();UI.nextAct=n&&n[2];t.hidden=false;t.classList.toggle('low',!!UI.focus);b.hidden=!n;if(n){b.innerHTML=`${ic('check',15)} ${n[0]}`;b.dataset.go=n[1]||''}}
+function renderNext(){const b=$('#next'),t=$('#tut');if(!G.tut){b.hidden=true;t.hidden=true;return}const n=nextStep();UI.nextAct=n&&n[2];t.hidden=false;t.classList.toggle('low',!!UI.focus);b.hidden=!n;if(n){const h=`${ic('check',15)} ${n[0]}`;if(b._h!==h){b.innerHTML=h;b._h=h}b.dataset.go=n[1]||''}}
 // ---------- overlays ----------
 function show(h){$('#box').innerHTML=h;$('#ov').hidden=false}function hide(){$('#ov').hidden=true}
 UI.morning=()=>show(`<h2>Day ${G.day}</h2><div class="row" style="justify-content:flex-start;margin-bottom:8px"><span class="chip">${ic('cash',14)} ${fmt(G.cash)}</span><span class="chip">${G.crew.length} on the crew</span><span class="chip acc">${G.offers.length} order request${G.offers.length==1?'':'s'}</span></div>${G.morning.map(m=>`<div class="ev">${m}</div>`).join('')}<button class="pri wide" data-act="start">Start the day</button>`);
@@ -800,7 +800,7 @@ function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;requestAnimati
  if(speed&&$('#ov').hidden){let m=dt*SPDV[speed];while(m>0){const s=Math.min(1,m);step(s);m-=s;if(G.t>=DAY){endDay();break}}}
  if(UI.dirty)UI.dirty3d=true;if(page==='shop')frame3d(dt);
  acc+=dt;if(acc>.4){acc=0;UI.dirty3d=true;renderHUD();renderNext();if(!DR&&Date.now()>HOLD){renderDock();renderPop();renderAlerts();$('#back').hidden=!UI.focus;if(UI.dirty&&page!=='shop'&&!document.activeElement.matches('input[type=range]'))renderPage();else if(page==='office'&&UI.dirty)renderPage()}UI.dirty=false}}
-window.__gvc={SC,get G(){return G},PROD,MODELS,ASSETS,focusBay,unfocus,devReport,accept,offer,hire,place,syncPrep};window.addEventListener('hashchange',()=>{if(location.hash==='#dev'&&G)devReport()});title();requestAnimationFrame(loop);
+window.__gvc={SC,get G(){return G},PROD,MODELS,ASSETS,focusBay,unfocus,devReport,accept,offer,hire,place,syncPrep,nextStep,renderNext};window.addEventListener('hashchange',()=>{if(location.hash==='#dev'&&G)devReport()});title();requestAnimationFrame(loop);
 
 </script>
 </body></html>
