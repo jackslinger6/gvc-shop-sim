@@ -34,7 +34,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #tcap{position:absolute;z-index:2;right:24px;bottom:20px;font:600 14px Oswald;letter-spacing:2px;color:#cfd6dc;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:8px}
 @media(max-width:700px){#title::after{background:linear-gradient(0deg,rgba(8,10,12,.95) 0%,rgba(8,10,12,.6) 60%,rgba(8,10,12,.2))}.tbox{top:auto;bottom:24px;transform:none;left:50%;margin-left:max(-220px,-44vw)}.tbox img{width:70%;margin:0 auto}}
 </style>
-<div id="title"><canvas id="tcv"></canvas><div class="tbox"><img src="assets/logo.png" alt="Gordeyville Customs"><div class="tag">SHOP SIM</div><div id="tmenu"></div><details class="news"><summary>What's new (Dec 16)</summary><ul><li>New look: warm cozy shop, yard and crew, with a more realistic Avalanche (winch, headache rack, tri-drive)</li><li>The town: zoom out or press 🌎 Town to see Grande Prairie, traffic, deliveries on their way, and trucks we built working at the rig, pipe yard and well pad</li><li>Click a vendor to see inside: lasers cutting, Viking painting, orders being packed</li><li>New music: three recorded tracks, with music and shop-sound volume sliders in the menu</li><li>The orange button shows you where first; press it again to have it done for you</li><li>Green button sends every ready package to its bay at once</li><li>One person per machine; extra welders on one bay help less each</li><li>People go back to their own station when they run out of work</li><li>Tighter due dates, stock material is charged, the first Avalanche pays its balance, and on-time jobs build reputation</li><li>Delivery moment: the truck drives out and you get a job profit sheet</li><li>Overtime offered whenever work is waiting; one Viking trip can drop one job and bring another back</li><li>Fixes: price shown is price charged, popups no longer shift the view, skip tutorial asks first, new game warns before overwriting your autosave, phone layout</li></ul><ul style="display:none"><li>Shop rebuilt left to right: receiving → racks → saw, drill, brake → prepared rack → bays → assembly</li><li>Real pieces and packages: route each delivery, watch carts move, send a finished package to the bay</li><li>Somebody has to push the carts, so free hands matter</li><li>Map tab: vendors, pickup runs, delivery countdowns. Viking is across town now</li><li>Jobs tab: what is holding up each job, assembly by assembly</li><li>Stay late: from 4 pm you can keep the crew 2h on overtime</li><li>Pre-paint inspection before Viking; sometimes it finds rework</li><li>Shift goal, end-of-shift report, music and shop sounds</li><li>Keys: Space pause · 1 2 3 speed · M map · Esc back</li></ul></details></div><div id="tcap"></div></div>
+<div id="title"><canvas id="tcv"></canvas><div class="tbox"><img src="assets/logo.png" alt="Gordeyville Customs"><div class="tag">SHOP SIM</div><div id="tmenu"></div><details class="news"><summary>What's new (Dec 16, afternoon)</summary><ul><li>Crew priorities: give everyone a main job, backup and when-idle job on the Crew page; they move on their own when they run out of work</li><li>Schedule forecast: every offer shows forecast finish, labour hours and estimated profit; jobs warn when they're projected late</li><li>Cozy cream and wood style on every page</li><li>Trucks you deliver now stay in town working; click them or use 🚛 My trucks</li><li>Fixes: profit sheet includes material bought before day 1 and late penalties, repairs charged once, shift goals you can actually reach, drawer no longer covers the goal box, wages start when someone is hired</li><li>New look: warm cozy shop, yard and crew, with a more realistic Avalanche (winch, headache rack, tri-drive)</li><li>The town: zoom out or press 🌎 Town to see Grande Prairie, traffic, deliveries on their way, and trucks we built working at the rig, pipe yard and well pad</li><li>Click a vendor to see inside: lasers cutting, Viking painting, orders being packed</li><li>New music: three recorded tracks, with music and shop-sound volume sliders in the menu</li><li>The orange button shows you where first; press it again to have it done for you</li><li>Green button sends every ready package to its bay at once</li><li>One person per machine; extra welders on one bay help less each</li><li>People go back to their own station when they run out of work</li><li>Tighter due dates, stock material is charged, the first Avalanche pays its balance, and on-time jobs build reputation</li><li>Delivery moment: the truck drives out and you get a job profit sheet</li><li>Overtime offered whenever work is waiting; one Viking trip can drop one job and bring another back</li><li>Fixes: price shown is price charged, popups no longer shift the view, skip tutorial asks first, new game warns before overwriting your autosave, phone layout</li></ul><ul style="display:none"><li>Shop rebuilt left to right: receiving → racks → saw, drill, brake → prepared rack → bays → assembly</li><li>Real pieces and packages: route each delivery, watch carts move, send a finished package to the bay</li><li>Somebody has to push the carts, so free hands matter</li><li>Map tab: vendors, pickup runs, delivery countdowns. Viking is across town now</li><li>Jobs tab: what is holding up each job, assembly by assembly</li><li>Stay late: from 4 pm you can keep the crew 2h on overtime</li><li>Pre-paint inspection before Viking; sometimes it finds rework</li><li>Shift goal, end-of-shift report, music and shop sounds</li><li>Keys: Space pause · 1 2 3 speed · M map · Esc back</li></ul></details></div><div id="tcap"></div></div>
 <style>
 #game{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr}#game[hidden]{display:none}
 header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:6px 12px;background:#080a0c;border-bottom:3px solid var(--acc);z-index:6}
@@ -106,7 +106,7 @@ header img{height:38px;width:auto}
 <div id="game" hidden><header><img src="assets/logo.png" alt="Gordeyville Customs">
 <nav id="nav"><button data-page="shop" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M7 21v-7h10v7M7 17h10"/></svg><span class="t">Shop</span></button><button data-page="office"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8 11h8M8 15h6"/></svg><span class="t">Office</span><i hidden></i></button><button data-page="jobs"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8 11h8M8 15h6"/></svg><span class="t">Jobs</span></button><button data-page="map"><svg class="i" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><span class="t">Map</span></button><button data-page="crew"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14.5c3 0 6 2 6 5.5"/></svg><span class="t">Crew</span></button><button data-page="money"><svg class="i" viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-7M22 20H2"/></svg><span class="t">Money</span></button><button data-page="log"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="t">Log</span></button></nav>
 <div id="hud"></div><div id="spd"><button data-s="0" title="Pause">❚❚</button><button data-s="1" title="Normal">▶</button><button data-s="2" title="Fast">▶▶</button><button data-s="3" title="Faster">▶▶▶</button><button id="snd" data-act="snd" title="Sound">🔊</button><button data-act="menu" title="Menu">☰</button></div></header>
-<section id="shop"><div id="view"><div id="labels"></div><div class="goal" id="goal" hidden></div><button class="cue" id="cue" data-act="cue" hidden></button><button class="cue pk" id="pcue" data-act="sendall" hidden></button><div class="tut" id="tut" hidden><button class="sm skip" data-act="skiptut" title="Turn the tutorial off">✕</button><button id="next" hidden></button></div><div class="alerts" id="alerts" hidden></div><button id="back" data-act="unfocus" hidden>← Overview</button><div class="views"><button data-view="all">Fit shop</button><button data-view="recv">Receiving</button><button data-view="prep">Prep</button><button data-view="bays">Bays</button><button data-view="paint">Paint & assembly</button><button data-view="world">🌎 Town</button><button data-act="observe" class="watch">👁 Watch the floor</button></div><div class="obsbar" id="obsbar" hidden></div><div id="pop" hidden></div></div>
+<section id="shop"><div id="view"><div id="labels"></div><div class="goal" id="goal" hidden></div><button class="cue" id="cue" data-act="cue" hidden></button><button class="cue pk" id="pcue" data-act="sendall" hidden></button><div class="tut" id="tut" hidden><button class="sm skip" data-act="skiptut" title="Turn the tutorial off">✕</button><button id="next" hidden></button></div><div class="alerts" id="alerts" hidden></div><button id="back" data-act="unfocus" hidden>← Overview</button><div class="views"><button data-view="all">Fit shop</button><button data-view="recv">Receiving</button><button data-view="prep">Prep</button><button data-view="bays">Bays</button><button data-view="paint">Paint & assembly</button><button data-view="world">🌎 Town</button><button data-act="mytrucks">🚛 My trucks</button><button data-act="observe" class="watch">👁 Watch the floor</button></div><div class="obsbar" id="obsbar" hidden></div><div id="pop" hidden></div></div>
 <div id="drawer" hidden></div><div id="dbar"></div></section>
 <style>
 #page{overflow:auto;min-height:0}#page[hidden]{display:none}
@@ -145,6 +145,47 @@ header .i{stroke:currentColor}
 #vpan[hidden]{display:none}#vpan h3{margin:0 30px 4px 0;font-size:22px}#vpan h4{margin:12px 0 4px}#vpan .mut{color:#8a6a50}#vpan ul{margin:4px 0 10px;padding-left:18px}#vpan .x{position:absolute;right:10px;top:10px;background:#fff;border:2px solid #8a5a35;border-radius:10px;color:#5a3a22}
 #vpan button{background:#fff;border:2px solid #8a5a35;border-radius:12px;color:#5a3a22;padding:6px 12px;font:600 14px Fredoka,Inter;box-shadow:0 3px 0 #8a5a35;margin-top:6px}#vpan button.pri{background:#ffcf8a}
 .lb.st.small{font-size:11.5px;padding:3px 8px}.lb.st.ok{border-color:#4f9a4a}
+#view .goal{transform:translateY(calc(-1 * var(--drh,0px)))}#view .views{transform:translateY(calc(-1 * var(--drh,0px)))}
+.nogl{position:absolute;inset:40px 20px auto;z-index:8;background:#fffaf0;border:3px solid #8a5a35;border-radius:16px;padding:16px;color:#4a2f1d;font:600 15px Fredoka,Inter}
+.pri3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 4px}.pri3 label{display:flex;flex-direction:column;font-size:11.5px;gap:2px;color:var(--mut,#8a6a50)}.pri3 select{font:600 12.5px Fredoka,Inter;padding:4px;border-radius:8px;border:2px solid #c9a77c;background:#fffaf0;color:#4a2f1d}
+.pri3 .auto{grid-column:1/-1;flex-direction:row;align-items:center;gap:6px;font-size:12px}.skn{display:block;font-size:9.5px;text-align:center;opacity:.75}
+.fc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 4px;padding:8px;border-radius:10px;background:rgba(112,168,91,.12);border:2px solid #70a85b}.fc.bad{background:rgba(207,85,72,.1);border-color:#cf5548}
+.fc div{display:flex;flex-direction:column;font-size:12px}.fc b{font-size:14px}.fc .fcl{grid-column:1/-1;font-weight:600}.fcb{margin:6px 0;padding:6px 9px;border-radius:9px;font-size:12.5px;font-weight:600;border:2px solid #70a85b;background:rgba(112,168,91,.12)}.fcb.bad{border-color:#cf5548;background:rgba(207,85,72,.1)}.warnt{color:#c8791e}
+/* ===== cozy palette everywhere (review: Farm & Feast style on all panels) ===== */
+:root{color-scheme:light;--bg:#f3e6cc;--pan:#fff8e9;--pan2:#fffaf0;--ink:#432e20;--mut:#8a6a50;--acc:#f47a27;--ok:#4f8f3e;--warn:#b7791f;--bad:#c4473b;--line:#d9bf98}
+body{font-family:Fredoka,Inter,system-ui,sans-serif}
+#page{background:linear-gradient(#f6ead2,#efdcb8)}
+.card{background:#fffaf0;border:2px solid #d9bf98;border-radius:16px;box-shadow:0 3px 0 rgba(138,90,53,.25)}
+.pg h2{color:#5a3a22}
+button{background:#fffaf0;border:2px solid #c9a77c;color:#4a2f1d;border-radius:12px}
+button:hover{border-color:#8a5a35}
+button.pri{background:#f47a27;border-color:#c35a14;color:#fff;box-shadow:0 3px 0 #c35a14}
+button:disabled{opacity:.5}
+.chip{background:#fff3dc;border:1.5px solid #d9bf98;color:#5a3a22}
+.chip.ok{color:#3e7a2f;border-color:#9cc78b;background:#eef7e8}.chip.acc{color:#fff;background:#f47a27;border-color:#c35a14}.chip.go{color:#2a5d8a;border-color:#9cc0dd;background:#eaf3fa}
+#dbar{background:linear-gradient(#fff6e4,#f4e3c3);border-top:4px solid #8a5a35}
+#dbar button{background:#fffaf0;color:#4a2f1d;border:2px solid #8a5a35;box-shadow:0 3px 0 #8a5a35}
+#drawer{background:rgba(255,248,233,.97);border-top:3px solid #8a5a35;color:#4a2f1d}
+#view .goal{background:rgba(255,250,240,.96);border:2px solid #8a5a35;color:#4a2f1d;box-shadow:0 3px 0 rgba(138,90,53,.6)}
+#view .goal *{color:inherit}
+.views button{background:rgba(255,250,240,.94);border:2px solid #8a5a35;color:#4a2f1d;box-shadow:0 2px 0 #8a5a35}
+#pop{background:rgba(255,250,240,.98);border:3px solid #8a5a35;border-top:6px solid #f47a27;color:#4a2f1d;box-shadow:0 5px 0 rgba(138,90,53,.5)}
+#pop .now,.now{background:#fff3dc;border:2px solid #d9bf98}
+.alerts>*{background:#fffaf0;border:2px solid #8a5a35;color:#4a2f1d}
+#ov #box,#box{background:#fffaf0;border:3px solid #8a5a35;color:#4a2f1d;border-radius:18px}
+.tut .skip{background:#fffaf0;color:#4a2f1d}
+#back{background:#fffaf0;color:#4a2f1d;border:2px solid #8a5a35}
+.obsbar{background:rgba(255,250,240,.96);color:#4a2f1d;border:2px solid #8a5a35}
+header img{filter:invert(1) hue-rotate(180deg) brightness(.85)}
+.pb{background:#ead8b8}.pb b{background:#f47a27}
+.mapw svg{border-radius:16px;border:3px solid #8a5a35}
+.blk{color:#9a5b12}
+table th{color:#8a6a50}table td{border-color:#ead8b8}
+input[type=range]{accent-color:#f47a27}
+#toast{background:#fffaf0;border:2px solid #8a5a35;color:#4a2f1d;box-shadow:0 3px 0 rgba(138,90,53,.6);font-family:Fredoka,Inter}
+.bar{background:#ead8b8!important}
+@media(max-width:600px){#view .views{flex-wrap:nowrap;overflow-x:auto;max-width:calc(100% - 20px);scrollbar-width:none}#view .views button{flex:0 0 auto}#view .goal{bottom:54px;max-width:calc(100% - 24px)}}
+.skills s{background:#e6d3b1!important}.skills b{background:#f47a27!important}
 </style>
 <section id="page" hidden></section></div>
 <div class="ov" id="ov" hidden><div class="box" id="box"></div></div><div id="ghost" hidden></div><div id="toast"></div>
@@ -174,16 +215,16 @@ const VEN={
  amazon:{n:'Amazon',c:{lights:3},m:.82,late:.3,wrong:.15,note:'Cheap lights. Sometimes late or the wrong part.'}};
 // asm: [name, weld hours, model match]
 const PROD={
- PT:{n:'Picker deck',c:'PT',price:58000,due:9,paint:3200,pd:3,cust:['Sundown','Wapiti Energy','Clearwater Services','Peace River Oilfield'],mat:{steel:4500,laser:3800,hw:14000,lights:1200},cut:14,bend:15,tig:0,
+ PT:{n:'Picker deck',c:'PT',price:58000,due:11,paint:3200,pd:3,cust:['Sundown','Wapiti Energy','Clearwater Services','Peace River Oilfield'],mat:{steel:4500,laser:3800,hw:14000,lights:1200},cut:14,bend:15,tig:0,
   asm:[['Subframe',14,p=>/^Sub.Frame/.test(p)],['Rear apron',10,p=>/^Rear.Apron/.test(p)],['Shovel rack',10,p=>/^Shovel.Rack/.test(p)],['Big cabinet',24,p=>/^Big.Cabinet|^Cabinet.Headache/.test(p)],['Deck',22,p=>/^Top.Frame|^Fifth.wheel|^Rear.Belly|^Picker.mounting/.test(p)]],
   fin:['Deck boards, wiring & HIAB',26,p=>/^Wood.Deck|^HIAB/.test(p)],model:'pt',short:'Picker'},
- DT:{n:'Tote truck',c:'DT',price:62000,due:11,custom:1,paint:3200,pd:3,cust:['Onyx','Elite','Smoky River Fluids','Northern Totes'],mat:{steel:5200,laser:3000,alum:1400,hw:16000,lights:1100},cut:18,bend:13,tig:10,
+ DT:{n:'Tote truck',c:'DT',price:62000,due:13,custom:1,paint:3200,pd:3,cust:['Onyx','Elite','Smoky River Fluids','Northern Totes'],mat:{steel:5200,laser:3000,alum:1400,hw:16000,lights:1100},cut:18,bend:13,tig:10,
   asm:[['Deck & subframe',22,p=>/^Frame Subassembly/.test(p)&&!/Side rails|Rear rail|Fifth wheel/.test(p)],['Side & rear rails',13,p=>/Side rails|Rear rail/.test(p)],['Fifth wheel',5,p=>/Fifth wheel/.test(p)],['Headache rack',9,p=>/^Head ache rack/.test(p)],['Front deck',6,p=>/^Front Deck section/.test(p)],['Rear apron',9,p=>/^Rear Apron/.test(p)],['Belly boxes',5,p=>/^Belly box/.test(p)],['Ladder, placards & flaps',4,p=>/^simple ladder|^Placard|^methanol|^Mudflaps/.test(p)]],
   tigM:p=>/^Hexagonal tank/.test(p),fin:['Totes, pump & wiring',30,p=>/^IBCTank|OIL COOLER/.test(p)],model:'dt',short:'Tote'},
- WT:{n:'Winch tractor',c:'WT',price:165000,due:18,custom:1,rep:25,paint:6000,pd:4,cust:['Avalanche','Prime Towing','Big Rig Recovery'],mat:{steel:11000,laser:9000,alum:4500,hw:42000,lights:2400},cut:21,bend:22,tig:20,
+ WT:{n:'Winch tractor',c:'WT',price:165000,due:21,custom:1,rep:25,paint:6000,pd:4,cust:['Avalanche','Prime Towing','Big Rig Recovery'],mat:{steel:11000,laser:9000,alum:4500,hw:42000,lights:2400},cut:21,bend:22,tig:20,
   asm:[['Subframe & fifth wheel',24,null,7,3],['Headache & winch rack',36,null,8,6],['Window cage',6,null,3,0],['Hydraulic tank',21,null,1,5],['Chain baskets & hangers',15,null,0,5],['Rear apron',17,null,2,3],['Fender mounts',6,null,2,0]],
   fin:['Winch, hydraulics, lights & fenders',52],model:'wt',short:'Avalanche'},
- BQ:{n:'BBQ trailer',c:'BQ',price:24000,due:8,paint:1800,pd:2,trailer:1,cust:['Big Smoke BBQ','Prairie Pit Crew','GP Rodeo Committee','Wapiti Catering'],mat:{steel:3800,laser:1600,hw:2800,lights:300},cut:9,bend:7,tig:0,
+ BQ:{n:'BBQ trailer',c:'BQ',price:24000,due:10,paint:1800,pd:2,trailer:1,cust:['Big Smoke BBQ','Prairie Pit Crew','GP Rodeo Committee','Wapiti Catering'],mat:{steel:3800,laser:1600,hw:2800,lights:300},cut:9,bend:7,tig:0,
   asm:[['Trailer frame',12],['Cook chamber',15],['Firebox',10],['Stack & warming box',6],['Doors & grates',8]],fin:['Axle, lights & handles',11],short:'BBQ'}};
 const ROSTER=[
  {id:'kyle',n:'Kyle',r:'Owner · fabricator',col:'#ff6a13',wage:40,ab:'KY',home:'bay0',sk:{saw:1,bend:2,fab:3,tig:3,assy:2}},
@@ -209,11 +250,25 @@ const fixedBills=()=>BILLS.reduce((s,b)=>s+b[1],0);
 const open=st=>!ST[st].need||G.crew.some(w=>w.id===ST[st].need);
 function log(m,cls){G.log.push({d:G.day,t:G.t,m,cls});if(G.log.length>150)G.log.shift();UI.dirty=true}
 function toast(m){const e=$('#toast');if(!e)return;e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3000)}
-function mkWorker(r){return Object.assign({},r,{sk:Object.assign({},r.sk),at:r.home,xp:{},off:false,trip:null})}
+const PRI0={kyle:['fab','insp','assy'],rex:['saw','drill','carts'],aaron:['bend','assy','fab'],colton:['fab','fab','assy'],cooper:['runs','carts','saw'],mike:['assy','fab','insp']};
+const PRIN={fab:'Welding',insp:'Inspection',assy:'Final assembly',saw:'Saw',drill:'Drill',bend:'Brake',tig:'Aluminum',carts:'Receiving & carts',runs:'Pickup runs',none:'Stay put'};
+function mkWorker(r){return Object.assign({},r,{sk:Object.assign({},r.sk),at:r.home,xp:{},off:false,trip:null,pri:(PRI0[r.id]||['fab','assy','carts']).slice(),auto:true})}
+function priStations(k){return k==='fab'||k==='insp'?['bay0','bay1','bay2']:k==='assy'?['asm']:k==='saw'?['saw']:k==='drill'?['drill']:k==='bend'?['brake']:k==='tig'?['tig']:k==='carts'?['yard']:k==='runs'?['yard']:[]}
+function workAt(w,s){if(!ST[s]||!open(s)||(G.down[ST[s].t]))return null;if(ST[s].t&&s!=='yard'&&sk(w,ST[s].t)<1)return null;
+ if(MACH.includes(s)&&G.crew.some(o=>o!==w&&o.at===s&&!o.off))return null;
+ if(s==='yard'){const n=trips().length;return n||(G.mq||[]).some(t=>!t.who)?{why:n?`${n} run${n>1?'s':''} waiting`:'carts waiting'}:null}
+ const save=w.at;w.at=s;let x=null;try{x=work0(w)}finally{w.at=save}if(!x)return null;
+ if(ST[s].bay&&x.kind==='fab'&&G.crew.filter(o=>o!==w&&o.at===s&&!o.off).length>=2)return null;
+ return{why:x.kind==='fab'?'welding ready':x.kind==='insp'?'needs inspection':x.kind==='assy'?'final assembly waiting':'parts waiting'}}
+function autoMove(w){if(!w.auto||w.off||w.trip||(G.mq||[]).some(t=>t.who===w.id))return false;if(w.hold&&w.hold>G.day*10000+G.t)return false;
+ for(let r=0;r<(w.pri||[]).length;r++){const k=w.pri[r];for(const s of priStations(k)){if(s===w.at)continue;if(k==='insp'){const j=G.jobs.find(x=>!x.done&&x.place===s);if(!j||j.phase!=='insp'||sk(w,'fab')<2)continue}
+   if(k==='fab'){const j=G.jobs.find(x=>!x.done&&x.place===s);if(!j||j.phase!=='fab')continue}
+   const ok2=workAt(w,s);if(ok2){const from=ST[w.at]?ST[w.at].n:'the lunch room';log(`${w.n} ran out of work at ${from} and moved to ${ST[s].n} (${['main job','backup job','when idle'][r]||'priority'}: ${ok2.why}).`);w.at=s;w.trip=null;w.idle=0;w.why=`${['Main job','Backup job','When idle'][r]}: ${ok2.why}`;UI.dirty=true;return true}}}
+ return false}
 function newGame(){G={day:1,t:0,cash:60000,rep:20,crew:[mkWorker(ROSTER[0])],jobs:[],offers:[],viking:[],sq:{saw:[],drill:[],brake:[],tig:[]},lots:[],mq:[],log:[],seq:1,no:2030,
  stats:{done:0,late:0},morning:[],bud:{price:1,wage:1,ads:500,maint:1000},mo:{rev:0,mat:0,wages:0,paint:0,cons:0},hist:[],down:{},stock:{PT:1,BQ:1}};
  G.offers.push(offer('PT','Sundown'),offer('BQ','Big Smoke BBQ'));G.tut=true;
- const j=accept(offer('WT','Avalanche'));j.draw=0;G.cash-=j.dep;G.mo.rev-=j.dep;j.dep=Math.round(j.price*.4/100)*100;j.due=G.day+15;for(const k in j.mat)j.mat[k]={st:'ok',v:'stock',left:0,cost:0};j.tig.left=0;
+ const j=accept(offer('WT','Avalanche'));j.draw=0;G.cash-=j.dep;G.mo.rev-=j.dep;j.dep=Math.round(j.price*.4/100)*100;j.due=G.day+15;for(const k in j.mat)j.mat[k]={st:'ok',v:'stock',left:0,cost:0,prior:Math.round(PROD.WT.mat[k]||0)};j.prior={lab:Math.round(j.asm0.reduce((s,a,i)=>s+(a-j.asm[i]),0)*38)};j.tig.left=0;
  // the window cage gets a hand-built package: a member that needs the saw and the drill, two saw-only uprights, a brake bracket and a weld-ready gusset
  j.pcs=j.pcs.filter(p=>p.ai!==2);j.pcs.push(mkPiece(j,2,'mem','Cage crossmember',['saw','drill'],{saw:.6,drill:.45}),mkPiece(j,2,'mem','Cage upright',['saw'],{saw:.45}),mkPiece(j,2,'mem','Cage upright',['saw'],{saw:.45}),mkPiece(j,2,'bent','Cage bracket',['brake'],{brake:.6}),mkPiece(j,2,'flat','Cage gusset',[],{}));
  for(const p of j.pcs){if([0,3,5,6].includes(p.ai))p.loc='used';else if(p.ai===1)p.loc='bay';else if(p.ai===4)p.loc=p.kind==='bent'?'rackF':p.kind==='mem'?'prep':'prep';else p.loc='out';if(p.loc!=='q'){p.oi=['used','bay','prep'].includes(p.loc)?p.ops.length:0;p.left=p.oi<p.ops.length?p.h[p.ops[p.oi]]:0}}
@@ -348,12 +403,12 @@ function why(w){const s=w.at;if(!s)return 'In the lunch room';if(w.off)return 'O
  const j=G.jobs.find(x=>!x.done&&x.place===s);if(!j)return 'Bay is empty';
  if(S.bay){const b=jobBlocker(j);return b?b.t:(j.phase==='fab'?'':'Job is past welding')}
  if(!ok(j,'hw')||!ok(j,'lights'))return `${j.no} waiting on hardware or lights`;return ''}
-function repair(k){if(!G.down[k]||(G.mend&&G.mend[k]))return;G.mend=G.mend||{};const c=650;G.cash-=c;G.mo.cons+=c;G.mend[k]=90;log(`Called the repair tech for the ${k==='saw'?'saw':'brake'} (${fmt(c)}). About an hour and a half.`);UI.dirty=true}
+function repair(k){if(!G.down[k]||(G.mend&&G.mend[k]))return;G.mend=G.mend||{};const c=650;G.cash-=c;G.mo.rep=(G.mo.rep||0)+c;G.mend[k]=90;log(`Called the repair tech for the ${k==='saw'?'saw':'brake'} (${fmt(c)}). About an hour and a half.`);UI.dirty=true}
 const MACH=['saw','drill','brake','tig'];
 function step(dt){G.t+=dt;const br=inBreak(G.t);
  if(G.mend)for(const k in G.mend){G.mend[k]-=dt;if(G.mend[k]<=0){delete G.mend[k];delete G.down[k];log(`The ${k==='saw'?'saw':'brake'} is fixed and running.`,'ok');toast(`${k==='saw'?'Saw':'Brake'} fixed`);UI.dirty=true}}
  const used={};for(const w of G.crew){w.doing=null;if(w.off||br)continue;const mach=MACH.includes(w.at);let x=mach&&used[w.at]?moveWork(w):work(w);
-  if(!x){w.idle=(w.idle||0)+dt;if(w.idle>=60&&w.home&&w.at!==w.home&&ST[w.home]&&!(ST[w.home].need&&ST[w.home].need!==w.id)&&!(G.mq||[]).some(t=>t.who===w.id)){log(`${w.n} had nothing to do at ${ST[w.at]?ST[w.at].n:'that spot'} and went back to ${ST[w.home].n}.`);w.at=w.home;w.trip=null;w.idle=0;UI.dirty=true}continue}
+  if(!x){w.idle=(w.idle||0)+dt;if(w.idle>=20&&autoMove(w))continue;if(w.idle>=60&&w.home&&w.at!==w.home&&ST[w.home]&&!(ST[w.home].need&&ST[w.home].need!==w.id)&&!(G.mq||[]).some(t=>t.who===w.id)){log(`${w.n} had nothing to do at ${ST[w.at]?ST[w.at].n:'that spot'} and went back to ${ST[w.home].n}.`);w.at=w.home;w.trip=null;w.idle=0;UI.dirty=true}continue}
   w.idle=0;if(mach&&x.kind!=='move')used[w.at]=1;
   let crowd=1;if(x.kind==='fab'||x.kind==='assy'){const key=x.kind+x.jid+':'+(x.ai==null?'':x.ai);const n=used[key]=(used[key]||0)+1;crowd=(x.kind==='fab'?[1,.6,.35]:[1,.75,.45])[n-1]||.25}
   w.doing=x;if(x.jid){const jj=job(x.jid);if(jj)jj.lab=(jj.lab||0)+dt/60*wageOf(w)}
@@ -380,14 +435,14 @@ function afterFab(j){if(j.phase==='fab'&&fabLeft(j)<=0&&j.tig.left<=0&&!j.inspOK
  if(j.phase==='fab'&&fabLeft(j)<=0&&j.tig.left<=0){j.phase='ready';j.place=null;log(`${j.no} is welded up and parked for Viking.`,'ok');toast(`${j.no} ready for paint`)}}
 function finishTrip(w,t){w.trip=null;UI.dirty=true;const j=t.jid&&job(t.jid);
  if(t.kind==='pickup'){for(const x of G.jobs)for(const k in x.mat){const p=x.mat[k];if(p.st==='pick'&&p.v===t.ven)arrive(x,k)}log(`${w.n} is back from ${VEN[t.ven].n} and unloaded at receiving.`)}
- if(t.kind==='count'){const p=j.mat[t.k],V=VEN[p.v];if(V&&V.wrong&&Math.random()<V.wrong){G.cash+=p.cost;Object.assign(p,{st:'none',v:null,cost:0});log(`${j.no}: ${V.n} sent the wrong ${PKL[t.k].toLowerCase()}. Refunded, order it again.`,'bad');toast('Wrong part from '+V.n)}else{p.st='ok';log(`${j.no}: ${PKL[t.k].toLowerCase()} counted in.`)}}
+ if(t.kind==='count'){const p=j.mat[t.k],V=VEN[p.v];if(V&&V.wrong&&Math.random()<V.wrong){G.cash+=p.cost;G.mo.mat-=p.cost;Object.assign(p,{st:'none',v:null,cost:0});log(`${j.no}: ${V.n} sent the wrong ${PKL[t.k].toLowerCase()}. Refunded, order it again.`,'bad');toast('Wrong part from '+V.n)}else{p.st='ok';log(`${j.no}: ${PKL[t.k].toLowerCase()} counted in.`)}}
  if(t.kind==='haul'){const P=PROD[j.p];G.cash-=P.paint;G.mo.paint+=P.paint;j.phase='paintq';j.pleft=P.pd;G.viking.push(j.id);vik();log(`${j.no} dropped at Viking (${fmt(P.paint)}).`);if(t.jid2){const j2=job(t.jid2);if(j2&&j2.phase==='vready'){j2.phase='back';log(`${j2.no} came back on the same trip. Put it in the Assembly bay.`,'ok');toast(`${j2.no} back from paint`)}}}
  if(t.kind==='vpick'){j.phase='back';log(`${j.no} is back from Viking. Put it in the Assembly bay.`,'ok');toast(`${j.no} back from paint`)}}
 function vik(){G.viking.forEach((id,i)=>{const j=job(id);if(j&&i<2&&j.phase==='paintq')j.phase='paint'})}
 function deliver(j){const late=Math.max(0,G.day-j.due),pen=Math.min(.4,.05*late),pay=Math.round(j.price*(1-pen))-j.dep;
  G.cash+=pay;G.mo.rev+=pay;G.stats.done++;G.tut=false;if(late)G.stats.late++;G.rep=Math.max(0,Math.min(100,G.rep+(late?-3*late:10+(j.due-G.day>=3?3:0))));j.done=true;j.place=null;j.phase='done';
  log(`${j.no} delivered to ${j.cust}! ${fmt(pay)} collected${late?`, ${late}d late`:', on time'}.`,late?'bad':'ok');toast(`${j.no} delivered: ${fmt(pay)}`);say(late?`${j.cust} wasn't happy it was late.`:`${j.cust} loves it. Nice work.`);
- G.jobs=G.jobs.filter(x=>!x.done||x===j);}
+ G.fleet=G.fleet||[];G.fleet.push({p:j.p,no:j.no,cust:j.cust,day:G.day,price:j.price,earned:Math.round(j.price*(1-pen)),late});G.jobs=G.jobs.filter(x=>!x.done||x===j);}
 function offerChance(){return Math.max(.05,Math.min(.95,(.4+G.rep/200)*Math.pow(2-G.bud.price,2.2)*(.75+G.bud.ads/2000)))}
 function say(m){UI.randy={m,t:90}}
 
@@ -396,7 +451,9 @@ const hm=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?`${h}h${r?
 function newShift(){G.sh={done:[],wait:{},idle:{},hit:false};G.goal=pickGoal()}
 function pickGoal(){const j=G.jobs.find(x=>!x.done&&x.place&&ST[x.place]&&ST[x.place].bay&&x.phase==='fab')||G.jobs.find(x=>!x.done&&x.phase==='fab');
  if(G.day===1&&j&&j.p==='WT'&&j.asm[1]>0)return{jid:j.id,ai:1,bonus:2,t:`Finish the ${PROD[j.p].short} headache & winch rack`};
- if(j){let i=j.focus>=0&&j.asm[j.focus]>0?j.focus:j.asm.findIndex((x,k)=>x>0&&asmReady(j,k));if(i<0)i=j.asm.findIndex(x=>x>0);if(i>=0)return{jid:j.id,ai:i,t:`Weld the ${PROD[j.p].short} ${PROD[j.p].asm[i][0].toLowerCase()}`}}
+ if(j){const inShop=k=>{const ps=pcsOf(j,k);return ps.length&&ps.every(p=>p.loc!=='out')};let i=j.focus>=0&&j.asm[j.focus]>0&&asmReady(j,j.focus)?j.focus:j.asm.findIndex((x,k)=>x>0&&asmReady(j,k));
+  if(i>=0){const s0=j.asm[i],to=Math.max(0,s0-6.5),nm=PROD[j.p].asm[i][0].toLowerCase();return{jid:j.id,ai:i,s0,to,t:to>0?`Get 6½ hours of welding done on the ${PROD[j.p].short} ${nm}`:`Weld the ${PROD[j.p].short} ${nm}`}}
+  const pk=j.asm.findIndex((x,k)=>x>0&&inShop(k)&&!pkg(j,k).ready&&!pkg(j,k).staged);if(pk>=0)return{jid:j.id,pk,t:`Get the ${PROD[j.p].short} ${PROD[j.p].asm[pk][0].toLowerCase()} package cut, drilled and bent`}}
  const r=G.jobs.find(x=>!x.done&&x.phase==='ready');if(r)return{jid:r.id,ph:'paintq',t:`Haul the ${PROD[r.p].short} to Viking`};
  const f=G.jobs.find(x=>!x.done&&(x.phase==='final'||x.phase==='back'));if(f)return{jid:f.id,ph:'done',t:`Finish and deliver the ${PROD[f.p].short}`};
  if(G.offers.length)return{ph:'take',n0:G.jobs.filter(x=>!x.done).length,t:'Take on a new order'};return null}
@@ -404,7 +461,8 @@ function goalState(){const g=G.goal;if(!g)return null;const j=g.jid&&job(g.jid);
  if(g.ph==='take')return{ok:G.jobs.filter(x=>!x.done).length>g.n0,p:0};
  if(!j)return{ok:true,p:1};
  if(g.ph){const order=['open','fab','insp','ready','paintq','paint','vready','back','final','done'];return{ok:j.done||order.indexOf(j.phase)>=order.indexOf(g.ph),p:j.done?1:0}}
- const a0=j.asm0[g.ai]||1,left=j.asm[g.ai];const st={ok:left<=0,p:1-left/a0,left};
+ if(g.pk!=null){const k=pkg(j,g.pk);return{ok:k.ready||k.staged,p:k.n?(k.at+k.sent)/k.n:0}}
+ const a0=g.s0!=null?g.s0-(g.to||0):(j.asm0[g.ai]||1),left=Math.max(0,j.asm[g.ai]-(g.to||0));const st={ok:left<=0,p:1-left/(a0||1),left};
  if(g.bonus!=null){const b=g.bonus,k=pkg(j,b);st.bonus=k.staged?(j.asm[b]<j.asm0[b]?'Window cage package staged and started':'Window cage package staged in the bay'):null;const mv=k.ps.filter(p=>p.loc==='move'&&(G.mq||[]).some(t=>t.id===p.mv&&t.to==='bay')).length;st.bt=mv?'Bonus: window cage package is on a cart to the bay':`Bonus: get the window cage package to the bay (${k.at+k.sent}/${k.n} pieces ready)`}
  return st}
 function shiftTrack(dt){if(!G.sh)newShift();const sh=G.sh,br=inBreak(G.t);if(br)return;if(G.t>DAY)dt=0;
@@ -424,8 +482,8 @@ function shiftReport(){const sh=G.sh||{done:[],wait:{},idle:{}},gs=goalState(),o
  if(held.length||idle.length)out.push(`<b>Held up by:</b> ${[...held,...idle].join(' · ')}`);else out.push('<b>Held up by:</b> nothing. The floor kept moving all day.');
  return out}
 function endDay(){const rep=shiftReport();const ot=G.ot||0;let otPay=0;if(ot){otPay=Math.round(G.crew.filter(w=>!w.off).reduce((s,w)=>s+wageOf(w)*1.5*ot/60,0));G.cash-=otPay;G.mo.wages+=otPay;rep.push(`<b>Stayed late:</b> ${hm(ot)} of overtime · ${fmt(otPay)}`)}G.ot=0;G.morning=[];G.t=DAY;
- const wages=Math.round(G.crew.filter(w=>!w.off).reduce((s,w)=>s+wageOf(w)*8,0));G.cash-=wages;G.mo.wages+=wages;G.morning.push(`Paid ${fmt(wages)} in wages.`);
- if(G.day%MONTH===0){const cons=Math.round(G.mo.cons),bills=fixedBills()+G.bud.ads+G.bud.maint+cons;G.cash-=bills;const net=G.mo.rev-G.mo.mat-G.mo.wages-G.mo.paint-(G.mo.hire||0)-bills;
+ const wages=Math.round(G.crew.filter(w=>!w.off).reduce((s,w)=>s+wageOf(w)*8*(w.startT&&w.startT.day===G.day?Math.max(0,Math.min(1,(DAY-w.startT.t)/DAY)):1),0));G.cash-=wages;G.mo.wages+=wages;G.morning.push(`Paid ${fmt(wages)} in wages.`);
+ if(G.day%MONTH===0){const cons=Math.round(G.mo.cons),bills=fixedBills()+G.bud.ads+G.bud.maint+cons;G.cash-=bills;const net=G.mo.rev-G.mo.mat-G.mo.wages-G.mo.paint-(G.mo.hire||0)-(G.mo.rep||0)-bills;
   G.hist.push({m:G.day/MONTH,rev:G.mo.rev,net});G.morning.push(`<b>Month ${G.day/MONTH} closed.</b> Bills ${fmt(bills)} paid (lease, triple net, insurance…). Month result <b class="${net<0?'bad':'ok'}">${fmt(net)}</b>.`);G.mo={rev:0,mat:0,wages:0,paint:0,cons:0}}
  for(const k in G.down){if(G.mend&&G.mend[k])continue;G.down[k]--;if(G.down[k]<=0){delete G.down[k];G.morning.push(`The ${k==='saw'?'saw':'press brake'} is fixed.`)}}
  for(const k of ['saw','bend'])if(!G.down[k]&&Math.random()<Math.max(.005,.04*(1.4-G.bud.maint/1500))){G.down[k]=1+rnd(2);G.morning.push(`The ${k==='saw'?'saw':'brake'} broke down. It'll be out ${G.down[k]} day${G.down[k]>1?'s':''} unless you pay for a repair call (tap the station).`)}
@@ -443,13 +501,33 @@ function endDay(){const rep=shiftReport();const ot=G.ot||0;let otPay=0;if(ot){ot
  newShift();G.morning=[`<div class="rep">${rep.map(x=>`<div>${x}</div>`).join('')}${G.goal?`<div><b>Today's goal:</b> ${G.goal.t}</div>`:''}</div>`,...G.morning];
  autosave();if(G.cash<-25000){UI.over();return}lastSpeed=speed||lastSpeed;setSpeed(0);UI.morning()}
 function nextHire(){return ROSTER.find(r=>!G.crew.some(w=>w.id===r.id))}
-function hire(){const r=nextHire();if(!r||G.cash<1000)return;G.crew.push(mkWorker(r));G.cash-=1000;G.mo.hire=(G.mo.hire||0)+1000;log(`Hired ${r.n} (${r.r.toLowerCase()}).`,'ok');toast(`${r.n} starts today`);
+function hire(){const r=nextHire();if(!r||G.cash<1000)return;{const nw=mkWorker(r);nw.startT={day:G.day,t:G.t};G.crew.push(nw)}G.cash-=1000;G.mo.hire=(G.mo.hire||0)+1000;log(`Hired ${r.n} (${r.r.toLowerCase()}).`,'ok');toast(`${r.n} starts today`);
  if(ST[r.home]&&ST[r.home].need===r.id)log(`${ST[r.home].n} is open.`,'ok');UI.dirty=true}
-function norm(){G.sq=G.sq||{};for(const k of ['saw','drill','brake','tig'])G.sq[k]=G.sq[k]||[];G.lots=G.lots||[];G.mq=G.mq||[];(G.jobs||[]).forEach(normJob);if(G.tut==null)G.tut=!(G.stats&&G.stats.done>0);G.bud=G.bud||{price:1,wage:1,ads:500,maint:1000};G.down=G.down||{};G.hist=G.hist||[];G.stock=G.stock||{}}
+function norm(){(G.crew||[]).forEach(w=>{if(!w.pri)w.pri=(PRI0[w.id]||['fab','assy','carts']).slice();if(w.auto==null)w.auto=true});G.fleet=G.fleet||[];G.sq=G.sq||{};for(const k of ['saw','drill','brake','tig'])G.sq[k]=G.sq[k]||[];G.lots=G.lots||[];G.mq=G.mq||[];(G.jobs||[]).forEach(normJob);if(G.tut==null)G.tut=!(G.stats&&G.stats.done>0);G.bud=G.bud||{price:1,wage:1,ads:500,maint:1000};G.down=G.down||{};G.hist=G.hist||[];G.stock=G.stock||{}}
 function autosave(){try{localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}}
 function readSave(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 const UI={dirty:true,randy:null};
 function setSpeed(s){speed=s;document.querySelectorAll('#spd [data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===s))}
+
+// ---- schedule forecast: when will a job (or an offer) realistically ship? ----
+const DAYH=7.5;
+function leadDays(p,k){const L=Object.entries(VEN).filter(([v,V])=>V.c[k]).map(([v,V])=>V.c[k]+(V.pick?1:0));return L.length?Math.min(...L):1}
+function crewCap(skill){return Math.max(1,G.crew.filter(w=>!w.off&&sk(w,skill)>=1).length)}
+function fcJob(j,extra){const P=PROD[j.p],ord=['open','fab','insp','ready','paintq','paint','vready','back','final','done'],ph=ord.indexOf(j.phase);
+ let mat=0;for(const k in j.mat){const m=j.mat[k];if(k==='hw'||k==='lights')continue;const d=m.st==='ok'||m.st==='arr'?0:m.st==='ord'?m.left+(VEN[m.v]&&VEN[m.v].pick?1:0):m.st==='pick'?1:leadDays(j.p,k)+(j.draw||0);mat=Math.max(mat,d)}
+ let finMat=0;for(const k of ['hw','lights'])if(j.mat[k]){const m=j.mat[k];finMat=Math.max(finMat,m.st==='ok'||m.st==='arr'?0:m.st==='ord'?m.left:m.st==='pick'?1:leadDays(j.p,k))}
+ const welders=Math.min(2,crewCap('fab')),prep=(j.pcs||[]).filter(p=>!['used','bay'].includes(p.loc)).reduce((s,p)=>s+(p.left||0),0);
+ const fabH=j.asm.reduce((s,a)=>s+a,0)+(j.tig?j.tig.left:0),ahead=(extra||0);
+ let d=0;if(ph<=1){const fabDays=(fabH+ahead)/(welders*DAYH*.9)+prep/(DAYH*2);d=Math.max(mat+fabH/(welders*DAYH*.9),fabDays)}
+ if(ph<=2)d+=.3;if(ph<=3)d+=.5;if(ph<=4)d+=(G.viking||[]).filter(id=>id!==j.id).length>=2?1:0;if(ph<=5)d+=ph===5?(j.pleft||0):P.pd;if(ph<=6)d+=.5;
+ if(ph<=8){d=Math.max(d,finMat);d+=(j.fin?j.fin.left:0)/(Math.min(2,crewCap('assy'))*DAYH*.8)}
+ return G.day+Math.ceil(d+(G.t>DAY*.6?.4:0))}
+function weldAhead(j){const act=G.jobs.filter(x=>!x.done&&x!==j&&['open','fab'].includes(x.phase)&&(!j||x.due<=j.due));return act.reduce((s,x)=>s+x.asm.reduce((a,b)=>a+b,0),0)}
+function forecast(j){const f=fcJob(j,weldAhead(j));return{day:f,late:Math.max(0,f-j.due)}}
+function forecastOffer(o){const P=PROD[o.p],fake={p:o.p,phase:'open',mat:{},asm:P.asm.map(a=>a[1]*HFW),tig:{left:P.tig*HF},fin:{left:P.fin[1]*HF},pcs:[],draw:P.custom?2:0,due:G.day+o.days};
+ for(const k in P.mat)fake.mat[k]=G.stock[o.p]>0&&(k==='steel'||k==='hw')?{st:'ok'}:{st:'none'};const ahead=G.jobs.filter(x=>!x.done&&['open','fab'].includes(x.phase)).reduce((s,x)=>s+x.asm.reduce((a,b)=>a+b,0),0);
+ const day=fcJob(fake,ahead),late=Math.max(0,day-fake.due),hrs=Math.round(fake.asm.reduce((a,b)=>a+b,0)+(P.cut+P.bend)*HFP+P.tig*HF+P.fin[1]*HF),avgW=G.crew.reduce((s,w)=>s+wageOf(w),0)/Math.max(1,G.crew.length);
+ const matC=Object.values(P.mat).reduce((a,b)=>a+b,0),pen=Math.round(o.price*Math.min(.4,.05*late)),profit=Math.round(o.price-pen-matC-P.paint-hrs*avgW*1.25);return{day,due:fake.due,late,hrs,profit}}
 // ===================== 3D SHOP =====================
 const SC={};
 const ZONES={ // x0,z0,x1,z1 on the floor · material flows left to right
@@ -663,7 +741,7 @@ const LAY3={// x,z,w,d,height,y0 in deck fractions
  DT:{'Deck & subframe':[[0,.02,1,.96,.2]],'Side rails':[[-.03,.2,.03,.75,.7],[1,.2,.03,.75,.7]],'Fifth wheel':[[.35,.66,.3,.12,.25,.2]],'Headache rack':[[0,0,1,.04,1.6]],'Front deck':[[0,.04,1,.16,.4,.2]],'Rear apron':[[0,.96,1,.04,.5,-.4]],'Belly boxes':[[-.12,.55,.12,.2,.5,-.6],[1,.55,.12,.2,.5,-.6]],'Ladder & placards':[[.05,.22,.1,.1,1.2,.2]]},
  WT:{'Subframe':[[.05,.0,.9,1,.25]],'Headache & winch rack':[[0,0,1,.12,2.4,.25]],'Window cage':[[.2,-.04,.6,.04,1.6,.6]],'Hydraulic tank':[[.25,.13,.5,.14,.8,.25]],'Chain baskets':[[0,.13,.24,.14,.9,.25],[.76,.13,.24,.14,.9,.25]],'Rear apron':[[0,.9,1,.1,.6,-.2]],'Fender mounts':[[-.12,.55,.1,.35,.15,.2],[1.02,.55,.1,.35,.15,.2]]},
  BQ:{'Trailer frame':[[0,0,1,1,.15]],'Cook chamber':[[.12,.25,.76,.4,1.1,.15]],'Firebox':[[.15,.68,.7,.2,.9,.15]],'Stack & warming box':[[.2,.08,.25,.12,2.2,.15],[.5,.08,.35,.14,.6,.15]],'Doors & grates':[[-.06,.27,.06,.36,.6,.4],[1,.27,.06,.36,.6,.4]]}};
-function truckPos(j){if(j.done){const o=UI.out&&UI.out[j.id];if(!o)return null;const a=(performance.now()-o)/9000;if(a>=1)return null;const [ax,az]=zc('asm');if(a<.3){const k=a/.3;return[ax,az+(28.5-az)*k,0]}return[ax+(a-.3)/.7*220,28.5,-Math.PI/2]}if(j.place)return zc(j.place);
+function truckPos(j){if(j.done){const o=UI.out&&UI.out[j.id];if(!o)return null;const a=(performance.now()-o)/9000;if(a>=1){delete UI.out[j.id];return null}const [ax,az]=zc('asm');if(a<.3){const k=a/.3;return[ax,az+(28.5-az)*k,0]}return[ax+(a-.3)/.7*220,28.5,-Math.PI/2]}if(j.place)return zc(j.place);
  const dw=G.crew.find(w=>w.trip&&w.trip.jid===j.id&&(w.trip.kind==='haul'||w.trip.kind==='vpick')&&w.doing&&w.doing.kind==='drive');
  if(dw){const a=Math.max(0,Math.min(1,1-dw.trip.left/dw.trip.h));if(dw.trip.kind==='haul'){if(a<.15){const k=a/.15;return[39.5-1.5*k,-6+32.5*k,0]}return[38+(a-.15)/.85*190,26.5,-Math.PI/2]}
   if(a<.85)return[228-a/.85*190,30.5,Math.PI/2];const k=(a-.85)/.15;return[38+1.5*k,30.5-25.5*k,Math.PI]}
@@ -814,7 +892,7 @@ function placeLabels(){if(!G)return;for(const k in LB)LB[k]._seen=0;const foc=UI
   if(rd)lab('lotR',`Ready for Viking <i>${rd}</i>`,25,.2,-1.2,'st small');if(bk)lab('lotB',`Back from paint <i>${bk}</i>`,25,.2,4.8,'st small');
   const [vx,vz]=zc('viking');lab('vik',`<b>Viking</b> ${pt.length?pt.map(j=>`${PROD[j.p].short} ${j.phase==='vready'?'ready':j.phase==='paint'?j.pleft+'d':'queued'}`).join(' · '):'<span class="mut">empty</span>'}`,vx,5.6,vz,'st small')}
  G.crew.forEach(w=>{const p=SC.people[w.id];if(!p||!p.visible){if(LB['w'+w.id])LB['w'+w.id].style.display='none';return}const d=w.doing;const e=lab('w'+w.id,`<span class="av" style="--c:${w.col}">${w.ab}</span>${!d&&!w.off&&!inBreak(G.t)?'<span class="q"></span>':''}${p.userData.go&&p.userData.walking?`<span class="go">→ ${BAYNO[w.at]||(ST[w.at]&&ST[w.at].n)||''}</span>`:!d&&!w.off&&!inBreak(G.t)&&!p.userData.walking&&ST[w.at]&&ST[w.at].bay&&G.jobs.some(j=>!j.done&&j.place===w.at&&j.phase==='fab'&&!anyReady(j))?'<span class="wt">needs parts</span>':''}`,p.position.x,2.35,p.position.z,'wl'+(sel&&sel.id===w.id?' sel':''));e.dataset.drag='worker:'+w.id;e.title=w.n+' · '+(d?(d.kind==='drive'?d.trip.label:TN[d.kind]):why(w))});
- if(!foc){(G.lots||[]).forEach((l,i)=>{const j=job(l.jid);if(!j)return;const [x,z]=lotPos(i);const n=l.pcs.length;lab('lot'+l.id,far?`<span>🚚 ${n}</span>`:`<span>🚚 <b>${PROD[j.p].short}</b> · ${l.k==='steel'?'steel bundle':'laser pallet'} · ${n} pc${n>1?'s':''}</span>`,x,1.1+(i%2)*.9,z,'st act',null,'lot:'+l.id)});
+ if(!foc){(G.lots||[]).forEach((l,i)=>{const j=job(l.jid);if(!j)return;const [x,z]=lotPos(i);const n=l.pcs.length;lab('lot'+l.id,far?`<span>🚚 ${n}</span>`:`<span>🚚 <b>${PROD[j.p].short}</b> · ${l.k==='steel'?'steel':'laser'} · ${n} pc${n>1?'s':''}</span>`,x,1.1+i*1.25,z,'st act',null,'lot:'+l.id)});
   if(!far)for(const [r,t] of [['rackS','Structural rack'],['rackF','Flat stock']]){const n=G.jobs.reduce((a,j)=>a+(j.pcs||[]).filter(p=>p.loc===r).length,0);const [x,z]=zc(r);lab('rk'+r,`<span>${t}${n?` <i>${n}</i>`:''}</span>`,x,3.3,z,'st',null,'zone:'+r)}
   lab('prephd',`<span><b>Prepared rack</b></span>`,-10.5,2.2,-11.4,'st',null,'zone:prep');
   if(!far)pkgSlots().forEach((q,k)=>{const [x,z,y]=pkgPos(k);const K=pkg(q.j,q.ai);const P=PROD[q.j.p];lab('pk'+q.j.id+'_'+q.ai,`<span><b>${P.short}</b> · ${P.asm[q.ai][0]} <i class="${K.ready?'okc':''}">${K.at+K.sent}/${K.n}</i>${K.ready&&q.j.place&&ST[q.j.place].bay?` <em class="go2">→ ${BAYNO[q.j.place]}</em>`:''}</span>`,x,y+(k%2?2.1:.9),z,'st small'+(K.ready?' act':''),null,'pkg:'+q.j.id+':'+q.ai)})}
@@ -826,7 +904,7 @@ function placeLabels(){if(!G)return;for(const k in LB)LB[k]._seen=0;const foc=UI
 function validDrop(sel,k){if(!ST[k])return false;if(sel.t==='worker')return open(k);const j=job(sel.id);if(!j)return false;
  return (ST[k].q&&canQueue(j,k))||(ST[k].bay&&open(k)&&(j.phase==='open'||j.phase==='fab')&&!G.jobs.some(x=>!x.done&&x.place===k&&x!==j))||(k==='asm'&&j.phase==='back'&&!G.jobs.some(x=>!x.done&&x.place==='asm'))}
 function doDrop(sel,st){if(!st)return;if(sel.t==='job'){const j=job(sel.id);if(st==='board'){unplace(j);return}const err=place(j,st);if(err)toast(err);else toast(ST[st].q?`${jname(j)} → ${ST[st].n} list`:`${jname(j)} → ${BAYNO[st]||ST[st].n}`)}
- else{const w=wk(sel.id);if(!ST[st]){toast('Pick a station or bay');return}if(!open(st)){toast('Hire '+wk2n(ST[st].need)+' to open that bay');return}if(ST[st].t&&st!=='yard'&&sk(w,ST[st].t)<1){toast(`${w.n} can't do ${TN[ST[st].t]}`);return}w.at=st==='lunch'?null:st;w.trip=null;toast(`${w.n} → ${BAYNO[st]||ST[st].n}`)}
+ else{const w=wk(sel.id);if(!ST[st]){toast('Pick a station or bay');return}if(!open(st)){toast('Hire '+wk2n(ST[st].need)+' to open that bay');return}if(ST[st].t&&st!=='yard'&&sk(w,ST[st].t)<1){toast(`${w.n} can't do ${TN[ST[st].t]}`);return}w.at=st==='lunch'?null:st;w.trip=null;w.hold=G.day*10000+G.t+120;w.why='Placed by you';toast(`${w.n} → ${BAYNO[st]||ST[st].n}`)}
  UI.sel=null;UI.dirty=true;UI.dirty3d=true;renderAll()}
 let DR=null;
 document.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-drag]');if(!el||e.button>0)return;DR={what:el.dataset.drag,x:e.clientX,y:e.clientY,moved:false}});
@@ -849,7 +927,7 @@ document.addEventListener('click',e=>{if(!G||DR||$('#game').hidden)return;if(PD&
  if(UI.sel){if(validDrop(UI.sel,k)||UI.sel.t==='worker')doDrop(UI.sel,k);else toast("That doesn't go there");return}
  if(!ST[k])return;if(ST[k].bay||k==='asm'){if(UI.focus===k){POP={s:k};renderPop()}else focusBay(k)}else openPop(k)});
 // ---------- bay focus camera ----------
-function focusBay(s){if(!UI.focus)UI.prevCam={p:SC.cam.position.clone(),t:SC.ctl.target.clone()};UI.focus=s;POP={s};const [x,z]=zc(s);const narrow=$('#view').clientWidth<760;SC.fly={p:new THREE.Vector3(x+(narrow?5:9),narrow?13:10.5,z+(narrow?16:13)),t:new THREE.Vector3(x+(narrow?0:3.2),1,z+(narrow?1.5:.6))};UI.dirty3d=true;renderAll()}
+function focusBay(s){if(!SC.cam)return;if(!UI.focus)UI.prevCam={p:SC.cam.position.clone(),t:SC.ctl.target.clone()};UI.focus=s;POP={s};const [x,z]=zc(s);const narrow=$('#view').clientWidth<760;SC.fly={p:new THREE.Vector3(x+(narrow?5:9),narrow?13:10.5,z+(narrow?16:13)),t:new THREE.Vector3(x+(narrow?0:3.2),1,z+(narrow?1.5:.6))};UI.dirty3d=true;renderAll()}
 function unfocus(){UI.focus=null;UI.ghost=false;closePop();const pc0=UI.prevCam;if(pc0)SC.fly={p:pc0.p.clone(),t:pc0.t.clone()};else flyTo('bays');UI.prevCam=null;UI.dirty3d=true;renderAll()}
 // ---------- panels ----------
 let POP=null;
@@ -947,7 +1025,7 @@ function devReport(){show(`<h2>Asset report</h2><p class="mut small">Developer v
 // ---------- pages ----------
 function pOffice(){let h=`<div class="pg"><h2>${ic('jobs')} Order requests</h2><div class="grid">`;
  h+=G.offers.map(o=>{const P=PROD[o.p];return `<div class="card offer">${thumb(o.p,2)}<div class="pad"><div class="row"><b>${o.cust}</b>${o.rush?'<span class="chip acc">Rush</span>':''}</div><div class="mut">${P.n}</div><div class="big">${fmt(o.price)}</div>
-  <div class="row" style="justify-content:flex-start"><span class="chip">${ic('clock',13)} ${o.days} days</span>${P.custom?`<span class="chip go">${ic('pen',13)} Custom</span>`:'<span class="chip">Repeat build</span>'}${G.stock[o.p]>0?'<span class="chip ok">Steel in stock</span>':''}</div>
+  <div class="row" style="justify-content:flex-start"><span class="chip">${ic('clock',13)} ${o.days} days</span>${P.custom?`<span class="chip go">${ic('pen',13)} Custom</span>`:'<span class="chip">Repeat build</span>'}${G.stock[o.p]>0?'<span class="chip ok">Steel in stock</span>':''}</div>${(()=>{const f=forecastOffer(o);return `<div class="fc ${f.late?'bad':'ok'}"><div><span class="mut">Due</span><b>Day ${f.due}</b></div><div><span class="mut">Forecast</span><b>Day ${f.day}</b></div><div><span class="mut">Labour</span><b>${f.hrs} h</b></div><div><span class="mut">Est. profit</span><b>${fmt(f.profit)}</b></div><div class="fcl">${f.late?`⚠ About ${f.late} day${f.late>1?'s':''} late with your current crew and work`:'✓ Fits your schedule'}</div></div>`})()}
   <div class="row" style="margin-top:10px"><button class="pri" style="flex:1" data-act="acc" data-id="${o.id}">Take it · ${fmt(o.price*.25)} deposit</button><button data-act="dec" data-id="${o.id}">Pass</button></div></div></div>`}).join('')||'<p class="mut">No requests right now. New ones come in overnight.</p>';
  h+=`</div><h2>${ic('buy')} Material</h2>`;const act=G.jobs.filter(j=>!j.done);
  h+=act.map(j=>{const P=PROD[j.p];const any=Object.values(j.mat).some(p=>p.st==='none');return `<div class="card pad" style="border-left:4px solid ${PCOL[j.p]}"><div class="row"><b>${j.no} · ${j.cust}</b>${any?`<button class="pri sm" data-act="buyall" data-j="${j.id}">${ic('buy',14)} Buy all from the usual vendors</button>`:''}</div>
@@ -956,7 +1034,9 @@ function pOffice(){let h=`<div class="pg"><h2>${ic('jobs')} Order requests</h2><
  return h+'</div>'}
 function pCrew(){const nx=nextHire();let h=`<div class="pg"><h2>${ic('crew')} Your crew</h2><div class="grid">`;
  h+=G.crew.map(w=>`<div class="card pad person" style="--c:${w.col}"><div class="row" style="justify-content:flex-start"><span class="av big">${w.ab}</span><div><b>${w.n}</b><div class="mut small">${w.r}</div></div></div>
-  <div class="skills">${['saw','bend','fab','tig','assy'].map(k=>`<span title="${TN[k]}">${ic(k==='bend'?'bend':k,14)}<i>${'<b></b>'.repeat(w.sk[k]||0)}${'<s></s>'.repeat(3-(w.sk[k]||0))}</i></span>`).join('')}</div>
+  <div class="skills">${['saw','bend','fab','tig','assy'].map(k=>`<span title="${TN[k]}">${ic(k==='bend'?'bend':k,14)}<i>${'<b></b>'.repeat(w.sk[k]||0)}${'<s></s>'.repeat(3-(w.sk[k]||0))}</i><small class="skn">${{saw:'Saw',bend:'Brake',fab:'Weld',tig:'Alum',assy:'Assy'}[k]}</small></span>`).join('')}</div>
+  <div class="pri3">${['Main job','Backup','When idle'].map((t,i)=>`<label>${t}<select data-pri="${w.id}:${i}">${priOpts(w).map(k=>`<option value="${k}" ${(w.pri||[])[i]===k?'selected':''}>${PRIN[k]}</option>`).join('')}</select></label>`).join('')}
+  <label class="auto"><input type="checkbox" data-auto="${w.id}" ${w.auto!==false?'checked':''}> Move ${w.n} to the next job on this list when out of work</label>${w.why?`<div class="mut small">Last move · ${w.why}</div>`:''}</div>
   <div class="row"><span class="mut small">${fmt(wageOf(w))}/h · at ${w.at?ST[w.at].n:'Lunch room'}</span><span class="${w.off?'bad':''} small">${w.off?'Off sick':''}</span></div></div>`).join('')+'</div>';
  if(nx)h+=`<h2>${ic('plus')} Next hire</h2><div class="card pad person" style="--c:${nx.col};max-width:420px"><div class="row" style="justify-content:flex-start"><span class="av big">${nx.ab}</span><div><b>${nx.n}</b><div class="mut small">${nx.r}</div></div></div>
   <div class="skills">${['saw','bend','fab','tig','assy'].map(k=>`<span>${ic(k,14)}<i>${'<b></b>'.repeat(nx.sk[k]||0)}${'<s></s>'.repeat(3-(nx.sk[k]||0))}</i></span>`).join('')}</div>
@@ -966,7 +1046,7 @@ function pCrew(){const nx=nextHire();let h=`<div class="pg"><h2>${ic('crew')} Yo
 function budTxt(id){const b=G.bud;if(id==='price')return[Math.round(b.price*100)+'%',`${Math.round(offerChance()*100)}% chance of a new order each night`];if(id==='wage')return[Math.round(b.wage*100)+'%',`Morale ${morale()} · speed ×${mfac().toFixed(2)}${morale()<40?' · people may quit':''}`];if(id==='ads')return[fmt(b.ads),'More ads, more order requests'];return[fmt(b.maint),`${Math.round(Math.max(.005,.04*(1.4-b.maint/1500))*100)}% daily breakdown chance per machine`]}
 function sl(id,l,i,mn,mx,st){const [t,x]=budTxt(id);return `<div class="card pad"><div class="row"><span class="vl">${ic(i)} ${l}</span><b id="v_${id}" class="big acc">${t}</b></div><input type="range" data-bud="${id}" min="${mn}" max="${mx}" step="${st}" value="${G.bud[id]}" aria-label="${l}"><div class="mut small" id="h_${id}">${x}</div></div>`}
 function pMoney(){const b=G.bud,mo=G.mo,cons=Math.round(mo.cons);const lines=[...BILLS,['Advertising',b.ads],['Machine upkeep',b.maint],['Consumables (wire, gas, discs)',cons]];const tot=lines.reduce((s,l)=>s+l[1],0),mx=Math.max(...lines.map(l=>l[1]));
- const wages=G.crew.reduce((s,w)=>s+wageOf(w)*8*MONTH,0),dIn=((G.day-1)%MONTH)+1,billsSoFar=Math.round((tot-cons)*dIn/MONTH+cons),net=mo.rev-mo.mat-mo.wages-mo.paint-(mo.hire||0)-billsSoFar,fl=[['Money in',mo.rev,'var(--ok)'],['Material',mo.mat,'#c8102e'],['Wages',mo.wages,'#7a4fd1'],['Paint',mo.paint,'#2d6bb0'],['Hiring fees',mo.hire||0,'#d18a2c'],[`Bills so far (${dIn} of ${MONTH} days)`,billsSoFar,'#8d99a3']],fm=Math.max(1,...fl.map(f=>f[1]));
+ const wages=G.crew.reduce((s,w)=>s+wageOf(w)*8*MONTH,0),dIn=((G.day-1)%MONTH)+1,billsSoFar=Math.round((tot-cons)*dIn/MONTH+cons),net=mo.rev-mo.mat-mo.wages-mo.paint-(mo.hire||0)-(mo.rep||0)-billsSoFar,fl=[['Money in',mo.rev,'var(--ok)'],['Material',mo.mat,'#c8102e'],['Wages',mo.wages,'#7a4fd1'],['Paint',mo.paint,'#2d6bb0'],['Hiring fees',mo.hire||0,'#d18a2c'],['Repairs',mo.rep||0,'#b5523b'],[`Bills so far (${dIn} of ${MONTH} days)`,billsSoFar,'#8d99a3']],fm=Math.max(1,...fl.map(f=>f[1]));
  return `<div class="pg"><div class="grid2"><div><h2>${ic('cash')} Pricing & pay</h2>${sl('price','What we charge','cash',.8,1.3,.05)}${sl('wage','Crew wages','face',.85,1.2,.05)}<h2>${ic('money')} Spending</h2>${sl('ads','Advertising','jobs',0,3000,250)}${sl('maint','Machine upkeep','assy',0,3000,250)}</div>
  <div><h2>${ic('clock')} Monthly bills <span class="chip">${MONTH-((G.day-1)%MONTH)}d to month end</span></h2><div class="card pad">${lines.map(([n,v])=>`<div class="hb"><span>${n}<span class="bar"><b style="width:${v/mx*100}%"></b></span></span><span>${fmt(v)}</span></div>`).join('')}<div class="hb"><b>Due at month end</b><b>${fmt(tot)}</b></div><div class="hb mut"><span>Payroll at this crew size</span><span>~${fmt(wages)}/mo</span></div></div>
  <h2>${ic('money')} This month</h2><div class="card pad">${fl.map(([n,v,c])=>`<div class="hb"><span>${n}<span class="bar"><b style="width:${v/fm*100}%;background:${c}"></b></span></span><span>${fmt(v)}</span></div>`).join('')}<div class="hb"><b>Net so far</b><b class="${net<0?'bad':'ok'}">${fmt(net)}</b></div></div>
@@ -983,7 +1063,7 @@ function mapState(){const movers=[],badges={};const add=(k,t,c)=>{(badges[k]=bad
   if(t.kind==='pickup')movers.push({from:'shop',to:t.ven,a:a<.5?a*2:2-a*2,ic:'🛻',txt:`${w.n} · pickup run to ${VEN[t.ven].n}`,cd:left,col:'#ff6a13'});
   if(t.kind==='haul'){const j=job(t.jid);movers.push({from:'shop',to:'viking',a,ic:'🚛',txt:`${w.n} hauling ${PROD[j.p].short} to Viking${t.jid2&&job(t.jid2)?` · bringing back the ${PROD[job(t.jid2).p].short}`:''}`,cd:left,col:'#ff6a13'})}
   if(t.kind==='vpick'){const j=job(t.jid);movers.push({from:'viking',to:'shop',a,ic:'🚛',txt:`${w.n} bringing ${PROD[j.p].short} back from paint`,cd:left,col:'#ff6a13'})}}
- for(const j of G.jobs){if(['paintq','paint','vready'].includes(j.phase))add('viking',`${PROD[j.p].short} · ${j.phase==='paint'?'painting · '+j.pleft+'d left':j.phase==='vready'?'READY to pick up':'in line'}`,j.phase==='vready'?'#6fd36b':'#9fc4ff')}
+ for(const j of G.jobs){if(['paintq','paint','vready'].includes(j.phase)){const dw=G.crew.find(w=>w.trip&&(w.trip.kind==='vpick'&&w.trip.jid===j.id||w.trip.jid2===j.id));add('viking',`${PROD[j.p].short} · ${dw?dw.n+' is picking it up':j.phase==='paint'?'painting · '+j.pleft+'d left':j.phase==='vready'?'READY to pick up':'in line'}`,dw?'#ffd35a':j.phase==='vready'?'#6fd36b':'#9fc4ff')}}
  return{movers,badges}}
 function pMap(){const {movers,badges}=mapState();const N=MAPN;
  let svg=`<svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg"><rect width="1000" height="620" fill="#1f3328"/>`;
@@ -1009,7 +1089,8 @@ function pJobs(){const act=G.jobs.filter(j=>!j.done);if(!act.length)return `<div
    const st=done?`<span class="ok">✓ welded</span>`:welding?`<span class="acc">● ${welding.n} welding · ${pc(1-j.asm[i]/j.asm0[i])}%</span>`:K&&K.staged?'<span class="ok">staged in the bay</span>':K?`<span class="${K.ready?'ok':'mut'}">${pkgLine(j,i)}</span>`:'';
    const btn=!done&&K&&!K.staged?(K.ready&&j.place&&ST[j.place].bay?`<button class="sm pri" data-act="sendpkg" data-j="${j.id}" data-i="${i}">Send</button>`:`<button class="sm" data-act="openpk2" data-j="${j.id}" data-i="${i}">Where?</button>`):'';
    return `<div class="arow"><span>${done?'✅':welding?'🔥':K&&K.staged?'📦':'⏳'}</span><b>${a[0]}</b><span class="small">${st}</span>${btn||'<span></span>'}</div>`}).join('');
-  return `<div class="card jcard" style="--c:${PCOL[j.p]}"><div class="row"><span><b>${P.short} ${j.no}</b> · ${j.cust}<br><span class="mut small">${P.n} · ${j.place?BAYNO[j.place]||ST[j.place].n:ph} · ${left<0?`<span class="bad">${-left}d late</span>`:'due in '+left+'d'}</span></span><span class="pb" style="width:90px"><b style="width:${pc(jobProg(j))}%"></b></span></div>
+  return `<div class="card jcard" style="--c:${PCOL[j.p]}"><div class="row"><span><b>${P.short} ${j.no}</b> · ${j.cust}<br><span class="mut small">${P.n} · ${j.place?BAYNO[j.place]||ST[j.place].n:ph} · ${left<0?`<span class="bad">${-left}d late</span>`:left===0?'<b class="warnt">Due today</b>':'due in '+left+'d'}</span></span><span class="pb" style="width:90px"><b style="width:${pc(jobProg(j))}%"></b></span></div>
+   ${(()=>{const f=forecast(j);return `<div class="fcb ${f.late?'bad':'ok'}">${f.late?`⚠ Projected ${f.late} day${f.late>1?'s':''} late · forecast day ${f.day}, due day ${j.due}. Overtime, a second welder or a faster supplier would help.`:`✓ On track · forecast day ${f.day}, due day ${j.due}`}</div>`})()}
    ${b?`<div class="blk">${ic('warn',14)} ${b.t} <button class="sm" data-act="go" data-g="${b.go}">${GOTXT(b.go)}</button></div>`:''}<div style="margin-top:6px">${rows}</div></div>`}).join('')}</div></div>`}
 function renderPage(){document.querySelectorAll('#nav [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===page));$('#shop').hidden=page!=='shop';$('#page').hidden=page==='shop';
  if(page!=='shop')setH($('#page'),{office:pOffice,crew:pCrew,money:pMoney,log:pLog,map:pMap,jobs:pJobs}[page]());
@@ -1070,7 +1151,7 @@ function title(){const a=readSave(SAVE);$('#title').hidden=false;$('#game').hidd
   if(!im.complete||!im.naturalWidth)return;const W=im.naturalWidth/6,H=im.naturalHeight/4;const s=Math.max(cv.width/W,cv.height/H);const dw=W*s,dh=H*s;
   c.globalAlpha=1;c.drawImage(im,(fr%6)*W,Math.floor(fr/6)*H,W,H,(cv.width-dw)/2,(cv.height-dh)/2,dw,dh);const ph=(el%7);if(ph<.6||ph>6.4){c.fillStyle=`rgba(10,12,14,${ph<.6?1-ph/.6:(ph-6.4)/.6})`;c.fillRect(0,0,cv.width,cv.height)}};
  TT=requestAnimationFrame(loop)}
-function startGame(){SC.propSig='';UI.prevCam=null;UI.moves=[];UI.focus=null;UI.sel=null;UI.drawer=null;POP=null;$('#title').hidden=true;$('#game').hidden=false;hide();page='shop';if(!SC.R)initScene();resize();for(const id in SC.trucks){SC.scene.remove(SC.trucks[id].g)}SC.trucks={};for(const id in SC.people){SC.scene.remove(SC.people[id])}SC.people={};UI.dirty=true;UI.dirty3d=true;const [cp,ct]=VIEWS.recv;SC.cam.position.set(...cp);SC.ctl.target.set(...ct);renderAll()}
+function startGame(){SC.propSig='';UI.prevCam=null;UI.moves=[];UI.focus=null;UI.sel=null;UI.drawer=null;POP=null;$('#title').hidden=true;$('#game').hidden=false;hide();page='shop';if(!SC.R){try{initScene()}catch(e){SC.R=null;SC.noGL=true}}if(SC.noGL){$('#view').insertAdjacentHTML('afterbegin','<div class="nogl">The 3D view could not start in this browser (WebGL is off or not supported). The Office, Jobs, Map, Crew and Money pages still work. Try Chrome or Edge with hardware acceleration turned on.</div>')}resize();for(const id in SC.trucks){SC.scene.remove(SC.trucks[id].g)}SC.trucks={};for(const id in SC.people){SC.scene.remove(SC.people[id])}SC.people={};UI.dirty=true;UI.dirty3d=true;const [cp,ct]=VIEWS.recv;SC.cam.position.set(...cp);SC.ctl.target.set(...ct);renderAll()}
 function renderAll(){renderHUD();renderGoal();renderPage();renderDock();renderNext();renderAlerts();renderPop();$('#back').hidden=!UI.focus;placeLabels&&SC.R&&placeLabels()}
 const VIEWS={all:[[-4,62,52],[-4,0,-1]],recv:[[-34,27,23],[-36.5,0,-1]],prep:[[-16,22,24],[-20,0,-1]],bays:[[6,26,26],[7,0,-2]],paint:[[38,28,28],[38,0,-4]]};
 function flyTo(v){const [p,t]=VIEWS[v];SC.fly={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)}}
@@ -1121,21 +1202,25 @@ function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;requestAnimati
  if(speed&&$('#ov').hidden){let m=dt*SPDV[speed];while(m>0){const s=Math.min(1,m);step(s);m-=s;if(G.t>=dayEnd()){endDay();break}}if(Math.floor(G.t/60)!==UI.lastSave){UI.lastSave=Math.floor(G.t/60);autosave()}}
  if(UI.dirty)UI.dirty3d=true;if(page==='shop')frame3d(dt);
  acc+=dt;if(acc>.4){acc=0;UI.dirty3d=true;renderHUD();renderNext();renderGoal();renderObs();renderCue();if(!DR&&Date.now()>HOLD){renderDock();renderPop();renderAlerts();$('#back').hidden=!UI.focus;if(UI.dirty&&page!=='shop'&&!document.activeElement.matches('input[type=range]'))renderPage();else if(page==='office'&&UI.dirty)renderPage();if(page==='map'||page==='jobs')renderPage()}UI.dirty=false}}
-window.__gvc={SC,get G(){return G},PROD,MODELS,ASSETS,focusBay,unfocus,devReport,accept,offer,hire,place,syncPrep,nextStep,renderNext,step,queue,endDay,goalState,arrive,obsTargets,pkgLine,pkg,routeLot,sendPkg,movePcs,get AU(){return AU}};window.addEventListener('hashchange',()=>{if(location.hash==='#dev'&&G)devReport()});title();requestAnimationFrame(loop);
+window.__gvc={SC,get G(){return G},PROD,MODELS,ASSETS,focusBay,unfocus,devReport,accept,offer,hire,place,syncPrep,nextStep,renderNext,step,queue,endDay,goalState,arrive,obsTargets,pkgLine,pkg,routeLot,sendPkg,movePcs,forecast,forecastOffer,get AU(){return AU}};window.addEventListener('hashchange',()=>{if(location.hash==='#dev'&&G)devReport()});title();requestAnimationFrame(loop);
 
 function grabCart(id){const t=(G.mq||[]).find(x=>String(x.id)===String(id));if(!t||t.who)return;const busyBay=w=>ST[w.at]&&ST[w.at].bay&&w.doing;
  const w=G.crew.find(w=>!w.off&&!w.doing&&!G.mq.some(x=>x.who===w.id));
  if(!w){toast('Nobody is free right now. Carts get pushed by whoever finishes next, or hire help.');return}
  t.who=w.id;toast(`${w.n} will push the cart`);UI.dirty=true;UI.dirty3d=true}
 
-new ResizeObserver(()=>{const d=$('#dbar');if(d)$('#shop').style.setProperty('--dbh',d.offsetHeight+'px')}).observe($('#dbar'));
+{const ro=new ResizeObserver(()=>{const d=$('#dbar'),dr=$('#drawer');if(d)$('#shop').style.setProperty('--dbh',d.offsetHeight+'px');$('#shop').style.setProperty('--drh',(dr&&!dr.hidden?dr.offsetHeight:0)+'px')});ro.observe($('#dbar'));if($('#drawer'))ro.observe($('#drawer'))}
 
-{const _dl=deliver;deliver=function(j){const r0=G.rep,c0=G.cash;const r=_dl.apply(this,arguments);try{const P=PROD[j.p],paid=G.cash-c0,mat=Object.values(j.mat).reduce((s,m)=>s+(m.cost||0),0),lab=Math.round(j.lab||0),paint=P.paint,profit=j.price-mat-paint-lab,late=Math.max(0,G.day-j.due);
+{const _dl=deliver;deliver=function(j){const r0=G.rep,c0=G.cash;const r=_dl.apply(this,arguments);try{const P=PROD[j.p],paid=G.cash-c0,late=Math.max(0,G.day-j.due),pen=Math.round(j.price*Math.min(.4,.05*late)),earned=j.price-pen,matNow=Object.values(j.mat).reduce((s,m)=>s+(m.cost||0),0),matPrior=Object.values(j.mat).reduce((s,m)=>s+(m.prior||0),0),mat=matNow+matPrior,lab=Math.round(j.lab||0)+((j.prior&&j.prior.lab)||0),paint=P.paint,profit=earned-mat-paint-lab;
  UI.out=UI.out||{};UI.out[j.id]=performance.now();const s0=Math.round(r0/20),s1=Math.round(G.rep/20);
  const row=(a,b,c)=>`<div class="hb${c?' '+c:''}"><span>${a}</span><b>${b}</b></div>`;
- setTimeout(()=>{if(!G)return;lastSpeed=speed||lastSpeed;setSpeed(0);show(`<h2>🚛 ${P.short} ${j.no} delivered to ${j.cust}</h2><p class="mut">${late?`${late} day${late>1?'s':''} late. ${j.cust} wasn't happy.`:j.due-G.day>=3?`${j.due-G.day} days early. ${j.cust} will tell their friends.`:'On time.'}</p><div class="card pad">${row('Job price',fmt(j.price))}${j.dep?row('Deposit (taken earlier)',fmt(j.dep),'mut'):''}${row('Collected today',fmt(paid),'ok')}${row('Material',fmt(-mat))}${row('Paint at Viking',fmt(-paint))}${row('Labour on this job',fmt(-lab))}${row('Job profit',fmt(profit),profit<0?'bad':'ok')}</div><p>Reputation: ${'★'.repeat(s0)}${'☆'.repeat(5-s0)} → <b>${'★'.repeat(s1)}${'☆'.repeat(5-s1)}</b></p><button class="pri wide" data-act="resume">Back to work</button>`)},2500)}catch(e){}return r}}
+ setTimeout(()=>{if(!G)return;lastSpeed=speed||lastSpeed;setSpeed(0);show(`<h2>🚛 ${P.short} ${j.no} delivered to ${j.cust}</h2><p class="mut">${late?`${late} day${late>1?'s':''} late. ${j.cust} wasn't happy.`:j.due-G.day>=3?`${j.due-G.day} days early. ${j.cust} will tell their friends.`:'On time.'}</p><div class="card pad">${row('Job price',fmt(j.price))}${pen?row(`Late penalty (${late}d)`,fmt(-pen),'bad'):''}${j.dep?row('Deposit (taken earlier)',fmt(j.dep),'mut'):''}${row('Collected today',fmt(paid),'ok')}${row(matPrior?'Material (incl. '+fmt(matPrior)+' bought before day 1)':'Material',fmt(-mat))}${row('Paint at Viking',fmt(-paint))}${row(j.prior&&j.prior.lab?'Labour (incl. work done before day 1)':'Labour on this job',fmt(-lab))}${row('Job profit',fmt(profit),profit<0?'bad':'ok')}${row('Margin',Math.round(profit/earned*100)+'%','mut')}</div><p>Reputation: ${'★'.repeat(s0)}${'☆'.repeat(5-s0)} → <b>${'★'.repeat(s1)}${'☆'.repeat(5-s1)}</b></p><button class="pri wide" data-act="resume">Back to work</button>`)},2500)}catch(e){}return r}}
 
 document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('[data-vol]');if(r)AU.vol(r.dataset.vol,+r.value/100)});
+
+function priOpts(w){return['fab','insp','assy','saw','drill','bend','tig','carts','runs','none'].filter(k=>k==='none'||k==='carts'||k==='runs'||(k==='insp'?(w.sk.fab||0)>=2:k==='drill'?sk(w,'drill')>0:sk(w,k==='bend'?'bend':k)>0))}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.pri){const [id,i]=t.dataset.pri.split(':');const w=G.crew.find(x=>x.id===id);if(w){w.pri=w.pri||[];w.pri[+i]=t.value;toast(`${w.n}: ${['main job','backup','when idle'][+i]} → ${PRIN[t.value]}`);renderAll()}}
+ if(t.dataset.auto){const w=G.crew.find(x=>x.id===t.dataset.auto);if(w){w.auto=t.checked;renderAll()}}});
 
 // ---------- sound: everything is made in the browser (no audio files) ----------
 const AU=(()=>{
@@ -1466,9 +1551,9 @@ function sitePump(s){const {x,z}=s;wbox(40,.3,36,M('#c9b08a'),x,.05,z,.1);wbox(3
 // --- fleet: trucks we built, out working ---
 const FLEET0=[{p:'WT',no:'1086WT',cust:'Avalanche'},{p:'PT',no:'2018PT',cust:'Sundown'},{p:'DT',no:'1079DT',cust:'Onyx'}];
 function paintAll(T){for(const pt of T.parts)for(const m of pt.meshes){const r=m.userData.real;m.material=m.userData.paint||(r===MATS.steel?MATS.paint:r);m.visible=true}}
-function fleetList(){const done=G?G.jobs.filter(j=>j.done&&!(UI.out&&UI.out[j.id])).slice(-5).map(j=>({p:j.p,no:j.no,cust:j.cust,id:j.id})):[];return FLEET0.concat(done).slice(-7)}
+function fleetList(){const mine=G&&G.fleet?G.fleet.filter(f=>!G.jobs.some(j=>j.no===f.no&&UI.out&&UI.out[j.id])):[];return FLEET0.slice(Math.max(0,FLEET0.length+mine.length-9)).concat(mine.slice(-9))}
 function syncFleet(){const L=fleetList(),keep={};L.forEach((f,i)=>{const key=f.no;keep[key]=1;if(WD.fleet[key])return;const T=makeTruck({p:f.p,id:'w'+key});paintAll(T);
-  const s=WSITES[i%WSITES.length],home=[s.x+(f.p==='WT'?-6:14)+(i>2?10:0),s.z+(i%2?18:-2)];WD.fleet[key]={T,f,home,ph:i*1.7,site:s}});
+  const s=WSITES[i%WSITES.length],slot=Math.floor(i/WSITES.length),home=[s.x+(f.p==='WT'?-6:14)+slot*12,s.z+(i%2?18:-2)-slot*6];WD.fleet[key]={T,f,home,ph:i*1.7,site:s}});
  for(const k in WD.fleet)if(!keep[k]){SC.scene.remove(WD.fleet[k].T.g);delete WD.fleet[k]}}
 function tickFleet(T){for(const k in WD.fleet){const F=WD.fleet[k],g=F.T.g;const t=((T*.025+F.ph)%1),run=t<.5?t*2:2-t*2,dz=F.f.p==='WT'?-26:24;
  const a=Math.min(1,Math.max(0,(run-.15)/.7));g.position.set(F.home[0]+(F.f.p==='WT'?0:a*4),0,F.home[1]+dz*a);g.rotation.y=(t<.5?0:Math.PI)+(F.f.p==='WT'?0:Math.PI)}}
@@ -1507,9 +1592,11 @@ function buildWorld(){if(WD.built||!SC.scene)return;WD.built=true;const S=SC.sce
 
 // --- vehicles on our business: deliveries, pickup runs, hauls to Viking ---
 function syncVans(){const want={};if(!G)return;const df=Math.max(0,Math.min(1,G.t/DAY));
- for(const j of G.jobs){if(j.done)continue;for(const k in j.mat){const m=j.mat[k];if(m.st!=='ord'||!m.v||!WV[m.v]||VEN[m.v].pick)continue;const tot=VEN[m.v].c[k]||1,a=Math.max(.03,Math.min(.97,1-(m.left-df)/tot)),key=m.v;
-  if(!want[key])want[key]={a,n:[],left:m.left};want[key].n.push(`${PROD[j.p].short} ${PKL[k].toLowerCase()}`);want[key].a=Math.max(want[key].a,a)}}
- for(const k in want){if(!WD.vans[k]){WD.vans[k]=makeVan(WV[k].col,VEN[k].n.split(' ')[0])}const v=WD.vans[k],w=want[k];const [x,z,r]=along(rev(routeTo(k)),w.a);v.position.set(x,0,z);v.rotation.y=r;v.visible=true;v.userData.w=w}
+ for(const j of G.jobs){if(j.done)continue;for(const k in j.mat){const m=j.mat[k];if(m.st!=='ord'||!m.v||!WV[m.v]||VEN[m.v].pick)continue;const key=m.v+':'+m.left;
+  let a,st;if(m.v==='amazon'){const tot=VEN[m.v].c[k]||1;a=Math.max(.03,Math.min(.97,1-(m.left-df)/tot));st=m.left>2?'processing in Edmonton':m.left>1?'on the highway':'out for delivery'}
+  else if(m.left<=1&&G.t>DAY-90){a=Math.min(.97,(G.t-(DAY-90))/90);st='out for delivery'}else{a=0;st='being packed'}
+  if(!want[key])want[key]={a,st,v:m.v,n:[],left:m.left};want[key].n.push(`${PROD[j.p].short} ${PKL[k].toLowerCase()}`)}}
+ for(const key in want){const w=want[key],k=w.v;if(!WD.vans[key]){WD.vans[key]=makeVan(WV[k].col,VEN[k].n.split(' ')[0])}const v=WD.vans[key];const [x,z,r]=along(rev(routeTo(k)),w.a);v.position.set(x,0,z);v.rotation.y=r;v.visible=true;v.userData.w=w}
  for(const k in WD.vans)if(!want[k]){WD.vans[k].visible=false;WD.vans[k].userData.w=null}}
 
 // truck positions: hauls drive the real road to Viking, painting happens inside Viking's booths
@@ -1528,25 +1615,26 @@ function camDist(){return SC.cam.position.distanceTo(SC.ctl.target)}
  for(const k in WV){const w=WV[k],nm=k==='viking'?'Viking Paint':VEN[k].n;const busy=(mapBadges()[k]||[]).length;lab('ven:'+k,`<b>${nm}</b>${busy?` <i>${busy}</i>`:''}`,w.x,16,w.z,'st'+(busy?' warnb':''),null,'ven:'+k)}
  lab('w:shop','<b>Gordeyville Customs</b>',-6,14,0,'st',null,'wshop');
  for(const s of WSITES)lab('site:'+s.n,`${s.n}`,s.x,46,s.z,'st small');
- for(const k in WD.vans){const v=WD.vans[k];if(!v.visible||!v.userData.w)continue;const w=v.userData.w;lab('van:'+k,`🚚 ${VEN[k].n.split(' ')[0]} → us · <i>${w.left<=1?'tomorrow':w.left+' days'}</i>`,v.position.x,7,v.position.z,'st small')}
+ for(const k in WD.vans){const v=WD.vans[k];if(!v.visible||!v.userData.w)continue;const w=v.userData.w;lab('van:'+k,`🚚 ${VEN[w.v].n.split(' ')[0]} · ${w.st} · <i>${w.st==='out for delivery'&&w.left<=1&&w.v!=='amazon'?hm(Math.max(0,DAY-G.t)):w.left<=1?'tomorrow':w.left+' days'}</i>`,v.position.x,7,v.position.z,'st small')}
  for(const w of G.crew){const t=w.trip;if(!t||!(w.doing&&w.doing.kind==='drive'))continue;const p=t.kind==='pickup'?SC.pickup.position:null;const left=hm(t.left*60);
   if(t.kind==='pickup')lab('trip:'+w.id,`🛻 ${w.n} · ${VEN[t.ven].n.split(' ')[0]} run · <i>${left}</i>`,p.x,7,p.z,'st small');
   else{const T=SC.trucks[t.jid];if(T)lab('trip:'+w.id,`🚛 ${w.n} · ${t.kind==='haul'?'to':'from'} Viking · <i>${left}</i>`,T.g.position.x,9,T.g.position.z,'st small')}}
- for(const k in WD.fleet){const F=WD.fleet[k],g=F.T.g;lab('fl:'+k,`${PROD[F.f.p].short} ${F.f.no} · ${F.f.cust}`,g.position.x,8,g.position.z,'st small ok')}
+ for(const k in WD.fleet){const F=WD.fleet[k],g=F.T.g;lab('fl:'+k,`${PROD[F.f.p].short} ${F.f.no} · ${F.f.cust}`,g.position.x,8,g.position.z,'st small ok act',null,'fl:'+k)}
  for(const k in LB)if(!LB[k]._seen)LB[k].style.display='none'}}
 function mapBadges(){try{return mapState().badges}catch(e){return{}}}
 function openVendor(k){const v=WV[k];SC.fly={p:new THREE.Vector3(v.x+26,34,v.z+48),t:new THREE.Vector3(v.x+4,2,v.z+2)};UI.vend=k;renderVendor()}
-function renderVendor(){let el=$('#vpan');if(!el){el=document.createElement('div');el.id='vpan';$('#view').appendChild(el)}const k=UI.vend;if(!k){el.hidden=true;return}el.hidden=false;
+function renderVendor(){let el=$('#vpan');if(!el){el=document.createElement('div');el.id='vpan';$('#view').appendChild(el)}const k=UI.vend;if(!k){el.hidden=true;el.dataset.k='';return}el.hidden=false;
  const nm=k==='viking'?'Viking Paint':VEN[k].n,note=k==='viking'?'Powder coat and paint. Two booths and a cure oven.':VEN[k].note,b=mapBadges()[k]||[];
  const v=WV[k];const doing={steel:'Cutting and bundling steel, running the laser, loading trucks with the overhead crane.',laser:'Laser cutting sheets and bending parts on the brake.',paint:'Spraying trucks in the booths and curing powder coat in the oven.',pack:'Picking parts off the shelves and boxing orders for delivery.',conveyor:'Sorting boxes and loading delivery vans.'}[v.kind];
  const ours=[];for(const j of G.jobs){if(j.done)continue;for(const m in j.mat){const q=j.mat[m];if(q.v===k&&q.st!=='ok')ours.push(`${PROD[j.p].short} ${j.no}: ${PKL[m].toLowerCase()} · ${q.st==='pick'?'ready for pickup':q.st==='ord'?(q.left<=1?'tomorrow':q.left+' days'):q.st}`)}
   if(k==='viking'&&['paintq','paint','vready'].includes(j.phase))ours.push(`${PROD[j.p].short} ${j.no}: ${j.phase==='paint'?'in the booth · '+j.pleft+'d left':j.phase==='vready'?'ready to pick up':'waiting for a booth'}`)}
- el.innerHTML=`<button class="x" data-act="closevend">✕</button><h3>${nm}</h3><p class="mut">${note}</p><p>${doing}</p><h4>Working on for us</h4>${ours.length?'<ul>'+ours.map(o=>`<li>${o}</li>`).join('')+'</ul>':'<p class="mut">Nothing right now.</p>'}
- ${k!=='viking'?'<button class="pri" data-act="vendoffice">Order in the Office</button>':''} <button data-act="worldview">Back to town</button>`}
+ const list=ours.length?'<ul>'+ours.map(o=>`<li>${o}</li>`).join('')+'</ul>':'<p class="mut">Nothing right now.</p>';
+ if(el.dataset.k!==k){el.dataset.k=k;el.innerHTML=`<button class="x" data-act="closevend">✕</button><h3>${nm}</h3><p class="mut">${note}</p><p>${doing}</p><h4>Working on for us</h4><div class="vours"></div>${k!=='viking'?'<button class="pri" data-act="vendoffice">Order in the Office</button> ':''}<button data-act="worldview">Back to town</button> <button data-act="myshop">My shop</button>`}
+ const vo=el.querySelector('.vours');if(vo._h!==list){vo.innerHTML=list;vo._h=list}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
- if(a==='closevend'){UI.vend=null;renderVendor()}else if(a==='vendoffice'){UI.vend=null;renderVendor();page='office';renderAll()}else if(a==='worldview'){UI.vend=null;renderVendor();const [p,t]=VIEWS.world;SC.fly={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)}}
- else if(a==='town'){page='shop';renderAll();const [p,t]=VIEWS.world;SC.fly={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)}}});
-document.addEventListener('click',e=>{const pk=e.target.closest('.lb[data-pick]');if(!pk)return;const [t,r]=pk.dataset.pick.split(':');if(t==='ven'){e.stopPropagation();openVendor(r)}else if(t==='wshop'){e.stopPropagation();const [p,q]=VIEWS.all;SC.fly={p:new THREE.Vector3(...p),t:new THREE.Vector3(...q)}}},true);
+ if(a==='closevend'){UI.vend=null;renderVendor()}else if(a==='myshop'){UI.vend=null;renderVendor();const [p,t]=VIEWS.all;SC.fly={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)}}else if(a==='vendoffice'){UI.vend=null;renderVendor();page='office';renderAll()}else if(a==='worldview'){UI.vend=null;renderVendor();const [p,t]=VIEWS.world;SC.fly={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)}}
+ else if(a==='mytrucks'){const ks=Object.keys(WD.fleet);if(ks.length){WD.fi=((WD.fi==null?-1:WD.fi)+1)%ks.length;openFleet(ks[WD.fi])}}else if(a==='town'){page='shop';renderAll();const [p,t]=VIEWS.world;SC.fly={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)}}});
+document.addEventListener('click',e=>{const pk=e.target.closest('.lb[data-pick]');if(!pk)return;const [t,r]=pk.dataset.pick.split(':');if(t==='ven'){e.stopPropagation();openVendor(r)}else if(t==='fl'){e.stopPropagation();openFleet(r)}else if(t==='wshop'){e.stopPropagation();const [p,q]=VIEWS.all;SC.fly={p:new THREE.Vector3(...p),t:new THREE.Vector3(...q)}}},true);
 
 // --- per-frame ---
 {const _f=frame3d;frame3d=function(dt){if(SC.R&&!WD.built){buildWorld();SC.ctl.maxDistance=1100;SC.tb=[-760,760,-460,460];SC.ctl.maxPolarAngle=1.2;SC.ctl.minAzimuthAngle=-1.3;SC.ctl.maxAzimuthAngle=1.3}
@@ -1555,6 +1643,11 @@ document.addEventListener('click',e=>{const pk=e.target.closest('.lb[data-pick]'
  if(G){syncFleet();tickFleet(T);syncVans();
   const dr=G.crew.find(w=>w.doing&&w.doing.kind==='drive'&&w.doing.trip.kind==='pickup');if(dr&&WV[dr.trip.ven]){const t=dr.trip,a=Math.max(0,Math.min(1,1-t.left/t.h)),R=routeTo(t.ven);const [x,z,r]=a<.5?along(R,a*2):along(rev(R),(a-.5)*2);SC.pickup.position.set(x,0,z);SC.pickup.rotation.y=r}}
  tickTraffic(dt);for(const f of WD.anim)f(T);if(UI.vend&&(Math.floor(T*2)!==WD.vt)){WD.vt=Math.floor(T*2);renderVendor()}}}
+
+function openFleet(k){const F=WD.fleet[k];if(!F)return;const g=F.T.g;SC.fly={p:new THREE.Vector3(g.position.x+22,24,g.position.z+30),t:new THREE.Vector3(g.position.x,2,g.position.z)};UI.vend=null;
+ let el=$('#vpan');if(!el){el=document.createElement('div');el.id='vpan';$('#view').appendChild(el)}el.hidden=false;el.dataset.k='fl:'+k;const f=F.f,mine=G.fleet&&G.fleet.find(x=>x.no===f.no);
+ const what={WT:'Pulling rig loads with the winch',PT:'Lifting pipe and tools with the picker',DT:'Hauling totes between sites',BQ:'Cooking for the crew'}[f.p]||'Working';
+ el.innerHTML=`<button class="x" data-act="closevend">✕</button><h3>${PROD[f.p].short} ${f.no}</h3><p class="mut">${f.cust} · at ${F.site.n}</p><p>${what}.</p>${mine?`<p>Delivered day ${mine.day}${mine.late?` (${mine.late}d late)`:''} for ${fmt(mine.earned)}.</p>`:'<p class="mut">Built before you took over the shop.</p>'}<button data-act="mytrucks">Next truck</button> <button data-act="worldview">Back to town</button> <button data-act="myshop">My shop</button>`}
 
 </script>
 </body></html>
