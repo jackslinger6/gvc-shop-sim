@@ -2302,7 +2302,15 @@ const CH=600,TOWN={chunks:{},ready:false,t:0};const ckey=(x,z)=>Math.floor(x/CH)
 function chunk(k){return TOWN.chunks[k]||(TOWN.chunks[k]={b:[],t:[],far:null,near:null,built:false})}
 function townBlocked(x,z,m){return Object.values(WV).some(v=>Math.abs(x-v.x)<v.w/2+m+4&&Math.abs(z-v.z)<v.d/2+m+4)||WSITES.some(s=>Math.hypot(x-s.x,z-s.z)<35+m)||(x>-380&&x<170&&z>-90&&z<130)}
 const KCOL={sub:['#f2e2c4','#ffd9c2','#d9ecf2','#f6efd2','#e8d9f2'],garage:['#d9d2c4'],com:['#cfd6dc','#e9e2d4','#b8c2cb'],ind:['#aab4bc','#9aa5ae','#c9cfd4']};
-async function buildTown(){let buf;try{buf=await fetch('assets/gpb.bin').then(r=>r.arrayBuffer())}catch(e){return}const A=new Int16Array(buf),N=A.length/6;
+let TPACK=null;
+async function townPack(){if(TPACK)return TPACK;try{const m=await import(new URL('assets/town_pack.js',location.href).href);const map={};
+ for(const k in m.default){const b=Uint8Array.from(atob(m.default[k]),c=>c.charCodeAt(0));map[k]=URL.createObjectURL(new Blob([b],{type:k.endsWith('.png')?'image/png':'application/octet-stream'}))}
+ THREE.DefaultLoadingManager.setURLModifier(u=>{const i=u.indexOf('assets/');return i>=0&&map[u.slice(i)]||u});TPACK=map}catch(e){TPACK={}}return TPACK}
+async function townBin(){try{const r=await fetch('assets/gpb.bin');const ct=r.headers.get('content-type')||'';if(r.ok&&!/html/.test(ct)){const b=await r.arrayBuffer();if(b.byteLength%12===0&&b.byteLength>1000)return b}}catch(e){}
+ const m=await townPack();if(!m['assets/gpb.bin'])return null;return fetch(m['assets/gpb.bin']).then(r=>r.arrayBuffer())}
+let TBIN=null;const townBinOnce=()=>TBIN||(TBIN=townBin());
+{const _kl=kLoad;kLoad=function(p){return townBinOnce().catch(()=>0).then(()=>_kl(p))}}
+async function buildTown(){let buf;try{buf=await townBinOnce()}catch(e){return}if(!buf)return;const A=new Int16Array(buf),N=A.length/6;
  for(let i=0;i<N;i++){const x=A[i*6]/2,z=A[i*6+1]/2,w=A[i*6+2]/10,d=A[i*6+3]/10,ang=A[i*6+4]*Math.PI/180,t=A[i*6+5]&15,lv=A[i*6+5]>>4;if(townBlocked(x,z,Math.max(w,d)/2))continue;
   const kind=t===1||t===2?'sub':t===4?'garage':t===3||t===5?'com':t===6||t===7?'ind':'sub';chunk(ckey(x,z)).b.push([x,z,w,d,ang,lv,i,kind])}
  for(const [x,z,s] of WD.treePts||[])chunk(ckey(x,z)).t.push([x,z,s]);if(WD.treeMeshes)WD.treeMeshes.forEach(m=>m.visible=false);if(WD.houses)WD.houses.forEach(m=>m.visible=false);
